@@ -1,0 +1,16 @@
+fragment MaterialOwnerCard_User on User {
+  id
+  slug
+  firstname
+  lastname
+  avatar {
+    id
+    contentUrl
+  }
+  city
+  ...UserCard__User
+}
+
+fragment MaterialOwnerCard_Circle on Circle {
+  ...CommunityCard_Community
+}

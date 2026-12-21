@@ -1,0 +1,7 @@
+query networkContextSwitcher($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    slug
+  }
+}

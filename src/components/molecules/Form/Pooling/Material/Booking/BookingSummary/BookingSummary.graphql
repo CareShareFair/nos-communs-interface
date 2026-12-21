@@ -1,0 +1,3 @@
+fragment BookingSummary__MaterialBooking on MaterialBooking {
+  ...BookingContext__MaterialBooking
+}

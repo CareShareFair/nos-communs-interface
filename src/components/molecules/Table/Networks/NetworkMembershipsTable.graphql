@@ -1,0 +1,35 @@
+fragment NetworkMembershipsTable__Network on Network {
+  id
+  name
+  slug
+  deletedAt
+  squareIcon {
+    id
+    contentUrl
+  }
+  currentUserMemberships: networkMemberships(first: 100, status_list: ["ok"]) {
+    edges {
+      node {
+        id
+        permission
+        user {
+          id
+        }
+      }
+    }
+  }
+}
+mutation NetworkMembershipsTable__DisableNetwork($id: ID!) {
+  disableNetwork(input: { id: $id }) {
+    clientMutationId
+  }
+}
+mutation NetworkMembershipsTable__ReactivateNetwork($id: ID!) {
+  reactivateNetwork(input: { id: $id }) {
+    network {
+      id
+      name
+      deletedAt
+    }
+  }
+}

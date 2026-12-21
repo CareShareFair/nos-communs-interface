@@ -1,0 +1,45 @@
+export const CtaIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 374 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <title>CTA</title>
+    <rect width="374" height="192" fill="var(--chakra-colors-bg-muted)"></rect>
+    <rect
+      x="126"
+      y="41"
+      width="122"
+      height="18"
+      fill="var(--chakra-colors-bg-emphasized)"
+    ></rect>
+    <rect
+      x="101"
+      y="78"
+      width="172"
+      height="6"
+      rx="1"
+      fill="var(--chakra-colors-bg-emphasized)"
+    ></rect>
+    <rect
+      x="101"
+      y="93"
+      width="172"
+      height="6"
+      rx="1"
+      fill="var(--chakra-colors-bg-emphasized)"
+    ></rect>
+    <rect
+      x="147"
+      y="118"
+      width="81"
+      height="32"
+      rx="4"
+      fill="var(--chakra-colors-color-palette-solid)"
+    ></rect>
+    <rect
+      x="171"
+      y="131"
+      width="33"
+      height="6"
+      rx="1"
+      fill="var(--chakra-colors-color-palette-contrast)"
+    ></rect>
+  </svg>
+)

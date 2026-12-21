@@ -1,0 +1,67 @@
+mutation unavailableMaterialBooking(
+  $materialId: String
+  $startDate: String
+  $endDate: String
+  $instanceIds: [String!]
+  $comment: String
+) {
+  unavailableMaterialBooking(
+    input: {
+      materialId: $materialId
+      startDate: $startDate
+      endDate: $endDate
+      instanceIds: $instanceIds
+      comment: $comment
+    }
+  ) {
+    materialBooking {
+      id
+      slug
+      startDate
+      endDate
+      status
+      price
+      user {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        email
+        roles
+        avatar {
+          id
+          contentUrl
+        }
+      }
+      periods {
+        id
+        startDate
+        endDate
+        price
+      }
+      material {
+        id
+        slug
+        name
+        model
+        brand
+        reference
+        createdAt
+        updatedAt
+        images {
+          edges {
+            node {
+              id
+              imageName
+              size
+              contentUrl
+              legend
+              originalUrl
+            }
+          }
+        }
+      }
+    }
+  }
+}

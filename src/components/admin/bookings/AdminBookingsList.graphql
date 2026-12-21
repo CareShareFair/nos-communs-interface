@@ -1,0 +1,52 @@
+# The bookings list: the server reads the ListSpec itself (`back/src/Admin/List/README.md`).
+# Read only: the admin reads every booking (dedicated spaces included) and changes none. Only
+# the row fields the server exposes on this list: no contract, no discussion, no owner note.
+query AdminBookingsList($spec: RawInputObject!, $first: Int, $after: String) {
+  adminMaterialBookings(spec: $spec, first: $first, after: $after) {
+    totalCount
+    edges {
+      node {
+        ...AdminBookingsList_Booking
+      }
+    }
+  }
+}
+
+fragment AdminBookingsList_Booking on MaterialBooking {
+  id
+  slug
+  status
+  startDate
+  endDate
+  price
+  pickedUpAt
+  createdAt
+  material {
+    id
+    name
+    slug
+    mainOwnershipCircle {
+      id
+      name
+      slug
+    }
+  }
+  user {
+    id
+    firstname
+    lastname
+    fullname
+  }
+  circle {
+    id
+    name
+    slug
+    networkNames
+  }
+  pickedUpBy {
+    id
+    firstname
+    lastname
+    fullname
+  }
+}

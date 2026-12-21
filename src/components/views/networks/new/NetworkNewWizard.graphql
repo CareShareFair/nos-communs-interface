@@ -1,0 +1,61 @@
+mutation NetworkNewWizard_CreateNetwork($input: createNetworkInput!) {
+  createNetwork(input: $input) {
+    network {
+      id
+      name
+      slug
+    }
+  }
+}
+
+mutation NetworkNewWizard_UpdateNetwork($input: updateNetworkInput!) {
+  updateNetwork(input: $input) {
+    network {
+      id
+      slug
+    }
+  }
+}
+
+mutation NetworkNewWizard_RequestCircleJoin(
+  $input: requestNetworkCircleJoinRequestInput!
+) {
+  requestNetworkCircleJoinRequest(input: $input) {
+    networkCircleJoinRequest {
+      id
+      status
+    }
+  }
+}
+
+query NetworkNewWizard_MyCircles($disabled: Boolean!, $searchTerms: String) {
+  myCircles(disabled: $disabled, searchTerms: $searchTerms) {
+    edges {
+      node {
+        id
+        name
+        slug
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query NetworkNewWizard_SearchCircles($searchTerms: String!, $first: Int) {
+  circles(first: $first, searchTerms: $searchTerms, order: { name: "asc" }) {
+    edges {
+      node {
+        id
+        name
+        slug
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}

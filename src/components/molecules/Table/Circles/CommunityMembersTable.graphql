@@ -1,0 +1,13 @@
+mutation CommunityMembersTable_UpdateCommunityRole(
+  $id: ID!
+  $communityRole: String
+) {
+  updateCommunityRoleCircleMembership(
+    input: { id: $id, communityRole: $communityRole }
+  ) {
+    circleMembership {
+      id
+      communityRole
+    }
+  }
+}

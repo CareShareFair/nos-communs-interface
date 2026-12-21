@@ -1,0 +1,79 @@
+.Toastify__close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  opacity: 1 !important;
+  color: #fff !important;
+  padding: 0;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: #fff;
+    color: #fff;
+  }
+}
+
+.Toastify__toast-theme--dark {
+  &.Toastify__toast--default,
+  &.Toastify__toast--success,
+  &.Toastify__toast--warning,
+  &.Toastify__toast--error,
+  &.Toastify__toast--info {
+    background: var(--chakra-colors-gray-700);
+    color: #fff;
+  }
+  &.Toastify__toast--default {
+    .Toastify__progress-bar--default {
+      background: var(--chakra-colors-yellow-400);
+    }
+  }
+  &.Toastify__toast--success {
+    .Toastify__progress-bar--success {
+      background: var(--chakra-colors-green-400);
+    }
+  }
+  &.Toastify__toast--warning {
+    .Toastify__progress-bar--warning {
+      background: var(--chakra-colors-orange-400);
+    }
+  }
+  &.Toastify__toast--error {
+    .Toastify__progress-bar--error {
+      background: var(--chakra-colors-red-400);
+    }
+  }
+  &.Toastify__toast--info {
+    .Toastify__progress-bar--info {
+      background: var(--chakra-colors-blue-400);
+    }
+  }
+}
+
+// Nos Communs : bandeaux plus discrets sur téléphone.
+@media only screen and (max-width: 480px) {
+  .Toastify__toast {
+    min-height: 0;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    border-radius: 10px;
+  }
+
+  .Toastify__toast-icon {
+    width: 16px;
+    margin-inline-end: 8px;
+  }
+}

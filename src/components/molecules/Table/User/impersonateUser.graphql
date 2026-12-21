@@ -1,0 +1,14 @@
+#import "../../../auth/authUser.graphql"
+
+fragment ImpersonateUser__KeycloakTokens on User {
+  token
+  refreshToken
+  tokenExpiresAt
+}
+
+query ImpersonateUser($email: String!) {
+  impersonateUser(email: $email) {
+    ...AuthUser__User
+    ...ImpersonateUser__KeycloakTokens
+  }
+}

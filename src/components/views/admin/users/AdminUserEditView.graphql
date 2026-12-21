@@ -1,0 +1,59 @@
+fragment AdminUserEdit__User on User {
+  id
+  _Id
+  slug
+  firstname
+  lastname
+  fullname
+  email
+  city
+  postalCode
+  phoneNumber
+  gender
+  confirmed
+  createdAt
+  updatedAt
+  bio
+  birthDate
+  streetAddress
+  country
+  roles
+  latitude
+  longitude
+  enabled
+  avatar {
+    ...UserForm__UserAvatar
+  }
+  settings {
+    id
+    language
+    currencySymbol
+    themeMode
+    useAbbreviatedName
+    preferedCommunicationMode
+  }
+  averageRatingScore
+  ratings {
+    totalCount
+  }
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+    contentUrl
+  }
+}
+
+query adminUserEditUsers($id: ID!) {
+  user(id: $id) {
+    ...AdminUserEdit__User
+  }
+}
+
+mutation adminUserEditUpdateUser($input: updateUserInput!) {
+  updateUser(input: $input) {
+    user {
+      ...AdminUserEdit__User
+    }
+  }
+}

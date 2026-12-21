@@ -1,0 +1,38 @@
+fragment ProfileView_Material on Material {
+  ...MaterialCard__Material
+}
+
+query ProfileView_Materials(
+  $owner: ID!
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+) {
+  ownerMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+    owner: $owner
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...SearchMaterial
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}
+
+query ProfileView_User($id: ID!) {
+  user(id: $id) {
+    ...ProfileUserCover
+  }
+}

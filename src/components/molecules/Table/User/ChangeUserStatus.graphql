@@ -1,0 +1,21 @@
+fragment ChangeUserStatus_User on User {
+  id
+  enabled
+  fullname
+  firstname
+  lastname
+  email
+  gender
+  avatar {
+    id
+    contentUrl
+  }
+}
+
+mutation ChangeUserStatus($id: ID!, $enabled: Boolean!) {
+  changeStatusUser(input: { id: $id, enabled: $enabled }) {
+    user {
+      ...ChangeUserStatus_User
+    }
+  }
+}

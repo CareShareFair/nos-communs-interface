@@ -1,0 +1,14 @@
+fragment AdminConvertUserToFake_User on User {
+  id
+  fullname
+  gender
+  fakeUser
+}
+
+mutation AdminConvertUserToFake($id: ID!) {
+  convertToFakeUser(input: { id: $id }) {
+    user {
+      ...AdminConvertUserToFake_User
+    }
+  }
+}

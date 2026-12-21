@@ -1,0 +1,70 @@
+fragment MaterialCard__Material on Material {
+  distance
+  ...MaterialCard__Material_WithoutOwnership
+  ...MaterialCard__Material_Ownership
+}
+
+fragment MaterialCard__Material_WithoutOwnership on Material {
+  id
+  slug
+  status
+  userActionAvailables
+  name
+  brand
+  model
+  instanceManagementEnabled
+  stockOnlyMode
+  # Nos Communs (chantier 5) : vu dans sa version publique (« en vitrine »).
+  showcaseView
+  # Nos Communs (chantier 6) : don ou vente, et prix indicatif d'une vente.
+  listingType
+  indicativePriceInCents
+  # Nos Communs (étude parcours, lot C2) : la carte n'affiche qu'une photo. `coverImage` la donne
+  # seule ; la connexion `images` renvoyait toutes les photos de l'objet pour chaque carte.
+  coverImage {
+    id
+    contentUrl
+    # Nos Communs (miniatures) : petite version pour les cartes.
+    thumbnailContentUrl
+    legend
+    originalUrl
+  }
+  bestPriceForUser
+  instances(status_list: ["active", "available"]) {
+    totalCount
+  }
+}
+
+fragment MaterialCard__Material_Ownership on Material {
+  mainOwnershipUser {
+    city
+    slug
+    firstname
+    lastname
+    fullname
+    avatar {
+      id
+      contentUrl
+    }
+  }
+  mainOwnershipCircle {
+    city
+    slug
+    name
+    logo {
+      id
+      contentUrl
+    }
+  }
+}
+
+# What a search hit tells about the material for the viewer (null outside a search): the
+# relation badge, the circle whose pricing is shown ("via"), the number of photos, the pickup
+# places of its units (the pins of the results map).
+fragment MaterialCard__Material_SearchHit on Material {
+  viewerRelation
+  accessCircleSlug
+  accessCircleName
+  imageCount
+  positionsJson
+}

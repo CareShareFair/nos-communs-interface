@@ -1,0 +1,11 @@
+query optionDeactivationPendingBookingsCount(
+  $material: ID!
+  $materialOptionIds: [ID!]!
+) {
+  pendingCountOptionDeactivationBookings(
+    material: $material
+    materialOptionIds: $materialOptionIds
+  ) {
+    count
+  }
+}

@@ -1,0 +1,43 @@
+mutation updateCircle($input: updateCircleInput!) {
+  updateCircle(input: $input) {
+    circle {
+      id
+      name
+      activeUserActions
+      bookingDocumentMode
+      description
+      website
+      slug
+      address
+      postalCode
+      city
+      country
+      latitude
+      longitude
+      indexable
+      logo {
+        id
+        contentUrl
+      }
+      cover {
+        id
+        contentUrl
+      }
+      insuranceCertificateDocument {
+        id
+        validatedAt
+        expiresAt
+        contentUrl
+      }
+    }
+  }
+}
+
+mutation deleteCircle($input: deleteCircleInput!) {
+  deleteCircle(input: $input) {
+    clientMutationId
+    circle {
+      id
+    }
+  }
+}

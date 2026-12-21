@@ -1,0 +1,31 @@
+query GetMaterialTemplates($searchTerms: String) {
+  templatesMaterials(searchTerms: $searchTerms) {
+    edges {
+      node {
+        id
+        slug
+        featuredTemplate
+        name
+        description
+        brand
+        model
+        reference
+        category {
+          id
+          name
+          slug
+        }
+        images {
+          edges {
+            node {
+              id
+              contentUrl
+              legend
+              originalUrl
+            }
+          }
+        }
+      }
+    }
+  }
+}

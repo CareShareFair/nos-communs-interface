@@ -1,0 +1,707 @@
+{
+  "auth": {
+    "sessionExpired": "Your session has expired. Please sign in again."
+  },
+  "accountManagement": {
+    "deleteAccount": {
+      "success": "We'll miss you..."
+    },
+    "invite": {
+      "error": "Oops, the invitation was blocked by an error. Check data and retry",
+      "resendError": "Oops, resend failed. Please try again.",
+      "resendSuccess": "The invitation has been resent!",
+      "success": "The invitation has been sent !"
+    },
+    "my": {
+      "preferences": {
+        "update": {
+          "error": "😬 Oops, an error occurred while updating your preferences",
+          "success": "👌 Your preferences have been updated"
+        }
+      },
+      "profile": {
+        "update": {
+          "error": "Oh no... We've failed at saving your profile informations 😿",
+          "success": "Profile updated"
+        },
+        "location": {
+          "update": {
+            "success": "Location saved"
+          }
+        }
+      },
+      "alerts": {
+        "delete": {
+          "error": "An error occurred during deletion"
+        }
+      }
+    }
+  },
+  "communities": {
+    "delete": {
+      "success": "Gotcha... This is over."
+    },
+    "update": {
+      "success": "The community has been updated.",
+      "error": "Something went wrong while updating the community."
+    },
+    "form": {
+      "delete": {
+        "success": "The community has been deleted"
+      }
+    },
+    "joinCommunity": {
+      "modal": {
+        "error": "Oops, an error occurred while accepting the invitation. Are you already part of this community?",
+        "success": "Invitation accepted"
+      }
+    },
+    "new": {
+      "error": "Ouch, little crash! We caught the error, meanwhile, please check the form values.",
+      "pleaseComplete": "Continue completing the information here then go to the community page to manage members.",
+      "seeMyCommunity": "Go to the Community page",
+      "success": "And a new community created, one! Bravo and thank you!"
+    },
+    "show": {
+      "actions": {
+        "askToJoin": {
+          "error": "Ouch, it didn't worked.",
+          "success": "OK, request is sent !"
+        },
+        "joinManaged": {
+          "error": "Could not join the community.",
+          "success": "You are now a member of this community."
+        },
+        "cancel": {
+          "error": "Ouch, it didn't worked.",
+          "success": "Your request has been canceled."
+        }
+      },
+      "users": {
+        "updatePermission": {
+          "promoteToAdmin": "{{name}} now has the Admin role 💪",
+          "promoteToOwner": {
+            "female": "{{name}} is the new Superadmin of the community 🦸‍♀️",
+            "male": "{{name}} is the new Superadmin of the community 🦸‍♂️",
+            "nonBinary": "{{name}} is the new Superadmin of the community 🦸‍♀️"
+          }
+        },
+        "updateStatus": {
+          "accept": {
+            "success": "{{name}} is now part of the community 🎉"
+          },
+          "reject": {
+            "success": "Understood. Please explain your choice by sending a message to {{email}}"
+          }
+        }
+      }
+    },
+    "bookingDocuments": {
+      "saved": "Document settings saved.",
+      "error": "The settings could not be saved."
+    }
+  },
+  "communityMembership": {
+    "acceptInvitation": "Welcome to the {{name}} community!"
+  },
+  "contact": {
+    "success": "Message received!",
+    "error": "Error sending message"
+  },
+  "discussion": {
+    "message": {
+      "send": {
+        "error": "An error occurred while sending the message"
+      },
+      "delete": {
+        "error": "An error occurred while trying to delete the message",
+        "success": "Message deleted"
+      }
+    }
+  },
+  "forgotPassword": {
+    "error": "Error sending password reset email",
+    "success": "Password reset email sent! Check your inbox.",
+    "reset": {
+      "success": "Password changed!"
+    }
+  },
+  "login": {
+    "error": {
+      "1": "😓 Ouch. A password problem?",
+      "2": "🥴 It doesn't work...",
+      "3": "☝️ Don't hesitate to reset your password",
+      "4": "🤷 Forgot password?",
+      "5": "👮‍♀️ No, it doesn't work"
+    },
+    "success": {
+      "1": "🤗 Welcome {{user.firstname}}!",
+      "2": "Hello {{user.firstname}}",
+      "3": "😀 Hello",
+      "4": "🦄 Welcome"
+    }
+  },
+  "logout": {
+    "success": "Good bye !"
+  },
+  "pooling": {
+    "booking": {
+      "bulk": {
+        "archive": {
+          "success_one": "{{count}} booking archived",
+          "success_other": "{{count}} bookings archived",
+          "error": "Unable to archive the selection"
+        },
+        "unarchive": {
+          "success_one": "{{count}} booking restored",
+          "success_other": "{{count}} bookings restored",
+          "error": "Unable to restore the selection",
+          "noClosedSelected": "No closed booking selected — only bookings archived as closed can be restored."
+        },
+        "decision": {
+          "confirm_one": "{{count}} request accepted",
+          "confirm_other": "{{count}} requests accepted",
+          "reject_one": "{{count}} request refused",
+          "reject_other": "{{count}} requests refused",
+          "refused_one": "Not processed (unavailable or already changed): {{names}}",
+          "refused_other": "{{count}} not processed (unavailable or already changed): {{names}}",
+          "error": "Unable to process the selection",
+          "return_one": "{{count}} return confirmed",
+          "return_other": "{{count}} returns confirmed",
+          "close_one": "{{count}} booking closed",
+          "close_other": "{{count}} bookings closed",
+          "oneByOne_one": "To confirm on its own (checklist or consumables): {{names}}",
+          "oneByOne_other": "{{count}} to confirm one by one (checklist or consumables): {{names}}"
+        }
+      },
+      "estimate": {
+        "error": "Oups, an error occured. Please try again"
+      },
+      "updatePrice": {
+        "error": "Unable to update the price. Please try again",
+        "invalidPrice": "Price must be a positive number",
+        "priceTooHigh": "The proposed price cannot be higher than the current price",
+        "success": "Counter proposal sent! 💰"
+      },
+      "updateInstances": {
+        "success": "Instances updated!",
+        "error": "Unable to update instances"
+      },
+      "updateQuantity": {
+        "success": "Quantity updated!",
+        "error": "Unable to update quantity"
+      },
+      "updateBookingOptions": {
+        "success": "Add-ons updated!",
+        "error": "Unable to update add-ons"
+      },
+      "updateStatus": {
+        "error": "Oh no... An error occured when trying to {{action}} 😿",
+        "success": "Copy that 👍️ Good decision !"
+      },
+      "recurrence": {
+        "create": {
+          "success": "Recurring bookings created successfully!",
+          "error": "An error occurred while creating the recurring bookings"
+        },
+        "update": {
+          "success": "Recurrence rule updated!",
+          "error": "Error updating the recurrence rule"
+        },
+        "notEnabled": "Recurrence requires an active subscription"
+      },
+      "period": {
+        "cancel": {
+          "success": "Slot canceled.",
+          "error": "Could not cancel this slot."
+        },
+        "restore": {
+          "success": "Slot restored.",
+          "error": "Could not restore this slot."
+        }
+      },
+      "reschedule": {
+        "success": "Booking rescheduled successfully!",
+        "error": "Could not reschedule this booking."
+      },
+      "variantAdjustment": {
+        "sent": "Proposal sent to the borrower."
+      },
+      "externalDocument": {
+        "uploadSuccess": "Document uploaded",
+        "uploadError": "The document could not be uploaded. Try again.",
+        "fileRejected": "This file cannot be uploaded: choose a PDF, DOC or DOCX of 10 MB at most.",
+        "zonesSaved": "Zones saved: the document is sent for signature.",
+        "zonesError": "The zones could not be saved. Try again.",
+        "seeDocumentsTab": "This booking's document is managed from the Documents tab.",
+        "errors": {
+          "BOOKING_IS_ACCESSORY": "An accessory follows the document of its main booking: upload it there.",
+          "BOOKING_NOT_CONFIRMED": "The document can only be uploaded on a confirmed or returned booking.",
+          "CONTRACT_SOURCE_NOT_EXTERNAL": "Your community no longer uses an external file for its booking documents.",
+          "CONTRACT_SOURCE_EXTERNAL": "This document is uploaded by the community: it cannot be regenerated.",
+          "FEATURE_REQUIRED": "Uploading an external document requires the Signature plan.",
+          "CONTRACT_FULLY_SIGNED": "The document is already signed by every party: it can no longer be replaced.",
+          "CONTRACT_NOT_READY": "The document is not ready yet. Reload the page and try again.",
+          "CONTRACT_ALREADY_SENT": "The document was already sent for signature: upload it again to move the zones.",
+          "DOCUMENT_IS_REPORT": "This document is a report: nobody has to sign it.",
+          "DOCUMENT_CONVERSION_FAILED": "The Word file could not be converted to PDF. Export it as PDF and upload that PDF.",
+          "INVALID_OWNER_SIGNATORY": "This signatory cannot sign for the community. Choose another one.",
+          "NO_OWNER_SIGNATORY": "Nobody can sign for the community: add a signatory in its settings.",
+          "OWNER_SIGNATORY_WITHOUT_EMAIL": "The chosen signatory has no email address: they could not receive the document.",
+          "BORROWER_WITHOUT_EMAIL": "The borrower has no email address: they could not receive the document.",
+          "NOTHING_TO_SIGN": "Both parties already signed: nothing to send for signature.",
+          "NO_RECIPIENT": "No remaining party has an email address: the document could not be sent.",
+          "PDF_UNREADABLE": "This PDF is unreadable or damaged. Export it again and retry.",
+          "PDF_ENCRYPTED": "This PDF is protected: upload a copy without password or restrictions.",
+          "PDF_TOO_COMPLEX": "This PDF is too heavy to be processed. Export it again (or print it to PDF) and retry.",
+          "UPLOAD_ERROR": "The file could not be transferred. Check its size and try again.",
+          "UNSUPPORTED_FILE_TYPE": "This file type is not accepted: upload a PDF, DOC or DOCX.",
+          "FILE_TOO_LARGE": "The file exceeds 10 MB.",
+          "FILE_REQUIRED": "Choose a file to upload.",
+          "SIGNATURE_FIELDS_NOT_PLACED": "Place the signature zones before sending the document.",
+          "LAYOUT_INVALID": "The signature zones could not be read. Place them again.",
+          "LAYOUT_MISSING_SEAT": "Some zones are missing: place those of every party who has to sign.",
+          "LAYOUT_UNKNOWN_SEAT": "A zone belongs to a party who does not have to sign. Remove it and try again.",
+          "LAYOUT_PAGE_OUT_OF_RANGE": "A zone sits on a page the document does not have.",
+          "LAYOUT_RECT_OUT_OF_BOUNDS": "A zone goes past the edge of the page: move it inwards.",
+          "RATE_LIMITED": "Too many uploads in a short time. Wait a minute and try again."
+        }
+      },
+      "pickUp": {
+        "undone": "Handover undone",
+        "undoError": "Unable to undo the handover",
+        "errors": {
+          "BOOKING_PICK_UP_NOT_CONFIRMED": "Only a confirmed booking can be handed over.",
+          "BOOKING_ALREADY_PICKED_UP": "The material has already been handed over.",
+          "BOOKING_NOT_PICKED_UP": "The material has not been handed over yet.",
+          "BOOKING_PICK_UP_TOO_EARLY": "The material can be handed over the day before the booking starts at the earliest.",
+          "BOOKING_PICK_UP_CHECKLIST_INCOMPLETE": "First validate the required items of the pickup checklist.",
+          "BOOKING_CONTRACT_NOT_SIGNED": "Both parties must sign the contract first: your community (or network, or the lender) requires a signed contract. Open the « Documents & price » tab."
+        }
+      },
+      "checklist": {
+        "saveError": "Unable to save this checklist item"
+      }
+    },
+    "duplicate": {
+      "success": "Material duplicated!"
+    },
+    "edit": {
+      "success": "Changes saved!",
+      "viewMaterial": "View material"
+    },
+    "form": {
+      "images": {
+        "success": "Image added successfully",
+        "error": "The image could not be saved",
+        "reorder": {
+          "error": "The new photo order could not be saved"
+        },
+        "variants": {
+          "error": "The photo variant could not be saved"
+        }
+      },
+      "toast": {
+        "delete": {
+          "success": "🗑️ This equipment has been deleted!"
+        }
+      },
+      "attachments": {
+        "success": "Document added successfully",
+        "error": "An error occurred while adding the document",
+        "deleteSuccess": "Document deleted",
+        "deleteError": "An error occurred while deleting the document"
+      },
+      "variants": {
+        "stockBelowInUse": "Stock cannot go below the units already booked.",
+        "stockBelowInUse_one": "Stock cannot go below {{count}} unit already booked.",
+        "stockBelowInUse_other": "Stock cannot go below {{count}} units already booked.",
+        "tooManyAxes": "Two variant axes at most.",
+        "duplicateAxisName": "The two axes must have different names.",
+        "emptyStock": "Enter at least one unit in the stock per variant: saving it empty would delete every unit not booked.",
+        "inUseByBookings": "Ongoing bookings use these variants: a value or an axis cannot be removed, nor an axis added.",
+        "tooManyValues": "50 values at most per axis.",
+        "stockTooLarge": "9,999 units at most per variant.",
+        "invalidColor": "A variant colour is not valid.",
+        "saveError": "The variants could not be saved."
+      },
+      "unitReduction": {
+        "bookingsChanged": "Some bookings changed since the warning. Save again to see which ones will be canceled."
+      }
+    },
+    "labels": {
+      "download": {
+        "error": "Label download failed. Please try again.",
+        "success": "Download — {{label}} · {{format}}"
+      }
+    },
+    "my_alerts": {
+      "index": {
+        "actions": {
+          "delete": {
+            "error": "An error occurred during deletion",
+            "success": "Alert deleted"
+          },
+          "alert": {
+            "enabled": "Alert on",
+            "disabled": "Alert off",
+            "error": "The alert could not be changed. Try again."
+          }
+        }
+      }
+    },
+    "my_list": {
+      "edit": {
+        "error": "Error during list update 😿",
+        "success": "The list has been updated 👍️"
+      },
+      "form": {
+        "new": {
+          "success": {
+            "1": "The list has been created, it's visible here 👆️",
+            "2": "And a new list, one! Continue by adding people to it 💪",
+            "3": "Fantastic, all that's left is to add people to it! 🤩"
+          }
+        },
+        "newUser": {
+          "success": "The person has been added to the list"
+        }
+      }
+    },
+    "my_materials": {
+      "actions": {
+        "delete": {
+          "success": "Your ad has been deleted"
+        },
+        "pause": {
+          "success": "Your ad has been unpublished and is no longer visible on the platform"
+        },
+        "publish": {
+          "success": "Your ad has been republished and is now visible on the platform again"
+        }
+      }
+    },
+    "new": {
+      "error": "Oops, an error occurred while creating the material. Please check the data and try again",
+      "mainOwnershipNetworkRequired": "A main owner community is required in network context to know which community owns the material.",
+      "success": "🤩 And new material on Communo! Thank you"
+    },
+    "searchAlerts": {
+      "item": {
+        "gotToList": {
+          "success": "Alert saved"
+        }
+      }
+    },
+    "search": {
+      "notFound": {
+        "alert": {
+          "created": {
+            "success": "Alert created successfully!"
+          }
+        }
+      },
+      "v2": {
+        "where": {
+          "ignored": "Some places are not part of your access: they were removed from the search."
+        },
+        "save": {
+          "success": "Search saved",
+          "error": "The search could not be saved. Try again."
+        },
+        "share": {
+          "copied": "Link copied",
+          "error": "The link could not be copied: select it and copy it."
+        },
+        "batch": {
+          "error": "The requests could not be sent. Try again."
+        }
+      }
+    },
+    "logBook": {
+      "events": {
+        "message": {
+          "delete": {
+            "error": "An error occurred while trying to delete the message",
+            "success": "Message deleted"
+          },
+          "edit": {
+            "error": "Error during modification",
+            "success": "Message modified"
+          },
+          "reply": {
+            "error": "Error adding reply",
+            "success": "Reply added"
+          }
+        }
+      },
+      "form": {
+        "update": {
+          "error": "Error updating maintenance information",
+          "success": "Maintenance information updated"
+        }
+      },
+      "quickActions": {
+        "activated": "Material back in service",
+        "deactivated": "Material taken out of service",
+        "cleaned": "Cleaning recorded",
+        "error": "The update could not be saved"
+      }
+    }
+  },
+  "register": {
+    "confirm": "🙏 It's almost done! Just enter the little code you should have received by email (it can take 1 minute to arrive and then check your spam just in case)",
+    "error": {
+      "1": "😓 Damn... What's going on?",
+      "2": "🥴 What? It doesn't work...",
+      "3": "☝️ Hmm Is the form valid? There seems to be an error",
+      "4": "🤷 What a pain these user account stories...",
+      "5": "👮‍♀️ Nope it doesn't work"
+    },
+    "success": {
+      "1": "🤗 Finally, here you are among us {{user.firstname}}!",
+      "2": "Hi {{user.firstname}} and welcome!!",
+      "3": "😀 It's good to see you here {{user.firstname}}",
+      "4": "🦄 That's it!! Welcome home comrade!"
+    }
+  },
+  "global": {
+    "ok": "OK",
+    "error": "Error",
+    "form": {
+      "file": {
+        "rejected": "File rejected"
+      }
+    }
+  },
+  "networks": {
+    "create": {
+      "success": "The network has been created successfully",
+      "error": "An error occurred while creating the network"
+    },
+    "communities": {
+      "seats": {
+        "error": "🚫 Subscription limit reached ({{count}} communities)"
+      }
+    },
+    "update": {
+      "success": "The network has been updated successfully",
+      "error": "An error occurred while updating the network"
+    },
+    "disable": {
+      "success": "The network has been deactivated",
+      "error": "An error occurred while deactivating the network"
+    },
+    "reactivate": {
+      "success": "The network has been reactivated",
+      "error": "An error occurred while reactivating the network"
+    },
+    "wizard": {
+      "success": "Your network is ready — welcome aboard!",
+      "error": "We could not finish creating the network. Please try again.",
+      "siretRequired": "Enter the local authority's full SIRET (14 digits) or its SIREN before creating the network."
+    },
+    "sso": {
+      "saved": "SSO configuration saved successfully",
+      "deleted": "SSO configuration removed",
+      "error": "An error occurred while saving the SSO configuration"
+    },
+    "subscription": {
+      "portal": {
+        "noSession": "Your session has expired: sign in again to open the portal.",
+        "unavailable": "No subscription portal is configured on this instance.",
+        "forbidden": "You are not allowed to manage this network's licence.",
+        "error": "The portal could not be opened. Please try again in a moment."
+      },
+      "expiry": {
+        "postponed": "Suspension postponed to {{cutoffDate}}.",
+        "licence_not_in_grace": "The licence is not in its grace period: the suspension can no longer be postponed.",
+        "licence_no_postponement_left": "You have already used both postponements.",
+        "error": "The postponement could not be saved. Please try again in a moment."
+      }
+    },
+    "organizationKind": {
+      "update": {
+        "success": "Network type saved.",
+        "error": "The network type could not be saved. Try again in a moment."
+      }
+    },
+    "territory": {
+      "update": {
+        "success": "Local authority saved.",
+        "error": "The local authority could not be saved. Try again in a moment."
+      }
+    },
+    "builder": {
+      "create": {
+        "success": "“{{name}}” has been added to the network.",
+        "error": "This community could not be added. Please try again in a moment.",
+        "notInNetwork": "“{{name}}” was created but could not be added to the network. Check how many communities the network's subscription allows."
+      },
+      "link": {
+        "success": "{{parent}} is now the parent community of {{child}}",
+        "error": "Could not link {{parent}} and {{child}}"
+      },
+      "unlink": {
+        "success": "Link removed: {{child}} moves up to the level of {{parent}}",
+        "error": "Could not remove the link between {{parent}} and {{child}}"
+      }
+    }
+  },
+  "admin": {
+    "communities": {
+      "edit": {
+        "success": "Community updated successfully",
+        "error": "Error updating community"
+      }
+    },
+    "materials": {
+      "edit": {
+        "success": "Material updated successfully",
+        "error": "Error updating material"
+      }
+    },
+    "plans": {
+      "edit": {
+        "success": "Plan updated successfully",
+        "error": "Error updating plan"
+      }
+    },
+    "subscriptions": {
+      "edit": {
+        "success": "Subscription updated successfully",
+        "error": "Error updating subscription"
+      },
+      "cutoff": {
+        "success": "Suspension date saved. The network’s managers have been told.",
+        "licence_not_lapsed": "This licence still runs: there is nothing to suspend.",
+        "licence_cutoff_date_invalid": "This date is not valid.",
+        "error": "The date could not be saved."
+      }
+    },
+    "webhook": {
+      "save": {
+        "success": "Webhook saved.",
+        "error": "Could not save the webhook."
+      },
+      "delete": {
+        "success": "Webhook deleted.",
+        "error": "Could not delete the webhook."
+      },
+      "test": {
+        "queued": "Test delivery queued. The result shows up in the journal.",
+        "error": "The test delivery failed.",
+        "timeout": "The test delivery did not answer in time. Check the destination URL."
+      }
+    },
+    "territory": {
+      "validate": {
+        "success": "Population of {{name}} validated.",
+        "error": "The population could not be validated."
+      }
+    },
+    "operations": {
+      "applied": {
+        "user": {
+          "disable_one": "{{name}}’s account disabled.",
+          "disable_other": "{{count}} accounts disabled.",
+          "enable_one": "{{name}}’s account enabled.",
+          "enable_other": "{{count}} accounts enabled."
+        },
+        "material": {
+          "pause_one": "“{{name}}” paused.",
+          "pause_other": "{{count}} materials paused.",
+          "publish_one": "“{{name}}” published.",
+          "publish_other": "{{count}} materials published."
+        },
+        "booking": {
+          "remind_owner_one": "Owner reminded.",
+          "remind_owner_other": "{{count}} owners reminded.",
+          "remind_return_one": "Return reminded.",
+          "remind_return_other": "{{count}} returns reminded.",
+          "message_parties_one": "Message sent to the parties.",
+          "message_parties_other": "{{count}} messages sent."
+        },
+        "community": {
+          "message_admins_one": "Message sent to the managers.",
+          "message_admins_other": "{{count}} messages sent to the managers."
+        }
+      },
+      "undo": {
+        "button": "Undo",
+        "done_one": "{{undone}} of {{total}} undone.",
+        "done_other": "{{undone}} of {{total}} undone.",
+        "error": "The undo failed."
+      },
+      "message": {
+        "sent": "Message sent to the parties.",
+        "error": "The message could not be sent."
+      },
+      "communityMessage": {
+        "sent": "Message sent to the managers.",
+        "error": "The message could not be sent."
+      }
+    }
+  },
+  "contextRestoration": {
+    "greeting": "Hello {{firstname}}.",
+    "welcomeBack": "Welcome back. You are currently connected in the context of the {{type}} \"{{name}}\".",
+    "actionLink": "Click here",
+    "orUseMenu": " to switch to individual mode or use the user menu.",
+    "typeCircle": "circle",
+    "typeNetwork": "network",
+    "switchSuccess": "Individual mode activated"
+  },
+  "network": {
+    "webhook": {
+      "save": {
+        "success": "Endpoint saved",
+        "error": "Could not save the endpoint"
+      },
+      "delete": {
+        "success": "Endpoint deleted",
+        "error": "Could not delete the endpoint"
+      },
+      "suspend": {
+        "success": "Endpoint suspended"
+      },
+      "resume": {
+        "success": "Endpoint re-enabled"
+      },
+      "test": {
+        "queued": "Test event sent — the outcome lands in the journal",
+        "error": "Could not send the test",
+        "invalidPayload": "The payload is not valid JSON",
+        "timeout": "The test did not answer in time"
+      },
+      "replay": {
+        "queued": "Delivery replayed — the outcome lands in the journal",
+        "error": "Could not replay"
+      },
+      "rotateSecret": {
+        "error": "Could not regenerate the secret"
+      },
+      "export": {
+        "error": "Could not export the journal"
+      }
+    }
+  },
+  "contracts": {
+    "templates": {
+      "created": "Template created.",
+      "createError": "The template could not be created.",
+      "duplicated": "Template duplicated.",
+      "duplicateError": "The template could not be duplicated.",
+      "deleted": "Template deleted.",
+      "deleteError": "The template could not be deleted.",
+      "defaultSet": "Default template updated.",
+      "defaultError": "The default template could not be changed.",
+      "unpublished": "Template unpublished.",
+      "unpublishError": "The template could not be unpublished.",
+      "saved": "Draft saved.",
+      "saveError": "The draft could not be saved.",
+      "published": "Template published.",
+      "publishError": "The template could not be published."
+    }
+  }
+}

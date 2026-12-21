@@ -1,0 +1,10 @@
+mutation updateRecurrenceRuleMaterialBooking(
+  $input: updateRecurrenceRuleMaterialBookingInput!
+) {
+  updateRecurrenceRuleMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      recurrenceRule
+    }
+  }
+}

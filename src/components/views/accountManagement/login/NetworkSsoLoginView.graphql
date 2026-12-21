@@ -1,0 +1,10 @@
+query networkPublicSsoInfo($slug: String!) {
+  byNetworkSlugSsoLoginOption(slug: $slug) {
+    idpAlias
+    kind
+    displayName
+    networkSlug
+    networkName
+    networkLogoUrl
+  }
+}

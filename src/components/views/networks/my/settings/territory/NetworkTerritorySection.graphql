@@ -1,0 +1,15 @@
+#import "./NetworkTerritoryFragment.graphql"
+
+query NetworkTerritorySection($id: ID!) {
+  network(id: $id) {
+    ...NetworkTerritory_Network
+  }
+}
+
+mutation UpdateNetworkTerritory($input: updateTerritoryNetworkInput!) {
+  updateTerritoryNetwork(input: $input) {
+    network {
+      ...NetworkTerritory_Network
+    }
+  }
+}

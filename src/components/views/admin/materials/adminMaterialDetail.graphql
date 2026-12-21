@@ -1,0 +1,12 @@
+#import "../../pooling/edit/editMaterial.graphql"
+
+query AdminMaterialDetail($id: ID!) {
+  material(id: $id) {
+    uuid
+    template
+    featuredTemplate
+    published
+    status
+    ...MaterialForm__Material
+  }
+}

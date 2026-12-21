@@ -1,0 +1,7 @@
+fragment CircleInformationForm__Circle on Circle {
+  name
+  description
+  website
+  explicitLocationLabel
+  indexable
+}

@@ -1,0 +1,28 @@
+#import "../../../../../../../graphql/fragments/bookingContract.graphql"
+
+# The payload never carries contractSignatureStatus nor effectiveDocumentTerm:
+# only the item query resolves them, a mutation payload would cache wrong values.
+mutation uploadBookingContractDocument(
+  $id: ID!
+  $file: Upload!
+  $ownerAlreadySigned: Boolean
+  $borrowerAlreadySigned: Boolean
+  $ownerSignatory: ID
+) {
+  uploadBookingContractDocumentMaterialBooking(
+    input: {
+      id: $id
+      file: $file
+      ownerAlreadySigned: $ownerAlreadySigned
+      borrowerAlreadySigned: $borrowerAlreadySigned
+      ownerSignatory: $ownerSignatory
+    }
+  ) {
+    materialBooking {
+      id
+      contract {
+        ...BookingContract__Document
+      }
+    }
+  }
+}

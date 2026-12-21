@@ -1,0 +1,14 @@
+# A list grouped by a multi-valued field (`back/src/Admin/List/README.md`, "Grouped by a
+# multi-valued field"), for any entity: one page of (row, group) pairs, a user in two
+# communities (a material in two categories) in both. `totalRows` counts distinct rows.
+query AdminListGroupedRows($spec: RawInputObject!, $first: Int, $after: String) {
+  adminListGroupedRows(spec: $spec, first: $first, after: $after) {
+    id
+    totalPairs
+    totalRows
+    rowsJson
+    groupsJson
+    hasNextPage
+    endCursor
+  }
+}

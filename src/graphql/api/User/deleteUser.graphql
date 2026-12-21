@@ -1,0 +1,5 @@
+mutation DeleteUser($id: ID!) {
+  deleteUser(input: { id: $id }) {
+    clientMutationId
+  }
+}

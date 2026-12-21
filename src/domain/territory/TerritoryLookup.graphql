@@ -1,0 +1,9 @@
+query TerritoryLookup($siret: String!) {
+  territoryLookup(siret: $siret) {
+    id
+    siren
+    name
+    type
+    population
+  }
+}

@@ -1,0 +1,46 @@
+# Persist Next.js incremental build cache across Coolify (Nixpacks) deploys.
+#
+# Coolify builds this app with the Nixpacks build pack. Each Nixpacks build runs
+# in a fresh environment, so `.next/cache` is lost between deploys — hence the
+# "No build cache found" warning and slow rebuilds.
+#
+# Each entry below is turned into a BuildKit `--mount=type=cache` by Nixpacks:
+#   - the cache lives on the build server and is restored before the build,
+#   - it survives forced rebuilds (`force=true` / `--no-cache` does NOT clear
+#     `type=cache` mounts),
+#   - its contents are excluded from the final image (Nixpacks clears them after
+#     the phase) — which is exactly what Next.js wants for `.next/cache`.
+#
+# Only `cacheDirectories` is set, so Nixpacks keeps its auto-detected install /
+# build / start commands untouched.
+[phases.build]
+cacheDirectories = ['.next/cache', 'node_modules/.cache']
+
+# Node runtime: Nixpacks' bundled nixpkgs snapshot ships Node 24.10.0, which is
+# affected by CVE-2026-111497 (Brotli decoder RCE). Pin a nixos-26.05 channel
+# commit (binary-cached) providing Node 26.13.1: the Brotli fix plus the
+# November 2026 security release (HTTP/2 and TLS, CVE-2026-123863 and following).
+# A redeploy alone never updates Node: move this commit at each Node security release.
+# Listing nixPkgs replaces the auto-detected set: pnpm comes from corepack.
+[phases.setup]
+nixPkgs = ['nodejs_26', 'openssl', 'curl', 'wget']
+nixpkgsArchive = '3457b69ac4aba6d9ea9a743370af160fb502db29'
+# Nixpacks' Ubuntu base image is only refreshed with Nixpacks itself, and still ships sudo
+# (CVE-2025-32463), git (CVE-2025-48384) and libbrotli1 (CVE-2026-111497), all known to be
+# exploited. Nixpacks installs aptPkgs with `apt-get update && apt-get install`, which also
+# upgrades a package already present: listing them pulls Ubuntu's security fixes whenever that
+# layer is built (a forced rebuild skips Docker's layer cache and refreshes them).
+# '...' keeps the packages Nixpacks adds by itself (curl, wget).
+aptPkgs = ['...', 'sudo', 'git', 'git-man', 'libbrotli1']
+
+# Node 25+ no longer bundles corepack, and Nixpacks' own install step
+# (`npm install -g corepack && corepack enable`) fails on Node 26 from nixpkgs:
+# npm's global prefix is Node's store path, whose bin is not linked onto PATH.
+# Install corepack under /usr/local instead and put it on the path of every later
+# phase and of the start command (Nixpacks adds `paths` to NIXPACKS_PATH).
+[phases.install]
+cmds = [
+  'npm install -g --prefix /usr/local corepack@0.36.0 && corepack enable',
+  'pnpm install --frozen-lockfile',
+]
+paths = ['/usr/local/bin', '/app/node_modules/.bin']

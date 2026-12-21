@@ -1,0 +1,9 @@
+fragment AvatarFan__User on User {
+  id
+  firstname
+  lastname
+  avatar {
+    id
+    contentUrl
+  }
+}

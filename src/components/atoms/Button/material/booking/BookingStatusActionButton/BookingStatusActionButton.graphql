@@ -1,0 +1,18 @@
+# What a list row needs to show its actions: the full booking is only loaded on click.
+fragment BookingStatusActionButton__MaterialBooking on MaterialBooking {
+  id
+  status
+  startDate
+  endDate
+  pickedUpAt
+  statusTransitionAvailables
+  currentOccurrence {
+    id
+    position
+    startDate
+    endDate
+    status
+    pickedUpAt
+    returnedAt
+  }
+}

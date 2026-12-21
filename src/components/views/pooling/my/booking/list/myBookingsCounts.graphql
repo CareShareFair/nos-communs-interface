@@ -1,0 +1,106 @@
+# One request for every counter of "Mes réservations": each alias is a view of bookingListViews.ts.
+# The counters follow the search and the material, person and community filters, not the period.
+query myBookingsCounts(
+  $scope: BookingScope
+  $slug: String
+  $circleSlugs: [String]
+  $search: String
+  $materialSlug: String
+  $personSlugs: [String]
+  $circleSlug: String
+  $active: [String]
+  $finished: [String]
+) {
+  all: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    status_list: $active
+    first: 1
+  ) {
+    totalCount
+  }
+  requests: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    status_list: ["pending", "counter_proposal"]
+    exists: [{ pickedUpAt: false }]
+    first: 1
+  ) {
+    totalCount
+  }
+  pickups: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    view: "pickups"
+    first: 1
+  ) {
+    totalCount
+  }
+  ongoing: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    view: "ongoing"
+    first: 1
+  ) {
+    totalCount
+  }
+  late: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    view: "late"
+    first: 1
+  ) {
+    totalCount
+  }
+  upcoming: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    view: "upcoming"
+    first: 1
+  ) {
+    totalCount
+  }
+  finished: materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    status_list: $finished
+    first: 1
+  ) {
+    totalCount
+  }
+}

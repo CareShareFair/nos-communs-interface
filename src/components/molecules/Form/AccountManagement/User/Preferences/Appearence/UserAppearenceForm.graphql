@@ -1,0 +1,9 @@
+fragment UserAppearenceForm__User on User {
+  id
+  settings {
+    id
+    themeMode
+    weekStartDay
+  }
+  gender
+}

@@ -1,0 +1,7 @@
+#import "../../components/molecules/Cards/MaterialCard/MaterialCardMaterialFragment.graphql"
+
+query materialAccessoryCardPreview($id: ID!) {
+  material(id: $id) {
+    ...MaterialCard__Material
+  }
+}

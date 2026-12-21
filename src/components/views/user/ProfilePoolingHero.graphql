@@ -1,0 +1,5 @@
+fragment ProfilePoolingHero on User {
+  firstname
+  lastname
+  gender
+}

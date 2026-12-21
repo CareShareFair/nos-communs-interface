@@ -1,0 +1,272 @@
+{
+    "entity": "community",
+    "search": [
+        "name",
+        "slug",
+        "city"
+    ],
+    "defaultSort": [
+        {
+            "field": "createdAt",
+            "dir": "desc"
+        }
+    ],
+    "hasDemo": true,
+    "fields": [
+        {
+            "key": "name",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "slug",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "city",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "type",
+            "type": "choice",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "Neighborhood",
+                "Building",
+                "Association",
+                "Company",
+                "LocalAuthority",
+                "PublicService",
+                "ThirdPlace",
+                "School",
+                "Cooperative",
+                "Club",
+                "Family",
+                "Friends",
+                "Other"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "indexable",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "disabled",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "createdAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "networkName",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "networkSlug",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "membersCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "pendingMembershipRequestsCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "materialsCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "vitality",
+            "type": "choice",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "new",
+                "active",
+                "asleep"
+            ],
+            "sensitivity": "visible"
+        }
+    ]
+}

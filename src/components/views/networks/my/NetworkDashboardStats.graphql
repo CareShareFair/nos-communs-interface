@@ -1,0 +1,20 @@
+query NetworkDashboardStats {
+  circlesStatistic(withChildren: true) {
+    totalCount
+    timelineJson
+  }
+  usersStatistic(withChildren: true) {
+    totalCount
+    timelineJson
+  }
+  materialBookingsStatistic(withChildren: true) {
+    totalCount
+    pendingCount
+    timelineJson
+  }
+  materialsStatistic(withChildren: true) {
+    totalCount
+    ownedByCircleCount
+    timelineJson
+  }
+}

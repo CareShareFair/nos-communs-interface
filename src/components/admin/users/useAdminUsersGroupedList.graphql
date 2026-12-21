@@ -1,0 +1,44 @@
+# The users of a grouped page, by uuid: an `id in` clause holds at most 50 values and two of them
+# would intersect, so a page of up to 200 ids is read in four slices, one clause each.
+query AdminUsersByIds(
+  $spec1: RawInputObject!
+  $spec2: RawInputObject
+  $spec3: RawInputObject
+  $spec4: RawInputObject
+  $with2: Boolean!
+  $with3: Boolean!
+  $with4: Boolean!
+) {
+  slice1: adminUsers(spec: $spec1, first: 50) {
+    edges {
+      node {
+        ...AdminUsersList_User
+        _Id
+      }
+    }
+  }
+  slice2: adminUsers(spec: $spec2, first: 50) @include(if: $with2) {
+    edges {
+      node {
+        ...AdminUsersList_User
+        _Id
+      }
+    }
+  }
+  slice3: adminUsers(spec: $spec3, first: 50) @include(if: $with3) {
+    edges {
+      node {
+        ...AdminUsersList_User
+        _Id
+      }
+    }
+  }
+  slice4: adminUsers(spec: $spec4, first: 50) @include(if: $with4) {
+    edges {
+      node {
+        ...AdminUsersList_User
+        _Id
+      }
+    }
+  }
+}

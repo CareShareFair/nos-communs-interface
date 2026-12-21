@@ -1,0 +1,14 @@
+#import "../User/Circle/CircleLogo.graphql"
+
+query MyCircles {
+  myCircles(disabled: false, first: 500) {
+    edges {
+      node {
+        id
+        name
+        slug
+        ...CircleLogo
+      }
+    }
+  }
+}

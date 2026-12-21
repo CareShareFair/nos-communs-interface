@@ -1,0 +1,12 @@
+fragment CircleMediaForm__Circle on Circle {
+  id
+  name
+  logo {
+    id
+    contentUrl
+  }
+  cover {
+    id
+    contentUrl
+  }
+}

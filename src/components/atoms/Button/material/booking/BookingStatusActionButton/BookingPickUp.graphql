@@ -1,0 +1,29 @@
+mutation pickUpMaterialBooking($id: ID!) {
+  pickUpMaterialBooking(input: { id: $id }) {
+    materialBooking {
+      id
+      status
+      statusTransitionAvailables
+      pickedUpAt
+      pickedUpBy {
+        id
+        fullname
+      }
+    }
+  }
+}
+
+mutation undoPickUpMaterialBooking($id: ID!) {
+  undoPickUpMaterialBooking(input: { id: $id }) {
+    materialBooking {
+      id
+      status
+      statusTransitionAvailables
+      pickedUpAt
+      pickedUpBy {
+        id
+        fullname
+      }
+    }
+  }
+}

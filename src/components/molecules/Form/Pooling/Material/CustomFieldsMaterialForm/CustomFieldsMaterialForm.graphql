@@ -1,0 +1,11 @@
+fragment CustomFieldsMaterialForm__Material on Material {
+  id
+  customFields
+}
+
+query materialCustomFieldSuggestions($materialId: ID) {
+  ownerMaterialCustomFieldSuggestions(materialId: $materialId) {
+    id
+    fieldsJson
+  }
+}

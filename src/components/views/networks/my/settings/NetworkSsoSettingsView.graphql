@@ -1,0 +1,7 @@
+query networkSsoSettingsView($id: ID!) {
+  network(id: $id) {
+    id
+    hasSsoFeature
+    hasProConnectSsoFeature
+  }
+}

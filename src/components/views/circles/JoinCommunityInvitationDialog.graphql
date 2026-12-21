@@ -1,0 +1,39 @@
+mutation JoinCommunityByInvitationLink($invitationLinkId: String!) {
+  joinCircleMembership(input: { invitationLinkId: $invitationLinkId }) {
+    circleMembership {
+      id
+      status
+      circle {
+        id
+        slug
+      }
+    }
+  }
+}
+
+query JoinCommunityInvitation($id: ID!) {
+  circleInvitationLink(id: $id) {
+    id
+    circle {
+      ...JoinCommunityInvitation__Circle
+    }
+    createdAt
+  }
+}
+
+fragment JoinCommunityInvitation__Circle on Circle {
+  id
+  name
+  description
+  city
+  country
+  slug
+  cover {
+    id
+    contentUrl
+  }
+  logo {
+    id
+    imageName
+  }
+}

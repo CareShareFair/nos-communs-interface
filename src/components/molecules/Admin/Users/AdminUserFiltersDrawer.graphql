@@ -1,0 +1,23 @@
+query CirclesForFilter {
+  circles(first: 100) {
+    edges {
+      node {
+        id
+        name
+        slug
+        networks(first: 1) {
+          edges {
+            node {
+              subscription {
+                plan {
+                  name
+                  slug
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

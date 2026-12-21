@@ -1,0 +1,23 @@
+# Pickup places of the search preview. Not in `showMaterial`, which sits at the API's query
+# complexity limit: three more fields there break the material page.
+query searchPreviewPickup($id: ID!) {
+  material(id: $id) {
+    id
+    instances(status_list: ["active", "available"], first: 50) {
+      edges {
+        node {
+          id
+          address
+          postalCode
+          city
+          # Its point keeps apart the places of a person's units in one town, as the map's pins.
+          # Before a loan the API gives only the point rounded to about 500 m (Nos Communs patch).
+          latitude
+          longitude
+          approximateLatitude
+          approximateLongitude
+        }
+      }
+    }
+  }
+}

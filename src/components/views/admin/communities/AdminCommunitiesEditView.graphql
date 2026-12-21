@@ -1,0 +1,130 @@
+query AdminCommunitiesEditView_AllCircles($first: Int) {
+  circles(first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+      }
+    }
+  }
+}
+
+query AdminCommunitiesEditView_Users(
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+) {
+  adminUsers(
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        fullname
+        email
+        avatar {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminCommunitiesEditView_SelectedMemberships(
+  $circleSlug: String
+  $first: Int
+  $afterCursor: String
+  $beforeCursor: String
+) {
+  circleMemberships(
+    circle_slug: $circleSlug
+    status_list: ["ok", "accepted"]
+    first: $first
+    after: $afterCursor
+    before: $beforeCursor
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        permission
+        permissionTransitionAvailables
+        user {
+          id
+          slug
+          fullname
+          email
+          avatar {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation AdminCommunitiesEditView_UpdateCircle($input: updateCircleInput!) {
+  updateCircle(input: $input) {
+    circle {
+      id
+      name
+      activeUserActions
+      bookingDocumentMode
+      description
+      website
+      explicitLocationLabel
+      slug
+      address
+      postalCode
+      city
+      country
+      latitude
+      longitude
+      indexable
+      logo {
+        id
+        contentUrl
+      }
+      cover {
+        id
+        contentUrl
+      }
+      insuranceCertificateDocument {
+        id
+        validatedAt
+        expiresAt
+        contentUrl
+      }
+      parents {
+        edges {
+          node {
+            id
+            slug
+            name
+          }
+        }
+      }
+    }
+  }
+}

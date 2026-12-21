@@ -1,0 +1,10 @@
+query AdminCreateFakeUserSuggestion($gender: String, $avatarFilename: String) {
+  fakeUserSuggestion(gender: $gender, avatarFilename: $avatarFilename) {
+    firstname
+    lastname
+    birthDate
+    gender
+    avatarFilename
+    avatarDataUri
+  }
+}

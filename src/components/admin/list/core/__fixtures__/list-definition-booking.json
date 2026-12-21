@@ -1,0 +1,250 @@
+{
+    "entity": "booking",
+    "search": [
+        "materialName",
+        "borrowerName"
+    ],
+    "defaultSort": [
+        {
+            "field": "createdAt",
+            "dir": "desc"
+        }
+    ],
+    "hasDemo": true,
+    "fields": [
+        {
+            "key": "materialName",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "borrowerName",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "borrowerCommunity",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "ownerCommunity",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "status",
+            "type": "choice",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "estimating",
+                "pending",
+                "counter_proposal",
+                "confirmed",
+                "returned",
+                "closed",
+                "canceled",
+                "rejected"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "overdue",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "pickedUp",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "startDate",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "endDate",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "createdAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "price",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "networkName",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        }
+    ]
+}

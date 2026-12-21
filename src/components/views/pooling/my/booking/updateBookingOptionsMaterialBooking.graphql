@@ -1,0 +1,10 @@
+mutation updateBookingOptionsMaterialBooking(
+  $input: updateBookingOptionsMaterialBookingInput!
+) {
+  updateBookingOptionsMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      slug
+    }
+  }
+}

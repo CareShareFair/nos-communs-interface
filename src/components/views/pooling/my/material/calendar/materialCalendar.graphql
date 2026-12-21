@@ -1,0 +1,58 @@
+fragment MaterialCalendar_DatePeriod on MaterialBookingDatePeriod {
+  startDate
+  endDate
+  booking {
+    id
+    user {
+      id
+      fullname
+    }
+    comment
+  }
+  price
+}
+
+fragment MaterialCalendar__MaterialBooking on MaterialBooking {
+  id
+  ownerUnavailability
+  ...BookingTable__MaterialBooking
+  ...BookingSummaryModal__MaterialBooking
+  ...UnavailableModal__MaterialBooking
+  instances(first: 100) {
+    edges {
+      node {
+        id
+        serialNumber
+      }
+    }
+  }
+  periods {
+    ...MaterialCalendar_DatePeriod
+  }
+}
+
+query materialCalendar($id: ID!, $statuses: [String]) {
+  material(id: $id) {
+    id
+    name
+    instanceManagementEnabled
+    stockOnlyMode
+    instances {
+      totalCount
+    }
+    userPricingPeriods
+    bookings(status_list: $statuses, first: 500) {
+      edges {
+        node {
+          ...MaterialCalendar__MaterialBooking
+        }
+      }
+    }
+  }
+}
+
+query materialBookingCalendar($id: ID!) {
+  materialBooking(id: $id) {
+    ...MaterialCalendar__MaterialBooking
+  }
+}

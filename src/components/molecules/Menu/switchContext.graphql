@@ -1,0 +1,10 @@
+mutation SwitchContext($input: switchContextUserInput!) {
+  switchContextUser(input: $input) {
+    user {
+      message
+      contextIri
+      contextName
+      requiresTokenRefresh
+    }
+  }
+}

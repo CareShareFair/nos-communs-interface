@@ -1,0 +1,27 @@
+fragment CircleMembershipsTable__CircleMembership on CircleMembership {
+  id
+  status
+  statusTransitionAvailables
+  user {
+    gender
+  }
+  circle {
+    id
+    name
+    slug
+    activeUserActions
+    logo {
+      id
+      contentUrl
+    }
+  }
+}
+
+mutation CircleMembershipsTable__ChangeStatus($id: ID!, $transition: String!) {
+  changeStatusCircleMembership(input: { id: $id, transition: $transition }) {
+    circleMembership {
+      id
+      status
+    }
+  }
+}

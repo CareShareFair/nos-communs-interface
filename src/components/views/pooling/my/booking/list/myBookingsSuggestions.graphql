@@ -1,0 +1,56 @@
+# What the search box suggests: the bookings matching the words, grouped by type in the browser.
+query myBookingsSuggestions(
+  $scope: BookingScope
+  $slug: String
+  $circleSlugs: [String]
+  $search: String
+) {
+  materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    first: 20
+    order: [{ startDate: "DESC" }]
+  ) {
+    edges {
+      node {
+        id
+        status
+        startDate
+        endDate
+        material {
+          id
+          slug
+          name
+          images(first: 1) {
+            edges {
+              node {
+                id
+                contentUrl
+              }
+            }
+          }
+        }
+        user {
+          id
+          slug
+          fullname
+          avatar {
+            id
+            contentUrl
+          }
+        }
+        circle {
+          id
+          slug
+          name
+          logo {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}

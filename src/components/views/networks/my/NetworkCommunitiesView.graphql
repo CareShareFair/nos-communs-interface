@@ -1,0 +1,47 @@
+#import "../../../molecules/User/Network/NetworkLogo.graphql"
+#import "../../../molecules/User/Circle/CircleLogo.graphql"
+
+query networkCommunitiesView($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    slug
+    deletedAt
+    organizationKind
+    ...NetworkLogo
+    circles(first: 200, disableIndexableFilter: true) {
+      totalCount
+      edges {
+        node {
+          id
+          slug
+          name
+          type
+          customTypeLabel
+          ...CircleLogo
+          parents {
+            edges {
+              node {
+                id
+                slug
+                name
+              }
+            }
+          }
+          children {
+            edges {
+              node {
+                id
+                slug
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+    subscription {
+      seats
+    }
+  }
+}

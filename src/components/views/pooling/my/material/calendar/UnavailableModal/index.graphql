@@ -1,0 +1,37 @@
+fragment UnavailableModal__MaterialBooking on MaterialBooking {
+  id
+  createdAt
+  user {
+    ...UserCard__User
+  }
+  circle {
+    id
+    name
+    slug
+    logo {
+      id
+      contentUrl
+    }
+  }
+  price
+  slug
+  comment
+  material {
+    ...MaterialCard__Material
+    ...MaterialHorizontalCard__Material
+  }
+  periods {
+    id
+    startDate
+    endDate
+  }
+}
+
+mutation commentMaterialBooking($id: ID!, $comment: String!) {
+  commentMaterialBooking(input: { id: $id, comment: $comment }) {
+    materialBooking {
+      id
+      comment
+    }
+  }
+}

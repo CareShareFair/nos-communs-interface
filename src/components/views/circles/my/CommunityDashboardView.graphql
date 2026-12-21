@@ -1,0 +1,5 @@
+query CommunityDashboardView($id: ID!) {
+  circle(id: $id) {
+    ...CircleForm__Circle
+  }
+}

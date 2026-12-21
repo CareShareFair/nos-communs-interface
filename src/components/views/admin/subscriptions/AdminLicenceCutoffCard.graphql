@@ -1,0 +1,19 @@
+#import "./AdminNetworkSubscriptionDetailView.graphql"
+
+mutation adminSetLicenceCutoff(
+  $id: ID!
+  $cutoffDate: String!
+  $resetPostponements: Boolean
+) {
+  setLicenceCutoffNetworkSubscription(
+    input: {
+      id: $id
+      cutoffDate: $cutoffDate
+      resetPostponements: $resetPostponements
+    }
+  ) {
+    networkSubscription {
+      ...AdminNetworkSubscriptionDetail__Subscription
+    }
+  }
+}

@@ -1,0 +1,65 @@
+#import "../../../../../graphql/fragments/contractTemplates.graphql"
+
+query contractTemplateEditor($id: ID!) {
+  contractTemplate(id: $id) {
+    ...ContractTemplate__Editor
+  }
+}
+
+query contractTemplateVariables($locale: String) {
+  contractTemplateVariables(locale: $locale) {
+    key
+    group
+    label
+    description
+    isBlock
+    isRequired
+  }
+}
+
+query contractArticleLibrary($locale: String) {
+  contractArticleLibraryEntries(locale: $locale) {
+    id
+    title
+    body
+    condition
+    lock
+  }
+}
+
+query contractTemplatePreview(
+  $template: ID
+  $draft: RawInputObject
+  $sampleKey: String
+  $locale: String
+  $highlightArticlePosition: Int
+) {
+  renderContractTemplatePreview(
+    template: $template
+    draft: $draft
+    sampleKey: $sampleKey
+    locale: $locale
+    highlightArticlePosition: $highlightArticlePosition
+  ) {
+    html
+    documentTerm
+    title
+    missingRequiredVariables
+  }
+}
+
+mutation updateContractTemplate($input: updateContractTemplateInput!) {
+  updateContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Editor
+    }
+  }
+}
+
+mutation publishContractTemplate($input: publishContractTemplateInput!) {
+  publishContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Editor
+    }
+  }
+}

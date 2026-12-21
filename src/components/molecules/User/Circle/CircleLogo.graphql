@@ -1,0 +1,11 @@
+fragment CircleLogo on Circle {
+  logo {
+    id
+    contentUrl
+  }
+  name
+  insuranceCertificateDocument {
+    validatedAt
+    expiresAt
+  }
+}

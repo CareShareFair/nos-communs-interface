@@ -1,0 +1,22 @@
+query MyLists($afterCursor: String, $beforeCursor: String, $first: Int) {
+  userLists(after: $afterCursor, before: $beforeCursor, first: $first) {
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    totalCount
+    edges {
+      node {
+        ...UserListTable_UserList
+      }
+    }
+  }
+}
+
+mutation MyList_DeleteList($id: ID!) {
+  deleteUserList(input: { id: $id }) {
+    clientMutationId
+  }
+}

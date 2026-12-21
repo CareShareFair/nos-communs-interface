@@ -1,0 +1,7 @@
+mutation requestInvitation($input: createInvitationInput!) {
+  createInvitation(input: $input) {
+    invitation {
+      id
+    }
+  }
+}

@@ -1,0 +1,97 @@
+query ConditionMaterialForm_UserList {
+  userLists {
+    edges {
+      node {
+        id
+        slug
+        name
+        users {
+          totalCount
+        }
+      }
+    }
+  }
+}
+
+#import "../../User/Network/NetworkLogo.graphql"
+
+fragment ConditionsMaterialForm_NetworkCirclesNode on Network {
+  id
+  slug
+  name
+  description
+  ...NetworkLogo
+  communitiesTree
+  circles(disableIndexableFilter: true) {
+    edges {
+      node {
+        id
+        slug
+        name
+        description
+        logo {
+          id
+          contentUrl
+        }
+        city
+        insuranceCertificateDocument {
+          id
+          validatedAt
+          expiresAt
+        }
+        parents {
+          edges {
+            node {
+              id
+              slug
+            }
+          }
+        }
+        children {
+          edges {
+            node {
+              id
+              slug
+              name
+              description
+              logo {
+                id
+                contentUrl
+              }
+              city
+              insuranceCertificateDocument {
+                id
+                validatedAt
+                expiresAt
+              }
+            }
+          }
+        }
+      }
+    }
+    totalCount
+  }
+}
+
+query ConditionsMaterialForm_NetworkCircles {
+  networks(disabled: false) {
+    edges {
+      node {
+        ...ConditionsMaterialForm_NetworkCirclesNode
+      }
+    }
+  }
+}
+
+query ConditionsMaterialForm_MaterialOwnershipNetworks(
+  $materialId: ID!
+  $disabled: Boolean
+) {
+  materialOwnershipNetworks(materialId: $materialId, disabled: $disabled) {
+    edges {
+      node {
+        ...ConditionsMaterialForm_NetworkCirclesNode
+      }
+    }
+  }
+}

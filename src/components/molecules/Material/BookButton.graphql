@@ -1,0 +1,6 @@
+fragment BookButton_Material on Material {
+  id
+  mainOwnership {
+    ownerLabel
+  }
+}

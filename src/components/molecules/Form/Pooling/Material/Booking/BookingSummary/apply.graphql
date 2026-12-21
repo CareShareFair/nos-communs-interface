@@ -1,0 +1,30 @@
+mutation BookingSummaryApplyBooking(
+  $id: ID!
+  $message: String
+  $ownerNote: String
+  $ownerPriceInEuros: Float
+) {
+  changeStatusMaterialBooking(
+    input: {
+      id: $id
+      transition: "apply"
+      message: $message
+      ownerNote: $ownerNote
+      ownerPriceInEuros: $ownerPriceInEuros
+    }
+  ) {
+    materialBooking {
+      ...BookingContext__MaterialBooking
+      returnChecklistItems {
+        edges {
+          node {
+            id
+            checklistType
+            itemType
+            position
+          }
+        }
+      }
+    }
+  }
+}

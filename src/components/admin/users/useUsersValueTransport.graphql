@@ -1,0 +1,25 @@
+# The names of the communities and networks a clause of the users list holds (by slug,
+# `useUsersValueTransport.ts`), through their own admin lists.
+query AdminUsersCommunityValues($spec: RawInputObject!, $first: Int!) {
+  adminCircles(spec: $spec, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+      }
+    }
+  }
+}
+
+query AdminUsersNetworkValues($spec: RawInputObject!, $first: Int!) {
+  adminNetworks(spec: $spec, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+      }
+    }
+  }
+}

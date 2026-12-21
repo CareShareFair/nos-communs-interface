@@ -1,0 +1,8 @@
+mutation forkMaterial($input: forkMaterialInput!) {
+  forkMaterial(input: $input) {
+    material {
+      id
+      slug
+    }
+  }
+}

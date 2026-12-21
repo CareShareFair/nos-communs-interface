@@ -1,0 +1,10 @@
+#import "../../../molecules/Dashboard/SearchTrends/SearchTrendsCard.graphql"
+
+query NetworkDashboardSearchTrendsSection(
+  $networkId: String!
+  $periodDays: Int
+) {
+  savedSearchTrends(networkId: $networkId, periodDays: $periodDays) {
+    ...SearchTrendsCard__SavedSearchTrends
+  }
+}

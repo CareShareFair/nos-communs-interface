@@ -1,0 +1,12 @@
+fragment NetworkTerritory_Network on Network {
+  id
+  territorySiret
+  territoryName
+  territoryPopulation
+  territoryPopulationSource
+  territoryPopulationValidated
+  communitiesPopulation
+  billablePopulation
+  billablePopulationFromCommunities
+  billablePopulationStatus
+}

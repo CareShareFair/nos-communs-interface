@@ -1,0 +1,16 @@
+query materialVariantAvailability(
+  $materialId: ID!
+  $startDate: String
+  $endDate: String
+  $excludeBookingId: String
+) {
+  materialMaterialVariantAvailability(
+    materialId: $materialId
+    startDate: $startDate
+    endDate: $endDate
+    excludeBookingId: $excludeBookingId
+  ) {
+    id
+    combinationsJson
+  }
+}

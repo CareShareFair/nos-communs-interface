@@ -1,0 +1,7 @@
+mutation regenerateBookingContractMaterialBooking($id: ID!, $force: Boolean) {
+  regenerateBookingContractMaterialBooking(input: { id: $id, force: $force }) {
+    materialBooking {
+      id
+    }
+  }
+}

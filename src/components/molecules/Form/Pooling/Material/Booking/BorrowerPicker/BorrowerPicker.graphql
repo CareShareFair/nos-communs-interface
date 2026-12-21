@@ -1,0 +1,69 @@
+query BorrowerPicker_CircleMembers(
+  $slug: String!
+  $searchTerms: String
+  $first: Int
+  $after: String
+) {
+  circleMemberships(
+    circle_slug: $slug
+    status_list: ["ok", "accepted"]
+    searchTerms: $searchTerms
+    first: $first
+    after: $after
+  ) {
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    totalCount
+    edges {
+      node {
+        id
+        user {
+          id
+          slug
+          firstname
+          lastname
+          fullname
+          avatar {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+query BorrowerPicker_NetworkCommunities(
+  $materialId: ID!
+  $disabled: Boolean
+  $searchTerms: String
+) {
+  materialOwnershipNetworks(materialId: $materialId, disabled: $disabled) {
+    edges {
+      node {
+        id
+        slug
+        name
+        circles(
+          disableIndexableFilter: true
+          name: $searchTerms
+          order: { name: "asc" }
+        ) {
+          edges {
+            node {
+              id
+              slug
+              name
+              logo {
+                id
+                contentUrl
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

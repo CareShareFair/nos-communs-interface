@@ -1,0 +1,9 @@
+mutation adjustMaterialOptionStock(
+  $input: createMaterialOptionStockMovementInput!
+) {
+  createMaterialOptionStockMovement(input: $input) {
+    materialOptionStockMovement {
+      id
+    }
+  }
+}

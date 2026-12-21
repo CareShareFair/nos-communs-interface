@@ -1,0 +1,92 @@
+fragment AvailabilityPlanning__Material on Material {
+  id
+  name
+  brand
+  model
+  description
+  distance
+  preciseLocation
+  images {
+    edges {
+      node {
+        id
+        contentUrl
+        legend
+        originalUrl
+      }
+    }
+  }
+  mainOwnership {
+    ownerIRI
+  }
+  mainOwner {
+    id
+    firstname
+    avatar {
+      id
+      contentUrl
+    }
+  }
+  mainOwnershipUser {
+    city
+  }
+  mainOwnershipCircle {
+    city
+    recurringBookingFeature
+  }
+  instanceManagementEnabled
+  stockOnlyMode
+  instances {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      cursor
+      node {
+        id
+        status
+        serialNumber
+      }
+    }
+  }
+  userPricingPeriods
+  pricings(first: 1000) {
+    edges {
+      node {
+        circle {
+          id
+        }
+        dayAmplitudeStartHour
+        dayAmplitudeEndHour
+        minQuantityPerUser
+        maxQuantityPerUser
+        minBookingDelay
+        maxBookingDelay
+      }
+    }
+  }
+  # Data comes from queries that filter bookings (e.g. showMaterial uses status_list; excludes estimating).
+  bookings {
+    edges {
+      node {
+        id
+        status
+        startDate
+        endDate
+        requestedQuantity
+        user {
+          id
+        }
+        periods {
+          id
+          startDate
+          endDate
+          price
+          periodType
+        }
+      }
+    }
+  }
+}

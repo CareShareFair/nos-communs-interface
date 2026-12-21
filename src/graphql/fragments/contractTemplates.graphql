@@ -1,0 +1,47 @@
+fragment ContractTemplate__Summary on ContractTemplate {
+  id
+  name
+  locale
+  term
+  title
+  status
+  isDefault
+  isPublished
+  hasUnpublishedChanges
+  articleCount
+  usedByCirclesCount
+  revision
+  publishedAt
+  updatedAt
+  showNetworkLogo
+  showCommunityLogo
+  network {
+    id
+  }
+  circle {
+    id
+  }
+  networkName
+  networkSlug
+  circleName
+  circleSlug
+}
+
+fragment ContractTemplate__Editor on ContractTemplate {
+  ...ContractTemplate__Summary
+  subtitle
+  reportTitle
+  # Nested collections page at 30 by default; the back caps a template at 100 articles.
+  articles(first: 100) {
+    edges {
+      node {
+        id
+        position
+        title
+        body
+        condition
+        lock
+      }
+    }
+  }
+}

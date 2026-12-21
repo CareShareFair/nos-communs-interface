@@ -1,0 +1,7 @@
+#import "./AdminTerritory.graphql"
+
+query AdminCommunityTerritorySection($id: ID!) {
+  circle(id: $id) {
+    ...AdminTerritory_Circle
+  }
+}

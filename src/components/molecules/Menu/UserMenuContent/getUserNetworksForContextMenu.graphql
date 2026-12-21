@@ -1,0 +1,70 @@
+#import "../../User/Network/NetworkLogo.graphql"
+#import "../../User/Circle/CircleLogo.graphql"
+
+fragment UserMenuContext_Network on Network {
+  id
+  slug
+  name
+  description
+  deletedAt
+  ...NetworkLogo
+  circles(first: 200, order: { name: "asc" }) {
+    edges {
+      node {
+        id
+        slug
+        name
+        ...CircleLogo
+      }
+    }
+    totalCount
+  }
+  subscription {
+    plan {
+      id
+      name
+      slug
+    }
+    active
+  }
+  currentUserMemberships: networkMemberships(first: 100, status_list: ["ok"]) {
+    edges {
+      node {
+        id
+        permission
+        user {
+          id
+        }
+      }
+    }
+  }
+}
+
+query getUserNetworksForContextMenu(
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+  $disabled: Boolean
+) {
+  myNetworks(
+    first: $first
+    after: $after
+    before: $before
+    last: $last
+    disabled: $disabled
+  ) {
+    edges {
+      node {
+        ...UserMenuContext_Network
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    totalCount
+  }
+}

@@ -1,0 +1,47 @@
+# Counters and applied scope of the current search (`materialSearchFacets`), same arguments
+# as `searchMaterialsV2`. JSON payloads: parsed by `searchFacets.ts`.
+query searchMaterialFacetsV2(
+  $searchTerms: String
+  $circleSlugs: [String]
+  $networkIds: [String]
+  $categoryIds: [String]
+  $freeOnly: Boolean
+  $maxDailyCents: Int
+  $withoutDeposit: Boolean
+  $withPhotos: Boolean
+  $publishedSince: String
+  $excludeMine: Boolean
+  $coManagedOnly: Boolean
+  $lentToCommunities: Boolean
+  $lentToMembers: Boolean
+  $center: String
+  $aroundCircleSlug: String
+  $radiusKm: Int
+  $bbox: String
+) {
+  materialSearchFacets(
+    searchTerms: $searchTerms
+    circleSlugs: $circleSlugs
+    networkIds: $networkIds
+    categoryIds: $categoryIds
+    freeOnly: $freeOnly
+    maxDailyCents: $maxDailyCents
+    withoutDeposit: $withoutDeposit
+    withPhotos: $withPhotos
+    publishedSince: $publishedSince
+    excludeMine: $excludeMine
+    coManagedOnly: $coManagedOnly
+    lentToCommunities: $lentToCommunities
+    lentToMembers: $lentToMembers
+    center: $center
+    aroundCircleSlug: $aroundCircleSlug
+    radiusKm: $radiusKm
+    bbox: $bbox
+  ) {
+    id
+    facetsJson
+    contextJson
+    total
+    degraded
+  }
+}

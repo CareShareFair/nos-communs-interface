@@ -1,0 +1,60 @@
+query MyListEditView($id: ID!) {
+  userList(id: $id) {
+    id
+    name
+    users {
+      totalCount
+    }
+  }
+}
+
+mutation UpdateUserList($input: updateUserListInput!) {
+  updateUserList(input: $input) {
+    userList {
+      id
+      slug
+      owner {
+        id
+      }
+      users {
+        edges {
+          node {
+            slug
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation MyListEdit_removeFromList($input: removeUserFromUserListInput!) {
+  removeUserFromUserList(input: $input) {
+    userList {
+      id
+      users {
+        edges {
+          node {
+            id
+            slug
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation MyListEdit_addFromList($input: addUserToUserListInput!) {
+  addUserToUserList(input: $input) {
+    userList {
+      id
+      users {
+        edges {
+          node {
+            id
+            slug
+          }
+        }
+      }
+    }
+  }
+}

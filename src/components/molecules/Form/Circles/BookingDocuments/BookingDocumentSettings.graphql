@@ -1,0 +1,116 @@
+#import "../../../../../graphql/fragments/contractTemplates.graphql"
+
+query circleBookingDocumentSettings($id: ID!) {
+  circle(id: $id) {
+    id
+    slug
+    name
+    bookingDocumentMode
+    hasContractTemplatesFeature
+    contractTemplateSource
+    contractSignatureRule
+    # To-one relations are serialised with the circle's groups, which carry none of their
+    # fields: select the IRI only (the network list and the template lists give the rest).
+    contractTemplateNetwork {
+      id
+    }
+    contractTemplate {
+      id
+    }
+    contractSignatories {
+      edges {
+        node {
+          id
+          position
+          functionLabel
+          effectiveFunctionLabel
+          membership {
+            id
+          }
+        }
+      }
+    }
+    networks {
+      edges {
+        node {
+          id
+          slug
+          name
+          hasContractTemplatesFeature
+        }
+      }
+    }
+  }
+}
+
+query circleOwnContractTemplates($circle: String!) {
+  contractTemplates(circle: $circle, first: 20) {
+    edges {
+      node {
+        ...ContractTemplate__Summary
+      }
+    }
+  }
+}
+
+query networkPublishedContractTemplates($network: String!) {
+  contractTemplates(network: $network, status: "published", first: 100) {
+    edges {
+      node {
+        ...ContractTemplate__Summary
+      }
+    }
+  }
+}
+
+query circleSignatoryCandidates($slug: String!) {
+  circleMemberships(circle_slug: $slug, status_list: ["ok"], first: 100) {
+    edges {
+      node {
+        id
+        permission
+        communityRole
+        user {
+          id
+          fullname
+          email
+          avatar {
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation updateCircleBookingDocumentSettings(
+  $input: updateBookingDocumentSettingsCircleInput!
+) {
+  updateBookingDocumentSettingsCircle(input: $input) {
+    circle {
+      id
+      bookingDocumentMode
+      contractTemplateSource
+      contractSignatureRule
+      contractTemplateNetwork {
+        id
+      }
+      contractTemplate {
+        id
+      }
+      contractSignatories {
+        edges {
+          node {
+            id
+            position
+            functionLabel
+            effectiveFunctionLabel
+            membership {
+              id
+            }
+          }
+        }
+      }
+    }
+  }
+}

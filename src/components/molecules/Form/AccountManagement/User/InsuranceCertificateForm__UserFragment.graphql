@@ -1,0 +1,9 @@
+fragment InsuranceCertificateForm__User on User {
+  id
+  insuranceCertificateDocument {
+    validatedAt
+    expiresAt
+    id
+    contentUrl
+  }
+}

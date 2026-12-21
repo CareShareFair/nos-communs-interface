@@ -1,0 +1,16 @@
+fragment AdminPlansList__Plan on Plan {
+  id
+  name
+  slug
+  priceInCents
+  features {
+    id
+    name
+  }
+}
+
+query adminPlans {
+  plans {
+    ...AdminPlansList__Plan
+  }
+}

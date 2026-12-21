@@ -1,0 +1,27 @@
+body.admin-interface {
+  .crisp-widget {
+    display: none !important;
+  }
+
+  #sentry-feedback,
+  [data-sentry-widget],
+  .sentry-feedback-widget {
+    display: none !important;
+  }
+
+  .woot-widget-bubble {
+    display: none !important;
+  }
+}
+
+/*
+ * The assistant's launcher bubble sits in the bottom-right corner of wide screens: the toasts
+ * of that corner move above it.
+ */
+body.admin-interface:has([data-admin-assistant-bubble]) {
+  @media (min-width: 1024px) {
+    .Toastify__toast-container--bottom-right {
+      bottom: calc(var(--toastify-toast-bottom, 1em) + 4.5rem);
+    }
+  }
+}

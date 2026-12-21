@@ -1,0 +1,41 @@
+mutation createNetworkIdentityProvider(
+  $input: createNetworkIdentityProviderInput!
+) {
+  createNetworkIdentityProvider(input: $input) {
+    networkIdentityProvider {
+      id
+      displayName
+      enabled
+      oidcDiscoveryUrl
+      clientId
+      emailDomains
+      keycloakAlias
+    }
+  }
+}
+
+mutation updateNetworkIdentityProvider(
+  $input: updateNetworkIdentityProviderInput!
+) {
+  updateNetworkIdentityProvider(input: $input) {
+    networkIdentityProvider {
+      id
+      displayName
+      enabled
+      oidcDiscoveryUrl
+      clientId
+      emailDomains
+      keycloakAlias
+    }
+  }
+}
+
+mutation deleteNetworkIdentityProvider(
+  $input: deleteNetworkIdentityProviderInput!
+) {
+  deleteNetworkIdentityProvider(input: $input) {
+    networkIdentityProvider {
+      id
+    }
+  }
+}

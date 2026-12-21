@@ -1,0 +1,3 @@
+# this file is used for ide (graphql plugin) to access the graphql schema
+schema: 'http://localhost:4242/graphql'
+documents: 'src/**/*.graphql'

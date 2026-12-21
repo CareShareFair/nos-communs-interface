@@ -1,0 +1,140 @@
+query materialBookingsForMaterialOptionPause($materialOption: ID!) {
+  for_material_option_pauseMaterialBookings(materialOption: $materialOption) {
+    edges {
+      node {
+        id
+        slug
+        status
+        startDate
+        endDate
+        material {
+          name
+        }
+        user {
+          firstname
+          slug
+        }
+      }
+    }
+  }
+}
+
+mutation createMaterialOptionSetActiveItem(
+  $input: createMaterialOptionSetActiveInput!
+) {
+  createMaterialOptionSetActive(input: $input) {
+    materialOptionSetActive {
+      id
+    }
+  }
+}
+
+query materialBookingOptionsList($id: ID!) {
+  material(id: $id) {
+    id
+    materialOptions(first: 100) {
+      edges {
+        node {
+          ...MaterialOptionPolymorphicFields
+        }
+      }
+    }
+  }
+}
+
+mutation createMaterialOptionBasicItem(
+  $input: createMaterialOptionBasicInput!
+) {
+  createMaterialOptionBasic(input: $input) {
+    materialOptionBasic {
+      id
+    }
+  }
+}
+
+mutation updateMaterialOptionBasicItem(
+  $input: updateMaterialOptionBasicInput!
+) {
+  updateMaterialOptionBasic(input: $input) {
+    materialOptionBasic {
+      id
+      stockQuantity
+      stockAlertThreshold
+    }
+  }
+}
+
+mutation deleteMaterialOptionBasicItem($id: ID!) {
+  deleteMaterialOptionBasic(input: { id: $id }) {
+    materialOptionBasic {
+      id
+    }
+  }
+}
+
+mutation createMaterialOptionConsumableItem(
+  $input: createMaterialOptionConsumableInput!
+) {
+  createMaterialOptionConsumable(input: $input) {
+    materialOptionConsumable {
+      id
+      stockQuantity
+      stockAlertThreshold
+    }
+  }
+}
+
+mutation updateMaterialOptionConsumableItem(
+  $input: updateMaterialOptionConsumableInput!
+) {
+  updateMaterialOptionConsumable(input: $input) {
+    materialOptionConsumable {
+      id
+      stockQuantity
+      stockAlertThreshold
+      allowBookingBeyondProjectedStock
+    }
+  }
+}
+
+mutation deleteMaterialOptionConsumableItem($id: ID!) {
+  deleteMaterialOptionConsumable(input: { id: $id }) {
+    materialOptionConsumable {
+      id
+    }
+  }
+}
+
+mutation createMaterialOptionAccessoryItem(
+  $input: createMaterialOptionAccessoryInput!
+) {
+  createMaterialOptionAccessory(input: $input) {
+    materialOptionAccessory {
+      id
+      linkedMaterial {
+        id
+      }
+    }
+  }
+}
+
+mutation updateMaterialOptionAccessoryItem(
+  $input: updateMaterialOptionAccessoryInput!
+) {
+  updateMaterialOptionAccessory(input: $input) {
+    materialOptionAccessory {
+      id
+      linkedMaterial {
+        id
+      }
+    }
+  }
+}
+
+mutation deleteMaterialOptionAccessoryItem($id: ID!) {
+  deleteMaterialOptionAccessory(input: { id: $id }) {
+    materialOptionAccessory {
+      id
+    }
+  }
+}

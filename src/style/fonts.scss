@@ -1,0 +1,3 @@
+// Fonts are self-hosted via next/font (see app/layout.tsx → --font-bricolage),
+// which removes the render-blocking Google Fonts request. Body/mono fall back to
+// system fonts (see src/theme/tokens/fonts.ts).

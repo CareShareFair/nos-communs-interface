@@ -1,0 +1,7 @@
+#import "../../../../../../graphql/fragments/networkWebhooks.graphql"
+
+query networkWebhookEndpoint($id: ID!) {
+  webhookEndpoint(id: $id) {
+    ...NetworkWebhook__Endpoint
+  }
+}

@@ -1,0 +1,28 @@
+fragment BookingSummaryModal__MaterialBooking on MaterialBooking {
+  id
+  createdAt
+  user {
+    ...UserCard__User
+  }
+  circle {
+    id
+    name
+    slug
+    logo {
+      id
+      contentUrl
+    }
+  }
+  price
+  status
+  slug
+  material {
+    ...MaterialCard__Material
+    ...MaterialHorizontalCard__Material
+  }
+  periods {
+    id
+    startDate
+    endDate
+  }
+}

@@ -1,0 +1,18 @@
+#import "../molecules/User/Network/NetworkLogo.graphql"
+
+query NetworkShowViewLoader_NetworkPreview($slug: String!) {
+  networks(slug: $slug, first: 1) {
+    edges {
+      node {
+        id
+        slug
+        description
+        deletedAt
+        circles {
+          totalCount
+        }
+        ...NetworkLogo
+      }
+    }
+  }
+}

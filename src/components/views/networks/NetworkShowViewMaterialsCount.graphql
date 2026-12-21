@@ -1,0 +1,5 @@
+query NetworkShowView_SearchMaterialsCount($circleSlugs: Iterable) {
+  searchMaterials(first: 1, circleSlugs: $circleSlugs) {
+    totalCount
+  }
+}

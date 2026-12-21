@@ -1,0 +1,131 @@
+#import "./myBookingVariantLines.graphql"
+
+query myBookingUnitsOptionsTab($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    status
+    requestedQuantity
+    ...MyBooking__VariantLines
+    maxRequestedQuantityForPeriod
+    material {
+      id
+      instanceManagementEnabled
+      stockOnlyMode
+      materialOptions(first: 50) {
+        edges {
+          node {
+            ...MaterialOptionPolymorphicFields
+          }
+        }
+      }
+      mainOwnership {
+        ownerIRI
+      }
+      instances {
+        edges {
+          node {
+            id
+            serialNumber
+            status
+          }
+        }
+      }
+    }
+    bookingOptions(first: 50) {
+      edges {
+        node {
+          id
+          quantity
+          quantityConsumed
+          lineTotalCents
+          pricingTypeSnapshot
+          flatFeeCentsSnapshot
+          percentOfBookingBpsSnapshot
+          consumableOverlappingReservationsReservedQuantity
+          consumableProjectedStockShortage
+          consumableRecommendedRestockQuantity
+          materialOption {
+            __typename
+            id
+            consumable
+            optional
+            hasStockManagement
+            minQuantityPerBooking
+            maxQuantityPerBooking
+            stockQuantity
+            stockAlertThreshold
+            ... on MaterialOptionBasic {
+              title
+              description
+              images(first: 1) {
+                edges {
+                  node {
+                    id
+                    contentUrl
+                    originalContentUrl
+                    legend
+                    originalUrl
+                  }
+                }
+              }
+            }
+            ... on MaterialOptionConsumable {
+              allowBookingBeyondProjectedStock
+              title
+              description
+              images(first: 1) {
+                edges {
+                  node {
+                    id
+                    contentUrl
+                    originalContentUrl
+                    legend
+                    originalUrl
+                  }
+                }
+              }
+            }
+            ... on MaterialOptionAccessory {
+              title
+              linkedMaterial {
+                name
+                slug
+                description
+                images(first: 1) {
+                  edges {
+                    node {
+                      id
+                      contentUrl
+                      originalContentUrl
+                      legend
+                      originalUrl
+                    }
+                  }
+                }
+              }
+            }
+          }
+          accessoryBooking {
+            requestedQuantity
+            material {
+              instanceManagementEnabled
+            }
+            periods {
+              id
+              startDate
+              endDate
+              price
+              priceInEuros
+              periodType
+              quantity
+              unitPriceInCents
+              unitPriceInEuros
+              totalPriceInEuros
+              effectiveInstanceCount
+            }
+          }
+        }
+      }
+    }
+  }
+}

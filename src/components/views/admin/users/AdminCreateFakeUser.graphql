@@ -1,0 +1,35 @@
+fragment AdminCreateFakeUser_User on User {
+  id
+  slug
+  firstname
+  lastname
+  fullname
+  email
+  gender
+  fakeUser
+  avatar {
+    contentUrl
+  }
+}
+
+mutation AdminCreateFakeUser(
+  $firstname: String
+  $lastname: String
+  $gender: String
+  $avatarFilename: String
+  $birthDate: String
+) {
+  createFakeUser(
+    input: {
+      firstname: $firstname
+      lastname: $lastname
+      gender: $gender
+      avatarFilename: $avatarFilename
+      birthDate: $birthDate
+    }
+  ) {
+    user {
+      ...AdminCreateFakeUser_User
+    }
+  }
+}

@@ -1,0 +1,10 @@
+mutation NetworkBuilder_CreateCommunity($input: createCircleInput!) {
+  createCircle(input: $input) {
+    circle {
+      id
+      slug
+      name
+      type
+    }
+  }
+}

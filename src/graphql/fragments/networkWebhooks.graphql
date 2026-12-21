@@ -1,0 +1,42 @@
+# Shared by the network webhooks screens (list, detail, form, journal) — see
+# src/components/views/networks/my/settings/webhooks/.
+
+fragment NetworkWebhook__Endpoint on WebhookEndpoint {
+  id
+  label
+  url
+  enabled
+  scope
+  subscribedEvents
+  maxAttempts
+  autoDisableOnFailure
+  consecutiveFailures
+  lastDeliveryAt
+  disabledAt
+  disabledReason
+  createdAtIso
+  networkId
+  networkName
+  networkSlug
+  # Never the secret itself: the API refuses to serialise it. This only says whether one is set.
+  hasSecret
+}
+
+fragment NetworkWebhook__Delivery on WebhookDelivery {
+  id
+  eventLabel
+  # The wire value (booking.created) — the enum field serialises as the PHP case name.
+  eventValue
+  eventId
+  status
+  httpStatus
+  attempts
+  error
+  occurredAt
+  deliveredAt
+  endpoint {
+    id
+    label
+    url
+  }
+}

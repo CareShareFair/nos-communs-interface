@@ -1,0 +1,21 @@
+fragment CommunityMemberCardContextualMenu_ChangePermissionMembership on CircleMembership {
+  id
+  permission
+  user {
+    firstname
+  }
+  permissionTransitionAvailables
+}
+
+mutation CommunityMemberCardContextualMenu_ChangePermission(
+  $id: ID!
+  $transition: String
+) {
+  changePermissionCircleMembership(
+    input: { id: $id, transition: $transition }
+  ) {
+    circleMembership {
+      ...CommunityMemberCardContextualMenu_ChangePermissionMembership
+    }
+  }
+}

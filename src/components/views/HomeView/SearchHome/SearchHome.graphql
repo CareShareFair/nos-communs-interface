@@ -1,0 +1,42 @@
+#import "../../../molecules/User/Circle/CircleLogo.graphql"
+
+# Images of the categories, matched by slug to the popular categories of `materialSearchFacets`
+# (whose counters carry no image, and a UUID where the IRI carries the slug). Not
+# context-dependent, so it may be cached.
+query SearchHomeCategoryImages {
+  materialCategories(first: 500) {
+    edges {
+      node {
+        id
+        slug
+        image {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+# Communities I am an active member of, with their type and my role, for "In your communities".
+# Not context-dependent (current user only), so it may be cached.
+query SearchHomeMyCommunities {
+  currentUser {
+    id
+    circleMemberships(first: 1000, status_list: ["ok"]) {
+      edges {
+        node {
+          id
+          permission
+          circle {
+            id
+            slug
+            type
+            customTypeLabel
+            ...CircleLogo
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+query searchMaterialsV2(
+  $searchTerms: String!
+  $circleSlugs: Iterable
+  $categoryIds: [String]
+  $networkIds: [String]
+  $freeOnly: Boolean
+  $maxDailyCents: Int
+  $withoutDeposit: Boolean
+  $withPhotos: Boolean
+  $publishedSince: String
+  $excludeMine: Boolean
+  $coManagedOnly: Boolean
+  $lentToCommunities: Boolean
+  $lentToMembers: Boolean
+  $center: String
+  $aroundCircleSlug: String
+  $radiusKm: Int
+  $bbox: String
+  $sort: String
+  $first: Int
+  $after: String
+) {
+  searchMaterials(
+    searchTerms: $searchTerms
+    circleSlugs: $circleSlugs
+    categoryIds: $categoryIds
+    networkIds: $networkIds
+    freeOnly: $freeOnly
+    maxDailyCents: $maxDailyCents
+    withoutDeposit: $withoutDeposit
+    withPhotos: $withPhotos
+    publishedSince: $publishedSince
+    excludeMine: $excludeMine
+    coManagedOnly: $coManagedOnly
+    lentToCommunities: $lentToCommunities
+    lentToMembers: $lentToMembers
+    center: $center
+    aroundCircleSlug: $aroundCircleSlug
+    radiusKm: $radiusKm
+    bbox: $bbox
+    sort: $sort
+    first: $first
+    after: $after
+  ) {
+    totalCount
+    edges {
+      node {
+        ...SearchResultRow__Material
+      }
+    }
+  }
+
+  materialSearchAlerts(name: $searchTerms) {
+    edges {
+      node {
+        ...SearchAlert
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+fragment ContactUserModal__User on User {
+  id
+  firstname
+  fullname
+  phoneNumber
+  avatar {
+    id
+    contentUrl
+  }
+  gender
+  email
+  settings {
+    preferedCommunicationMode
+  }
+}

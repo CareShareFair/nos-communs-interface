@@ -1,0 +1,37 @@
+#import "./myBookingVariantLines.graphql"
+
+mutation updateRequestedQuantityMaterialBooking(
+  $input: updateRequestedQuantityMaterialBookingInput!
+) {
+  updateRequestedQuantityMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      slug
+      status
+      requestedQuantity
+      price
+      priceInEuros
+      counterProposalPreviousPriceInEuros
+      periods {
+        id
+        price
+        priceInEuros
+        quantity
+        unitPriceInCents
+        unitPriceInEuros
+        totalPriceInEuros
+        effectiveInstanceCount
+        status
+      }
+      ...MyBooking__VariantLines
+      instances {
+        edges {
+          node {
+            id
+            serialNumber
+          }
+        }
+      }
+    }
+  }
+}

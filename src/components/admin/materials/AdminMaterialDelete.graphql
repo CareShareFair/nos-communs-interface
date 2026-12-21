@@ -1,0 +1,6 @@
+# « Supprimer » on a row of the materials list, and each step of the bulk deletion.
+mutation AdminMaterialDelete($id: ID!) {
+  deleteMaterial(input: { id: $id }) {
+    clientMutationId
+  }
+}

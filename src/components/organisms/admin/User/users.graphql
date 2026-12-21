@@ -1,0 +1,59 @@
+fragment UserList__User on User {
+  id
+  slug
+  firstname
+  lastname
+  email
+  gender
+  postalCode
+  city
+  phoneNumber
+  confirmed
+  createdAt
+  updatedAt
+  confirmed
+  avatar {
+    id
+    contentUrl
+  }
+}
+
+fragment UserList_UserCursorConnection on UserCursorConnection {
+  totalCount
+  pageInfo {
+    endCursor
+    startCursor
+    hasNextPage
+    hasPreviousPage
+  }
+}
+
+query users(
+  $lastname: String
+  $firstname: String
+  $confirmed: Boolean
+  $postalCode: String
+  $email: String
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  users(
+    firstname: $firstname
+    lastname: $lastname
+    confirmed: $confirmed
+    postalCode: $postalCode
+    email: $email
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    edges {
+      node {
+        ...UserList__User
+      }
+      cursor
+    }
+    ...UserList_UserCursorConnection
+  }
+}

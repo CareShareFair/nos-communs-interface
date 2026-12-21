@@ -1,0 +1,29 @@
+mutation availabilityPlanningEstimate(
+  $materialId: String
+  $startDate: String
+  $endDate: String
+  $quantity: Int
+  $selectedOptionsJson: String
+  $borrowerUserIri: String
+  $borrowerCircleIri: String
+  $variantLines: [RawInputObject]
+  $bookingId: String
+) {
+  estimateMaterialBooking(
+    input: {
+      materialId: $materialId
+      startDate: $startDate
+      endDate: $endDate
+      quantity: $quantity
+      selectedOptionsJson: $selectedOptionsJson
+      borrowerUserIri: $borrowerUserIri
+      borrowerCircleIri: $borrowerCircleIri
+      variantLines: $variantLines
+      bookingId: $bookingId
+    }
+  ) {
+    materialBooking {
+      ...BookingContext__MaterialBooking
+    }
+  }
+}

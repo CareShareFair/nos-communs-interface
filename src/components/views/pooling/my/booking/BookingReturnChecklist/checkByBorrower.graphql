@@ -1,0 +1,11 @@
+mutation checkByBorrowerReturnChecklistItem($id: ID!, $checked: Boolean!) {
+  checkByBorrowerMaterialBookingReturnChecklistItem(
+    input: { id: $id, checked: $checked }
+  ) {
+    materialBookingReturnChecklistItem {
+      id
+      checkedByBorrower
+      validatedByOwner
+    }
+  }
+}

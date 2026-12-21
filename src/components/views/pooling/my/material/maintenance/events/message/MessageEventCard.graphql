@@ -1,0 +1,14 @@
+mutation UpdateMessageEventCard($input: updateMessageEventInput!) {
+  updateMessageEvent(input: $input) {
+    messageEvent {
+      id
+      message
+      author {
+        slug
+      }
+      material {
+        id
+      }
+    }
+  }
+}

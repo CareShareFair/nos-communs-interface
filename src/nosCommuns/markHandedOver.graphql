@@ -1,0 +1,10 @@
+# Nos Communs (chantier 6 du lot 1) : « Marquer comme donné / vendu » (l'annonce passe en pause).
+mutation markMaterialHandedOver($id: ID!, $handedOver: Boolean!) {
+  updateMaterial(input: { id: $id, handedOver: $handedOver }) {
+    material {
+      id
+      status
+      handedOverAt
+    }
+  }
+}

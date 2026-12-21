@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /></head>
+<body>
+<script>
+(function () {
+  // Clear all oidc-client-ts user objects stored by the front app
+  Object.keys(localStorage)
+    .filter(function (k) { return k.indexOf('oidc.user:') === 0; })
+    .forEach(function (k) { localStorage.removeItem(k); });
+
+  // Remove the shared cookies (covers localhost and .domain variants)
+  var domains = ['localhost', '.localhost', window.location.hostname, '.' + window.location.hostname];
+  var cookiesToClear = ['user', 'access_token'];
+  domains.forEach(function (d) {
+    cookiesToClear.forEach(function (name) {
+      document.cookie = name + '=; max-age=0; path=/; domain=' + d + ';';
+    });
+  });
+
+  // Notify the parent window
+  try {
+    window.parent.postMessage({ type: 'communo:logout-done' }, '*');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

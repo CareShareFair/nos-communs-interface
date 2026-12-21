@@ -1,0 +1,9 @@
+query unitReductionPendingBookingsCount($material: ID!, $keptUnits: Int) {
+  pendingCountUnitReductionBookings(
+    material: $material
+    keptUnits: $keptUnits
+  ) {
+    count
+    reassignedCount
+  }
+}

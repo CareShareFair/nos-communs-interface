@@ -1,0 +1,45 @@
+#import "../../../../../../graphql/fragments/networkWebhooks.graphql"
+
+query networkWebhooksSettingsView($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    hasWebhooksFeature
+  }
+}
+
+query networkWebhookEndpoints($network: String!) {
+  webhookEndpoints(network: $network, first: 100) {
+    edges {
+      node {
+        ...NetworkWebhook__Endpoint
+      }
+    }
+  }
+}
+
+mutation createNetworkWebhookEndpoint($input: createWebhookEndpointInput!) {
+  createWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      ...NetworkWebhook__Endpoint
+      # One-time reveal: only ever non-null in THIS response, never readable afterwards.
+      generatedSecret
+    }
+  }
+}
+
+mutation updateNetworkWebhookEndpoint($input: updateWebhookEndpointInput!) {
+  updateWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      ...NetworkWebhook__Endpoint
+    }
+  }
+}
+
+mutation deleteNetworkWebhookEndpoint($input: deleteWebhookEndpointInput!) {
+  deleteWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      id
+    }
+  }
+}

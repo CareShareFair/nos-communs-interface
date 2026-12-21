@@ -1,0 +1,21 @@
+mutation createCircleCover($file: Upload!, $circle: ID!) {
+  createCircleImage: createCircleCover(
+    input: { imageFile: $file, circle: $circle }
+  ) {
+    circleImage: circleCover {
+      id
+      contentUrl
+    }
+  }
+}
+
+mutation createCircleLogo($file: Upload!, $circle: ID!) {
+  createCircleImage: createCircleLogo(
+    input: { imageFile: $file, circle: $circle }
+  ) {
+    circleImage: circleLogo {
+      id
+      contentUrl
+    }
+  }
+}

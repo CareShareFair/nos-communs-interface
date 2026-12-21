@@ -1,0 +1,43 @@
+query Notifications(
+  $first: Int
+  $afterCursor: String
+  $beforeCursor: String
+  $read: String
+) {
+  notifications(
+    first: $first
+    after: $afterCursor
+    before: $beforeCursor
+    read: $read
+  ) {
+    edges {
+      node {
+        id
+        type
+        context
+        scopeType
+        scopeIri
+        scopeName
+        params
+        createdAt
+        updatedAt
+        readAt
+        readByUsers(first: 50) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+      }
+      cursor
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    totalCount
+  }
+}

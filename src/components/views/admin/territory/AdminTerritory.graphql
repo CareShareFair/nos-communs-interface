@@ -1,0 +1,36 @@
+fragment AdminTerritory_Circle on Circle {
+  id
+  name
+  slug
+  type
+  territorySiret
+  territoryName
+  territoryPopulation
+  territoryPopulationSource
+  territoryPopulationValidated
+}
+
+mutation AdminValidateNetworkPopulation(
+  $input: validateTerritoryPopulationNetworkInput!
+) {
+  validateTerritoryPopulationNetwork(input: $input) {
+    network {
+      id
+      territoryPopulationValidated
+      communitiesPopulation
+      billablePopulation
+      billablePopulationFromCommunities
+      billablePopulationStatus
+    }
+  }
+}
+
+mutation AdminValidateCirclePopulation(
+  $input: validateTerritoryPopulationCircleInput!
+) {
+  validateTerritoryPopulationCircle(input: $input) {
+    circle {
+      ...AdminTerritory_Circle
+    }
+  }
+}

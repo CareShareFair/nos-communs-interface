@@ -1,0 +1,53 @@
+fragment AdminNetworkSubscription__Subscription on NetworkSubscription {
+  id
+  price
+  seats
+  status
+  startDate
+  endDate
+  network {
+    id
+    name
+  }
+}
+
+fragment AdminNetworkSubscriptionsList__SubscriptionCursorConnection on NetworkSubscriptionCursorConnection {
+  totalCount
+  pageInfo {
+    endCursor
+    startCursor
+    hasNextPage
+    hasPreviousPage
+  }
+}
+
+query adminNetworkSubscriptions(
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  networkSubscriptions(
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    edges {
+      node {
+        ...AdminNetworkSubscription__Subscription
+      }
+      cursor
+    }
+    ...AdminNetworkSubscriptionsList__SubscriptionCursorConnection
+  }
+}
+
+query adminNetworksForSubscriptions {
+  networks {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+}

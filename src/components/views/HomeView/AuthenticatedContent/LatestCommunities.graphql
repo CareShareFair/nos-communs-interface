@@ -1,0 +1,9 @@
+query LatestCommunities($first: Int) {
+  circles(first: $first, order: { createdAt: "desc" }) {
+    edges {
+      node {
+        ...CommunityCard_Community
+      }
+    }
+  }
+}

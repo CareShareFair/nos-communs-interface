@@ -1,0 +1,18 @@
+mutation updateInstancesMaterialBooking(
+  $input: updateInstancesMaterialBookingInput!
+) {
+  updateInstancesMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      slug
+      instances {
+        edges {
+          node {
+            id
+            serialNumber
+          }
+        }
+      }
+    }
+  }
+}

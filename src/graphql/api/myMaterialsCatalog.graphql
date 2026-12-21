@@ -1,0 +1,54 @@
+query MyMaterialsCatalog(
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+  $statusesList: [String]
+  $searchTerms: String
+  $excludeIds: String
+) {
+  myMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+    status_list: $statusesList
+    searchTerms: $searchTerms
+    excludeIds: $excludeIds
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        id
+        slug
+        name
+        description
+        brand
+        model
+        reference
+        instanceManagementEnabled
+        category {
+          id
+          name
+          slug
+        }
+        images {
+          edges {
+            node {
+              id
+              contentUrl
+              legend
+              originalUrl
+            }
+          }
+        }
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}

@@ -1,0 +1,18 @@
+query searchCircle($searchTerms: String!, $first: Int = 100) {
+  searchCircles(searchTerms: $searchTerms, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+        city
+        description
+      }
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    totalCount
+  }
+}

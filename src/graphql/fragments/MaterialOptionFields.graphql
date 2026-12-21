@@ -1,0 +1,80 @@
+# Interface `MaterialOptionShared` : champs communs à tous les types.
+# Titre, description, tarif et images : uniquement basic / consommable.
+# Accessoire : donne d’affichage via `linkedMaterial` (nom, desc, images du matériel lié).
+
+fragment MaterialOptionPolymorphicFields on MaterialOptionShared {
+  __typename
+  id
+  active
+  enabledByDefault
+  optional
+  hasStockManagement
+  minQuantityPerBooking
+  maxQuantityPerBooking
+  refundableIfUnused
+  consumable
+  stockQuantity
+  stockAlertThreshold
+  ... on MaterialOptionBasic {
+    title
+    description
+    pricingType
+    flatFeeCents
+    percentOfBookingBps
+    images(first: 20) {
+      edges {
+        node {
+          id
+          contentUrl
+          originalContentUrl
+          legend
+          alt
+          originalUrl
+        }
+      }
+    }
+  }
+  ... on MaterialOptionConsumable {
+    allowBookingBeyondProjectedStock
+    title
+    description
+    pricingType
+    flatFeeCents
+    percentOfBookingBps
+    images(first: 20) {
+      edges {
+        node {
+          id
+          contentUrl
+          originalContentUrl
+          legend
+          alt
+          originalUrl
+        }
+      }
+    }
+  }
+  ... on MaterialOptionAccessory {
+    linkedMaterial {
+      id
+      name
+      slug
+      description
+      userPricingPeriods
+      instanceManagementEnabled
+      stockOnlyMode
+      images(first: 8) {
+        edges {
+          node {
+            id
+            contentUrl
+            originalContentUrl
+            legend
+            alt
+            originalUrl
+          }
+        }
+      }
+    }
+  }
+}

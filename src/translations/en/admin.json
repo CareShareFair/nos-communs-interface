@@ -1,0 +1,2587 @@
+{
+  "title": "COMMUNO Administration",
+  "subtitle": "Administrative dashboard",
+  "adminLabel": "Admin",
+  "actions": {
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "filter": "Filter",
+    "reset": "Reset",
+    "more": "More actions",
+    "apply": "Apply",
+    "clear": "Clear"
+  },
+  "shortcuts": {
+    "closeDrawer": "Press Escape to close",
+    "toggleFilter": "Toggle filter"
+  },
+  "keyboardShortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Ctrl + K opens the command palette. Outside a field, press Shift twice then a letter to go to a section.",
+    "general": "General",
+    "letterNavigation": "After pressing Shift twice",
+    "page": "On this page",
+    "noContextualShortcuts": "No shortcut specific to this page",
+    "openPalette": "Open the command palette",
+    "doubleShift": "Navigate by letter",
+    "showHelp": "Show keyboard shortcuts",
+    "adminHome": "Admin Home",
+    "keys": {
+      "ctrl": "Ctrl",
+      "shift": "Shift",
+      "alt": "Alt",
+      "meta": "Meta",
+      "enter": "Enter",
+      "escape": "Escape",
+      "space": "Space"
+    }
+  },
+  "backToAppFront": "Back to app",
+  "navigation": {
+    "dashboard": "Dashboard",
+    "sections": {
+      "platform": "Product",
+      "revenue": "Plans & Revenue"
+    },
+    "entitiesManagement": {
+      "title": "Entities management",
+      "users": "Users",
+      "materials": "Materials",
+      "categories": "Categories",
+      "tech": "Tech",
+      "subscriptions": "Subscriptions",
+      "plans": "Plans",
+      "communities": "Communities",
+      "networks": "Networks",
+      "announcements": "Announcements",
+      "invitations": "Invitations",
+      "bookings": "Bookings",
+      "journal": "Journal"
+    },
+    "userMenu": "User menu"
+  },
+  "menu": {
+    "configuration": {
+      "label": "Configuration",
+      "instance": {
+        "label": "Instance"
+      }
+    },
+    "accountManagement": {
+      "label": "Account Management",
+      "users": {
+        "label": "Users"
+      }
+    },
+    "communities": {
+      "label": "Communities"
+    },
+    "pooling": {
+      "label": "Pooling",
+      "material": {
+        "label": "Materials",
+        "booking": {
+          "label": "Bookings"
+        }
+      },
+      "categories": {
+        "label": "Categories"
+      }
+    }
+  },
+  "accountManagement": {
+    "users": {
+      "title": "User Management",
+      "subtitle": "Manage platform user accounts",
+      "table": {
+        "title": "{{count}} user",
+        "title_one": "{{count}} user",
+        "title_other": "{{count}} users",
+        "avatar": "Avatar",
+        "fullname": "Full name",
+        "firstname": "First name",
+        "lastname": "Last name",
+        "email": "Email",
+        "postalCode": "Postal code",
+        "city": "City",
+        "location": "Location",
+        "phoneNumber": "Phone",
+        "gender": "Gender",
+        "createdAt": "Created",
+        "updatedAt": "Updated",
+        "lastLoginAt": "Last login",
+        "managedMaterials": "Materials",
+        "bookingsAsOwner": "Bookings as owner",
+        "bookingsAsBorrower": "Bookings as borrower",
+        "status": {
+          "label": "Status",
+          "confirmed": "Confirmed",
+          "notConfirmed": "Not confirmed",
+          "enabled": "Enabled",
+          "disabled": "Disabled",
+          "totpEnabled": "Two-factor authentication (2FA) enabled",
+          "totpEnabledTooltip": "Two-factor authentication is on: this account signs in with an authenticator app and a one-time code.",
+          "totpRemoveClickTooltip": "Remove two-factor authentication for this account (super-admin).",
+          "choices": {
+            "confirmed": "Confirmed",
+            "notConfirmed": "Not confirmed",
+            "enabled": "Enabled",
+            "disabled": "Disabled"
+          },
+          "allStatuses": "All statuses",
+          "confirmed_male": "Confirmed",
+          "confirmed_female": "Confirmed",
+          "confirmed_nonBinary": "Confirmed",
+          "notConfirmed_male": "Not confirmed",
+          "notConfirmed_female": "Not confirmed",
+          "notConfirmed_nonBinary": "Not confirmed",
+          "enabled_male": "Enabled",
+          "enabled_female": "Enabled",
+          "enabled_nonBinary": "Enabled",
+          "disabled_male": "Disabled",
+          "disabled_female": "Disabled",
+          "disabled_nonBinary": "Disabled"
+        },
+        "type": {
+          "label": "Account type",
+          "real": "Real users",
+          "fake": "Template users"
+        },
+        "confirmation": {
+          "label": "Confirmation"
+        }
+      },
+      "edit": {
+        "title": "Edit user",
+        "profilePhoto": "Profile photo",
+        "profilePhotoDesc": "Manage user's profile picture",
+        "changePhoto": "Change photo",
+        "photoRequirements": "JPG, GIF or PNG. Max 3MB",
+        "personalInfo": "Personal information",
+        "personalInfoDesc": "Basic user information",
+        "contactInfo": "Contact information",
+        "contactInfoDesc": "User contact details",
+        "address": "Address",
+        "addressDesc": "User location information",
+        "accountSettings": "Account settings",
+        "accountSettingsDesc": "User account configuration and status",
+        "bio": "Biography",
+        "bioPlaceholder": "Tell us about yourself...",
+        "bioHelper": "A short personal description",
+        "phone": "Phone",
+        "phonePlaceholder": "+1 (555) 123-4567",
+        "streetAddress": "Street address",
+        "streetAddressPlaceholder": "123 Main Street",
+        "postalCode": "Postal code",
+        "postalCodePlaceholder": "12345",
+        "city": "City",
+        "cityPlaceholder": "New York",
+        "country": "Country",
+        "countryPlaceholder": "United States",
+        "accountConfirmed": "Account confirmed",
+        "confirmed": "Confirmed",
+        "notConfirmed": "Not confirmed",
+        "confirmationHelper": "Indicates if the user has confirmed their email address",
+        "confirmationHelper_male": "Indicates if the user has confirmed his email address",
+        "confirmationHelper_female": "Indicates if the user has confirmed her email address",
+        "confirmationHelper_nonBinary": "Indicates if the user has confirmed their email address",
+        "gender": {
+          "label": "Gender",
+          "male": "Male",
+          "female": "Female",
+          "other": "Other"
+        },
+        "selectGender": "Select gender",
+        "success": "User updated successfully",
+        "error": "Error updating user",
+        "userNotFound": "User not found",
+        "insuranceCertificate": {
+          "description": "Manage the user's insurance certificate. Validation is a toggle that makes the certificate publicly visible.",
+          "validation": {
+            "label": "Certificate Validation",
+            "hint": "Toggle the validation of the insurance certificate. A validated certificate is publicly visible.",
+            "validate": "Validate Certificate",
+            "unvalidate": "Unvalidate Certificate",
+            "validated": "Certificate validated"
+          }
+        },
+        "title_male": "Edit user",
+        "title_female": "Edit user",
+        "profilePhotoDesc_male": "Manage the user's profile photo",
+        "profilePhotoDesc_female": "Manage the user's profile photo",
+        "personalInfoDesc_male": "Basic information about the user",
+        "personalInfoDesc_female": "Basic information about the user",
+        "contactInfoDesc_male": "The user's contact details",
+        "contactInfoDesc_female": "The user's contact details",
+        "addressDesc_male": "The user's location information",
+        "addressDesc_female": "The user's location information",
+        "accountSettingsDesc_male": "User account configuration and status",
+        "accountSettingsDesc_female": "User account configuration and status",
+        "confirmed_male": "Confirmed",
+        "confirmed_female": "Confirmed",
+        "confirmed_nonBinary": "Confirmed",
+        "notConfirmed_male": "Not confirmed",
+        "notConfirmed_female": "Not confirmed",
+        "notConfirmed_nonBinary": "Not confirmed",
+        "success_male": "User updated successfully",
+        "success_female": "User updated successfully",
+        "success_nonBinary": "User updated successfully",
+        "error_male": "Error while updating the user",
+        "error_female": "Error while updating the user",
+        "error_nonBinary": "Error while updating the user",
+        "userNotFound_male": "User not found",
+        "userNotFound_female": "User not found",
+        "userNotFound_nonBinary": "User not found"
+      },
+      "actions": {
+        "enable": "Enable",
+        "disable": "Disable",
+        "impersonate": {
+          "label": "Login as",
+          "tooltip": "Login as {{name}}",
+          "success": "Successfully logged in as {{name}}",
+          "success_male": "Successfully logged in as {{name}}",
+          "success_female": "Successfully logged in as {{name}}",
+          "success_nonBinary": "Successfully logged in as {{name}}",
+          "error": "Error logging in as user",
+          "noToken": "No authentication token returned by the server.",
+          "notImplemented": "This feature will be available soon"
+        },
+        "endImpersonation": {
+          "label": "Return to my account",
+          "signOutHint": "Signing out. Sign in again with your administrator account if needed.",
+          "success": "Returned to {{name}}'s account",
+          "successDefault": "Returned to your administrator session",
+          "success_male": "Returned to {{name}}'s account",
+          "success_female": "Returned to {{name}}'s account",
+          "success_nonBinary": "Returned to {{name}}'s account",
+          "error": "Could not end impersonation",
+          "noData": "No original account data found",
+          "restoreFailed": "Could not restore your administrator session. Signing out completely.",
+          "noSnapshotFallback": "No saved administrator session in this tab. Signing out completely."
+        },
+        "statusChanged": "User {{name}} has been {{status}}",
+        "statusChangeError": "Error changing user status: {{error}}",
+        "confirmEnable": {
+          "title": "Enable user",
+          "body": "Are you sure you want to enable user {{name}}?",
+          "button": "Enable user",
+          "title_male": "Enable user",
+          "title_female": "Enable user",
+          "body_male": "Are you sure you want to enable user {{name}}?",
+          "body_female": "Are you sure you want to enable user {{name}}?",
+          "body_nonBinary": "Are you sure you want to enable user {{name}}?",
+          "button_male": "Enable user",
+          "button_female": "Enable user",
+          "button_nonBinary": "Enable user"
+        },
+        "confirmDisable": {
+          "title": "Disable user",
+          "body": "Are you sure you want to disable user {{name}}? This will prevent them from logging in.",
+          "button": "Disable user",
+          "title_male": "Disable user",
+          "title_female": "Disable user",
+          "body_male": "Are you sure you want to disable user {{name}}? This will prevent them from logging in.",
+          "body_female": "Are you sure you want to disable user {{name}}? This will prevent them from logging in.",
+          "body_nonBinary": "Are you sure you want to disable user {{name}}? This will prevent them from logging in.",
+          "button_male": "Disable user",
+          "button_female": "Disable user",
+          "button_nonBinary": "Disable user"
+        },
+        "confirmRemoveTotp": {
+          "title": "Remove two-factor authentication",
+          "body": "Remove OTP (2FA) for {{name}}? They will be able to sign in without a one-time code.",
+          "button": "Remove 2FA",
+          "title_male": "Remove two-factor authentication",
+          "title_female": "Remove two-factor authentication",
+          "title_nonBinary": "Remove two-factor authentication",
+          "body_male": "Remove OTP authentication (2FA) for {{name}}? They will be able to log in again without a one-time code.",
+          "body_female": "Remove OTP authentication (2FA) for {{name}}? They will be able to log in again without a one-time code.",
+          "body_nonBinary": "Remove OTP authentication (2FA) for {{name}}? They will be able to log in again without a one-time code.",
+          "button_male": "Remove 2FA",
+          "button_female": "Remove 2FA",
+          "button_nonBinary": "Remove 2FA"
+        },
+        "removeTotpSuccess": "Two-factor authentication was removed for {{name}}.",
+        "removeTotpError": "Could not remove 2FA: {{error}}",
+        "createFake": {
+          "button": "Create demo account",
+          "title": "Create demo account",
+          "firstnamePlaceholder": "First name",
+          "lastnamePlaceholder": "Last name",
+          "genderMale": "Male",
+          "genderFemale": "Female",
+          "genderNonBinary": "Non-binary",
+          "birthDate": "Birth date",
+          "confirm": "Create",
+          "regenerateAvatar": "Change avatar",
+          "regenerateAll": "Regenerate",
+          "tooltip": "This account is for demo usage only. Outgoing emails will be available in the internal centralized mailbox.",
+          "success": "Fake user created successfully.",
+          "error": "Could not create fake user: {{error}}",
+          "viewProfile": "Open profile"
+        },
+        "convertToFake": {
+          "button": "Convert to fake user",
+          "success": "{{name}} was converted to fake user.",
+          "selfSuccess": "Your account was converted to fake user.",
+          "error": "Could not convert user to fake user: {{error}}",
+          "success_male": "{{name}} has been converted to a fake account.",
+          "success_female": "{{name}} has been converted to a fake account.",
+          "success_nonBinary": "{{name}} has been converted to a fake account."
+        },
+        "statusChanged_enabled": "User {{name}} has been enabled",
+        "statusChanged_disabled": "User {{name}} has been disabled",
+        "statusChanged_enabled_male": "User {{name}} has been enabled",
+        "statusChanged_enabled_female": "User {{name}} has been enabled",
+        "statusChanged_enabled_nonBinary": "User {{name}} has been enabled",
+        "statusChanged_disabled_male": "User {{name}} has been disabled",
+        "statusChanged_disabled_female": "User {{name}} has been disabled",
+        "statusChanged_disabled_nonBinary": "User {{name}} has been disabled",
+        "statusChangeError_male": "Error while changing the user's status: {{error}}",
+        "statusChangeError_female": "Error while changing the user's status: {{error}}",
+        "statusChangeError_nonBinary": "Error while changing the user's status: {{error}}",
+        "removeTotpSuccess_male": "Two-factor authentication has been removed for {{name}}.",
+        "removeTotpSuccess_female": "Two-factor authentication has been removed for {{name}}.",
+        "removeTotpSuccess_nonBinary": "Two-factor authentication has been removed for {{name}}.",
+        "removeTotpError_male": "Unable to remove 2FA: {{error}}",
+        "removeTotpError_female": "Unable to remove 2FA: {{error}}",
+        "removeTotpError_nonBinary": "Unable to remove 2FA: {{error}}"
+      },
+      "filters": {
+        "createdAt": {
+          "title": "Creation date",
+          "startDate": {
+            "title": "From",
+            "placeholder": "Start date..."
+          },
+          "endDate": {
+            "title": "To",
+            "placeholder": "End date..."
+          }
+        }
+      }
+    }
+  },
+  "dashboard": {
+    "newUsersLastMonths": "New users (last 3 months)",
+    "newUsersLastMonthsDescription": "Evolution of new registered users",
+    "newMaterialsLastMonths": "New materials (last 3 months)",
+    "newMaterialsLastMonthsDescription": "Evolution of new materials added",
+    "userStats": {
+      "totalUsers": "Total users",
+      "totalUsersDesc": "All registered users",
+      "confirmedUsers": "Confirmed users",
+      "confirmedUsersDesc": "{{rate}}% confirmation rate",
+      "unconfirmedUsers": "Pending confirmation",
+      "unconfirmedUsersDesc": "Unconfirmed accounts",
+      "newThisMonth": "New this month",
+      "newThisMonthDesc": "{{month}}",
+      "newThisPeriod": "New in period",
+      "newThisPeriodDesc": "{{period}}",
+      "growthTitle": "User growth - {{period}}",
+      "newUsers": "new",
+      "newUsers_one": "new",
+      "confirmed": "confirmed",
+      "confirmationRate": "Account confirmation rate",
+      "confirmationRateLabel": "Confirmation rate",
+      "confirmationRateDesc": "{{confirmed}} confirmed out of {{total}} users",
+      "confirmationRateDesc_one": "{{confirmed}} confirmed out of {{total}} user",
+      "confirmed_male": "confirmed",
+      "confirmed_female": "confirmed",
+      "confirmed_nonBinary": "confirmed",
+      "confirmationRateDesc_male": "{{confirmed}} confirmed out of {{total}} users",
+      "confirmationRateDesc_female": "{{confirmed}} confirmed out of {{total}} users",
+      "confirmationRateDesc_nonBinary": "{{confirmed}} confirmed out of {{total}} users"
+    },
+    "recentUsers": {
+      "title": "Recent users",
+      "viewAll": "View all",
+      "loading": "Loading...",
+      "noUsers": "No users found"
+    },
+    "userChart": {
+      "title": "User evolution",
+      "loading": "Loading...",
+      "noData": "No data available for this period",
+      "totalUsers": "Total",
+      "confirmedUsers": "Confirmed",
+      "unconfirmedUsers": "Unconfirmed",
+      "weekLabel": "Week",
+      "usersLabel": "Users"
+    },
+    "periodFilter": {
+      "title": "Analysis period",
+      "range": "From {{start}} to {{end}}",
+      "periods": {
+        "last7days": "Last 7 days",
+        "last30days": "Last 30 days",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "thisQuarter": "Current quarter",
+        "lastQuarter": "Last quarter",
+        "thisSemester": "Current semester",
+        "lastSemester": "Last semester",
+        "thisYear": "Current year",
+        "lastYear": "Last year",
+        "custom": "Custom period"
+      },
+      "customPeriod": {
+        "title": "Select a custom period",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "apply": "Apply",
+        "clear": "Clear",
+        "invalidRange": "Start date must be before end date"
+      }
+    }
+  },
+  "statistics": {
+    "users": "Users",
+    "invitations": "Invitations",
+    "communities": "Communities",
+    "materials": "Materials",
+    "bookings": "Bookings"
+  },
+  "communities": {
+    "title": "Community Management",
+    "subtitle": "Manage platform communities",
+    "list": {
+      "badge": "{{count}} communities"
+    },
+    "table": {
+      "logo": "Logo",
+      "name": "Name",
+      "location": "Location",
+      "members": "Members",
+      "visibility": "Visibility",
+      "createdAt": "Created",
+      "public": "Public",
+      "private": "Private",
+      "title": "{{count}} community",
+      "title_one": "{{count}} community",
+      "title_other": "{{count}} communities"
+    },
+    "detail": {
+      "title": "Community Details",
+      "basicInfo": "Basic information",
+      "basicInfoDesc": "General community information",
+      "locationInfo": "Location information",
+      "locationInfoDesc": "Community address and coordinates",
+      "managementInfo": "Management",
+      "managementInfoDesc": "Community administrators",
+      "hierarchyInfo": "Hierarchy",
+      "hierarchyInfoDesc": "Parent-child relationships of the community",
+      "accountInfo": "Account information",
+      "accountInfoDesc": "Creation and modification dates",
+      "createdAt": "Created on",
+      "updatedAt": "Updated on"
+    },
+    "edit": {
+      "success": "Community updated successfully",
+      "error": "Error updating community"
+    },
+    "form": {
+      "address": {
+        "label": "Address"
+      },
+      "parents": {
+        "label": "Parent communities",
+        "helperText": "Select one or more parent communities.",
+        "searchPlaceholder": "Search a community...",
+        "placeholder": "Add a parent community",
+        "noOptions": "No community available"
+      },
+      "insuranceCertificate": {
+        "description": "As an administrator, you can validate the insurance certificate and set validity dates. Once validated, the certificate will be publicly visible.",
+        "validation": {
+          "label": "Certificate validation",
+          "hint": "Click the button to validate or unvalidate the certificate.",
+          "validate": "Validate certificate",
+          "validated": "Certificate validated",
+          "unvalidate": "Unvalidate"
+        }
+      }
+    },
+    "filters": {
+      "title": "Community Filters",
+      "name": {
+        "title": "Community name",
+        "placeholder": "Search by name..."
+      },
+      "slug": {
+        "title": "Slug",
+        "placeholder": "Search by slug..."
+      },
+      "description": {
+        "title": "Description",
+        "placeholder": "Search in description..."
+      },
+      "city": {
+        "title": "City",
+        "placeholder": "Search by city..."
+      },
+      "explicitLocationLabel": {
+        "title": "Location label",
+        "placeholder": "Search by location label..."
+      },
+      "indexable": {
+        "title": "Visibility",
+        "public": "Public",
+        "private": "Private"
+      },
+      "type": {
+        "label": "Community type",
+        "all": "All",
+        "normal": "Regular communities",
+        "demo": "Demo communities"
+      }
+    }
+  },
+  "networks": {
+    "title": "Networks Management",
+    "subtitle": "Manage platform networks",
+    "list": {
+      "badge": "{{count}} networks",
+      "count": "Networks ({{count}})",
+      "templatesBadge": "{{count}} template networks"
+    },
+    "table": {
+      "name": "Name",
+      "slug": "Slug",
+      "communities": "Communities",
+      "members": "Members",
+      "status": "Status",
+      "statusActive": "Active",
+      "statusDisabled": "Disabled",
+      "subscription": "Subscription",
+      "subscriptionNone": "None",
+      "subscriptionSeats": "Seats: {{seats}}",
+      "actionsAriaLabel": "Actions {{name}}",
+      "templateColumn": "Template / source",
+      "templateModelBadge": "Template",
+      "demoBadge": "Demo",
+      "clonedFrom": "Cloned from: {{name}}"
+    },
+    "filters": {
+      "all": "All",
+      "isTemplate": {
+        "label": "Template network",
+        "yes": "Templates only",
+        "no": "Exclude templates"
+      },
+      "isDemo": {
+        "label": "Demo project",
+        "yes": "Demo only",
+        "no": "Exclude demo"
+      },
+      "type": {
+        "label": "Network type",
+        "all": "All",
+        "normal": "Normal network",
+        "template": "Template network",
+        "demo": "Demo network"
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "logo": "Logo"
+    },
+    "actions": {
+      "create": "Create a network",
+      "viewDetail": "View details",
+      "subscription": "Subscription",
+      "cloneFromTemplate": "Create a network from this template",
+      "markAsTemplate": "Mark as template",
+      "unmarkAsTemplate": "Remove template flag",
+      "markAsTemplateSuccess": "Template flag updated",
+      "markAsTemplateError": "Could not update template flag"
+    },
+    "duplicate": {
+      "title": "Duplicate template “{{name}}”",
+      "submit": "Start duplication",
+      "isDemoLabel": "Mark the new network as a demo project",
+      "progressTitle": "Duplication in progress",
+      "success": "Network created from template",
+      "startError": "Could not start duplication",
+      "errorAuth": "Session expired or not signed in",
+      "errorGeneric": "Something went wrong",
+      "phase": {
+        "queued": "Queued…",
+        "running": "Copying…",
+        "completed": "Completed",
+        "failed": "Failed"
+      }
+    },
+    "detail": {
+      "title": "Network details",
+      "subscription": {
+        "title": "Subscription",
+        "none": "No subscription",
+        "manage": "Manage subscription",
+        "goToSubscriptions": "Subscriptions management",
+        "plan": "Plan"
+      },
+      "communities": {
+        "title": "Communities ({{count}})",
+        "empty": "No community"
+      },
+      "members": {
+        "title": "Members ({{count}})",
+        "empty": "No member",
+        "user": "User",
+        "permission": "Permission",
+        "status": "Status"
+      }
+    },
+    "edit": {
+      "title": "Network edit",
+      "subtitle": "Edit network information",
+      "success": "Network updated",
+      "error": "Error while updating network",
+      "communities": {
+        "availableTitle": "Available communities",
+        "selectedTitle": "Selected communities ({{count}})",
+        "searchPlaceholder": "Search community...",
+        "emptyAvailable": "No available community",
+        "emptySelected": "No selected community",
+        "seatsLimitReachedTitle": "Community limit reached",
+        "seatsLimitReachedDescription": "This network has reached its subscription limit ({{count}} communities).",
+        "manageSubscription": "Manage subscription"
+      },
+      "members": {
+        "availableTitle": "Available users",
+        "selectedTitle": "Selected members ({{count}})",
+        "searchPlaceholder": "Search user...",
+        "emptyAvailable": "No available user",
+        "emptySelected": "No selected member",
+        "notPersistedInfo": "Member changes are prepared in the UI but are not persisted yet on the API side.",
+        "limitError": "Cannot add more than {{count}} members (seats limit).",
+        "permissionLabel": "Permission",
+        "permissions": {
+          "administrator": "Administrator",
+          "owner": "Owner"
+        }
+      }
+    },
+    "bulkSelector": {
+      "addAllVisible": "Add all visible page items",
+      "clearSelected": "Clear selection",
+      "emptyAvailable": "No result",
+      "emptySelected": "No selected item",
+      "availableTitle": "Available ({{count}})",
+      "selectedTitle": "Selected ({{count}})",
+      "selectedBadge": "Already selected",
+      "clickToSelect": "Click to select",
+      "remove": "Remove"
+    },
+    "subscriptionDialog": {
+      "createTitle": "Create trial subscription",
+      "editTitle": "Edit subscription",
+      "createSuccess": "Trial subscription created",
+      "updateSuccess": "Subscription updated",
+      "saveError": "Error while saving subscription",
+      "fields": {
+        "plan": "Plan",
+        "seats": "Seats",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "price": "Unit price (optional)"
+      },
+      "validation": {
+        "planRequired": "Plan is required",
+        "seatsRequired": "Seats are required",
+        "seatsMin": "Minimum 1 seat",
+        "startDateRequired": "Start date is required",
+        "nameRequired": "Name is required"
+      }
+    },
+    "forbidden": "Admin access required",
+    "loadError": "Loading error",
+    "emptyDescription": "No description",
+    "validation": {
+      "nameRequired": "Name is required"
+    }
+  },
+  "invitations": {
+    "title": "Invitation Management"
+  },
+  "materials": {
+    "title": "Material Management",
+    "subtitle": "Manage platform materials",
+    "materials": "materials",
+    "searchPlaceholder": "Search for a material...",
+    "filtersLabel": "Filters",
+    "actions": {
+      "forkAsTemplate": "Duplicate as template",
+      "forkAsTemplateSuccess": "Material \"{{name}}\" has been successfully duplicated as a template",
+      "forkAsTemplateError": "An error occurred while duplicating the material as a template",
+      "assignCategory": {
+        "button": "Apply category",
+        "selectPlaceholder": "Choose a category…",
+        "invalidCategory": "Category not found.",
+        "success_one": "Category updated for {{count}} material",
+        "success_other": "Category updated for {{count}} materials",
+        "error": "Error while updating category"
+      },
+      "delete": {
+        "success": "Material deleted successfully",
+        "error": "An error occurred while deleting the material",
+        "confirm": {
+          "title": "Delete this material",
+          "title_male": "Delete this material",
+          "title_female": "Delete this material",
+          "title_nonBinary": "Delete this material",
+          "body": "Are you sure you want to delete this material? This action cannot be undone.",
+          "body_male": "Are you sure you want to delete this material? This action cannot be undone.",
+          "body_female": "Are you sure you want to delete this material? This action cannot be undone.",
+          "body_nonBinary": "Are you sure you want to delete this material? This action cannot be undone.",
+          "button": "Delete material",
+          "button_male": "Delete material",
+          "button_female": "Delete material",
+          "button_nonBinary": "Delete material"
+        },
+        "bulkTitle": "Delete materials",
+        "bulkDescription_one": "Are you sure you want to delete the selected material? This action cannot be undone.",
+        "bulkDescription_other": "Are you sure you want to delete the {{count}} selected materials? This action cannot be undone.",
+        "bulkSuccess_one": "{{count}} material deleted successfully",
+        "bulkSuccess_other": "{{count}} materials deleted successfully"
+      },
+      "logBook": "Log book"
+    },
+    "table": {
+      "title": "{{count}} material",
+      "title_one": "{{count}} material",
+      "title_other": "{{count}} materials",
+      "material": "Material",
+      "owner": "Owner",
+      "brand": "Brand",
+      "model": "Model",
+      "price": "Price",
+      "status": "Status",
+      "createdAt": "Created",
+      "noOwner": "No owner",
+      "published": "Published",
+      "draft": "Draft",
+      "storage": "Storage location"
+    },
+    "filters": {
+      "period": {
+        "title": "Period"
+      },
+      "search": {
+        "title": "Search"
+      },
+      "precise": {
+        "title": "Precise filters"
+      },
+      "name": {
+        "title": "Name",
+        "placeholder": "Material name..."
+      },
+      "description": {
+        "title": "Description",
+        "placeholder": "Description..."
+      },
+      "brand": {
+        "title": "Brand",
+        "placeholder": "Brand..."
+      },
+      "model": {
+        "title": "Model",
+        "placeholder": "Model..."
+      },
+      "reference": {
+        "title": "Reference",
+        "placeholder": "Reference..."
+      },
+      "searchTerms": {
+        "title": "Global search",
+        "placeholder": "Search in all fields..."
+      },
+      "category_name": {
+        "title": "Category",
+        "placeholder": "Category...",
+        "all": "All categories",
+        "searchFilter": "Filter categories…",
+        "searchNoResults": "No matching category."
+      },
+      "status": {
+        "title": "Status",
+        "placeholder": "Select a status...",
+        "available": "Available",
+        "unavailable": "Unavailable"
+      },
+      "isTemplate": {
+        "title": "Type",
+        "showTemplates": "Templates",
+        "showMaterials": "Real materials"
+      },
+      "dateRange": {
+        "title": "Creation date",
+        "startDate": "From",
+        "startDatePlaceholder": "Start date...",
+        "endDate": "To",
+        "endDatePlaceholder": "End date..."
+      },
+      "createdAt": {
+        "title": "Creation date",
+        "startDate": {
+          "title": "From",
+          "placeholder": "Start date..."
+        },
+        "endDate": {
+          "title": "To",
+          "placeholder": "End date..."
+        }
+      }
+    },
+    "edit": {
+      "title": "Edit Material",
+      "subtitle": "Edit material information",
+      "basicInfo": "Basic Information",
+      "basicInfoDesc": "General material information",
+      "pricing": "Pricing and Status",
+      "pricingDesc": "Price and publication status configuration",
+      "media": "Media",
+      "mediaDesc": "Material images and documents",
+      "image": "Image",
+      "addImage": "Add image",
+      "name": "Name",
+      "namePlaceholder": "Material name",
+      "description": "Description",
+      "descriptionPlaceholder": "Material description",
+      "brand": "Brand",
+      "brandPlaceholder": "Material brand",
+      "model": "Model",
+      "modelPlaceholder": "Material model",
+      "reference": "Reference",
+      "referencePlaceholder": "Material reference",
+      "featuredTemplate": "Featured in template catalog",
+      "featuredTemplateHelper": "When enabled, this model appears at the top of the list when users add equipment from templates.",
+      "price": "Price",
+      "pricePlaceholder": "0.00",
+      "status": "Status",
+      "statusPlaceholder": "Select a status",
+      "statusAvailable": "Available",
+      "statusUnavailable": "Unavailable",
+      "statusMaintenance": "Under Maintenance",
+      "published": "Published",
+      "publishedYes": "Material is visible to users",
+      "publishedNo": "Material is not visible to users",
+      "success": "Material updated successfully",
+      "error": "Error updating material"
+    }
+  },
+  "categories": {
+    "title": "Material categories",
+    "categories": "categories",
+    "table": {
+      "title": "{{count}} category",
+      "title_one": "{{count}} category",
+      "title_other": "{{count}} categories",
+      "name": "Name",
+      "slug": "Slug",
+      "parent": "Parent",
+      "materialsCount": "Materials",
+      "noParent": "—"
+    },
+    "filtersLabel": "Filters",
+    "filters": {
+      "name": {
+        "title": "Name",
+        "placeholder": "Category name..."
+      },
+      "slug": {
+        "title": "Slug",
+        "placeholder": "Slug..."
+      }
+    },
+    "columnView": {
+      "roots": "Roots",
+      "children": "Children"
+    },
+    "search": {
+      "drawerTitle": "Search a category",
+      "placeholder": "Search a category...",
+      "noResults": "No results",
+      "loading": "Loading..."
+    },
+    "create": {
+      "placeholder": "Category name",
+      "button": "Add",
+      "success": "Category created",
+      "error": "Error creating category"
+    },
+    "edit": {
+      "button": "Edit",
+      "dialogTitle": "Edit category",
+      "nameFr": "Name (French)",
+      "nameEn": "Name (English)",
+      "nameFrPlaceholder": "Label for the fr locale",
+      "nameEnPlaceholder": "Label for the en locale",
+      "validationAtLeastOne": "Fill in at least one name (French or English).",
+      "save": "Save",
+      "cancel": "Cancel",
+      "success": "Category updated",
+      "error": "Error updating category",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Example: tape measure, laser distance meter, spirit level…",
+      "descriptionHelp": "Shown in a “?” tooltip next to the category when choosing an item's category."
+    },
+    "delete": {
+      "button": "Delete",
+      "dialogTitle": "Delete category",
+      "dialogDescription": "Are you sure you want to delete this category?",
+      "bulkTitle": "Delete categories",
+      "bulkDescription": "Are you sure you want to delete the {{count}} selected categories?",
+      "success": "Category deleted",
+      "bulkSuccess": "{{count}} category(ies) deleted",
+      "error": "Error deleting"
+    },
+    "image": {
+      "label": "Image",
+      "helperText": "Click the image to replace it, or the trash icon to remove it.",
+      "uploadSuccess": "Category image saved",
+      "uploadError": "Error saving the category image",
+      "deleteSuccess": "Category image deleted",
+      "deleteError": "Error deleting the category image"
+    }
+  },
+  "tech": {
+    "title": "Tech",
+    "subtitle": "Technical tasks and information",
+    "reindex": {
+      "title": "Search engine reindexing",
+      "description": "Reindexing can take some time depending on the database size.",
+      "button": "Reindex {{target}}",
+      "currentStatus": "Status:",
+      "finishedAt": "Finished at:",
+      "progress": "{{value}}%",
+      "requestLaunched": "{{target}} reindex launched",
+      "alreadyRunning": "{{target}} reindex already running",
+      "requestError": "Error while launching {{target}} reindex",
+      "statusError": "Error while fetching status for {{target}}",
+      "targets": {
+        "materials": "materials",
+        "materialCategories": "material categories",
+        "circles": "circles"
+      },
+      "states": {
+        "idle": "Idle",
+        "queued": "Queued",
+        "running": "Running",
+        "completed": "Completed",
+        "failed": "Failed",
+        "unknown": "Unknown"
+      }
+    },
+    "digestTest": {
+      "title": "Digest test emails",
+      "description": "Search for a user, select them, then send a notification digest or admin digest to that inbox. The notification digest marks pending queue items as sent (same as the scheduled job).",
+      "userSearchPlaceholder": "Search user (min. 2 characters)",
+      "selectedUser": "Recipient",
+      "clearSelection": "Clear",
+      "notificationDigest": "Send notification digest",
+      "adminDigest": "Send admin digest",
+      "needSelection": "Select a user first.",
+      "success": "Request completed.",
+      "skipped": "Nothing to send.",
+      "error": "Request failed."
+    },
+    "webhooks": {
+      "title": "Outgoing webhooks",
+      "description": "Every ticked event is sent to this URL, signed with the shared secret. Deliveries are asynchronous: the journal below says what actually arrived.",
+      "add": "Add a webhook",
+      "empty": "No webhook configured. Nothing leaves the platform for now.",
+      "test": "Send a test",
+      "noSecret": "no secret",
+      "eventCount_one": "{{count}} subscribed event",
+      "eventCount_other": "{{count}} subscribed events",
+      "lastDelivery": "last delivery: {{date}}",
+      "never": "never",
+      "health": {
+        "healthy": "healthy",
+        "idle": "idle",
+        "failing": "failing",
+        "disabled": "disabled"
+      },
+      "form": {
+        "createTitle": "New webhook",
+        "editTitle": "Edit webhook",
+        "label": "Name",
+        "labelPlaceholder": "CRM — acquisition",
+        "labelRequired": "A name is required.",
+        "url": "Destination URL",
+        "urlHelper": "https only: the payload carries names and email addresses.",
+        "urlInvalid": "Enter a valid https URL.",
+        "secret": "Shared secret",
+        "secretHelperCreate": "Signs every delivery. Copy it to the receiving end; it is never shown again.",
+        "secretHelperEdit": "Leave empty to keep the stored secret. Typing a value replaces it.",
+        "secretRequired": "A secret is required.",
+        "events": "Events sent",
+        "eventsHelper": "Only ticked events are delivered. The list comes from the API.",
+        "enabled": "Webhook enabled",
+        "eventsUnavailable": "The event catalogue could not be loaded. Reload the page before saving: a webhook with no event ticked delivers nothing."
+      },
+      "delete": {
+        "title": "Delete this webhook?",
+        "description": "“{{label}}” will stop receiving events and its delivery journal will be removed. To pause it temporarily, disable it instead."
+      },
+      "deliveries": {
+        "title": "Recent deliveries",
+        "event": "Event",
+        "status": "Result",
+        "when": "Date",
+        "endpoint": "Destination",
+        "status_Pending": "Pending",
+        "status_Success": "Delivered",
+        "status_Failed": "Failed"
+      },
+      "deleteLabel": "Delete the webhook “{{label}}”",
+      "scope": {
+        "global": "Global (whole platform)",
+        "network": "{{name}} network"
+      }
+    }
+  },
+  "plans": {
+    "title": "Plans Management",
+    "subtitle": "Manage platform plans",
+    "plans": "plans",
+    "table": {
+      "title": "{{count}} plan",
+      "title_one": "{{count}} plan",
+      "title_other": "{{count}} plans",
+      "name": "Name",
+      "price": "Price",
+      "features": "Features",
+      "featuresCount": "{{count}} feature",
+      "featuresCount_one": "{{count}} feature",
+      "featuresCount_other": "{{count}} features",
+      "noFeatures": "No features"
+    },
+    "fields": {
+      "name": "Name",
+      "slug": "Slug",
+      "priceInCents": "Price (cents)"
+    },
+    "edit": {
+      "subtitle": "Edit plan",
+      "information": {
+        "title": "Information",
+        "description": "Plan name and slug"
+      },
+      "pricing": {
+        "title": "Pricing",
+        "description": "Set the price in cents"
+      },
+      "features": {
+        "title": "Features",
+        "description": "Select included features"
+      }
+    },
+    "filters": {
+      "empty": "No filters available yet."
+    },
+    "features": {
+      "enable": "Enable",
+      "empty": "No features available",
+      "unnamed": "Unnamed feature",
+      "noDescription": "No description"
+    },
+    "validation": {
+      "priceMin": "Price must be greater than or equal to 0"
+    }
+  },
+  "announcements": {
+    "title": "Send announcement",
+    "subtitle": "Send a message to all users via notifications",
+    "badge": "Announcement",
+    "form": {
+      "title": "Title",
+      "titleDescription": "A short, descriptive title for the announcement",
+      "message": "Message",
+      "messageDescription": "The announcement content sent to all users"
+    },
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "E.g. Scheduled maintenance this weekend",
+      "message": "Message",
+      "messagePlaceholder": "Write your message..."
+    },
+    "send": "Send announcement",
+    "success": "The announcement has been sent to all users",
+    "error": "Error sending the announcement",
+    "validation": {
+      "required": "Title and message are required"
+    }
+  },
+  "subscriptions": {
+    "title": "Subscriptions Management",
+    "subtitle": "Manage network subscriptions",
+    "subscriptions": "subscriptions",
+    "table": {
+      "title": "{{count}} subscription",
+      "title_one": "{{count}} subscription",
+      "title_other": "{{count}} subscriptions",
+      "network": "Network",
+      "status": "Status",
+      "price": "Price",
+      "seats": "Seats",
+      "startDate": "Start",
+      "endDate": "End"
+    },
+    "status": {
+      "trial": "Trial",
+      "active": "Active",
+      "waitingPayment": "Waiting payment",
+      "formalNoticed": "Formal noticed",
+      "suspended": "Suspended",
+      "stopped": "Stopped",
+      "expired": "Expired",
+      "canceled": "Canceled",
+      "unknown": "Unknown"
+    },
+    "filters": {
+      "status": "Status",
+      "statusPlaceholder": "Select a status...",
+      "network": "Network",
+      "networkPlaceholder": "Select a network...",
+      "noResult": "No results"
+    },
+    "detail": {
+      "title": "Subscription details",
+      "information": {
+        "title": "Information",
+        "description": "General subscription information"
+      },
+      "pricing": {
+        "title": "Pricing",
+        "description": "Update price and seats"
+      },
+      "dates": {
+        "title": "Dates",
+        "description": "Subscription validity period"
+      }
+    },
+    "fields": {
+      "network": "Network",
+      "status": "Status",
+      "plan": "Plan",
+      "price": "Annual price excl. VAT (€)",
+      "seats": "Seats",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "totalAmount": "Total amount"
+    },
+    "validation": {
+      "priceMin": "Price must be greater than or equal to 0",
+      "seatsMin": "Seats must be greater than or equal to 0"
+    },
+    "sync": {
+      "title": "Synchronised licence",
+      "description": "What the billing service pushed last. Anything changed here is overwritten by the next synchronisation if the service knows this network.",
+      "selfHosted": "No subscription portal is configured: the licence is set here or with licensing:set-plan.",
+      "frequency": "Payment frequency",
+      "nextBilling": "Next payment",
+      "paymentMethod": "Payment method",
+      "syncedAt": "Last synchronisation",
+      "never": "Never",
+      "unavailable": "—"
+    },
+    "expiry": {
+      "title": "End of licence",
+      "description": "A licence that ends unpaid has a 15-day grace period, which the managers can extend twice by 15 days. Here you set any date: in the past, the suspension is immediate; in the future, the grace period resumes.",
+      "state": {
+        "label": "State",
+        "CURRENT": "Running",
+        "GRACE": "Grace period",
+        "CUT_OFF": "Suspended"
+      },
+      "graceStartedAt": "Grace period started",
+      "cutoffAt": "Suspension",
+      "postponements": "Postponements",
+      "postponementsValue": "{{used}} used, {{left}} left",
+      "overriddenBy": "Date set by hand by {{by}}.",
+      "exempt": "This licence ended on {{endDate}}, before licence expiry existed: it is neither reminded nor suspended automatically. Setting a date below puts it back on the timeline.",
+      "newCutoff": "New suspension date",
+      "newCutoffHelp": "At the start of the day, Paris time.",
+      "resetPostponements": "Give the managers their two postponements back",
+      "submit": "Set the date"
+    }
+  },
+  "territory": {
+    "tab": "Local authority",
+    "pendingCount_one": "{{count}} population to validate",
+    "pendingCount_other": "{{count}} populations to validate",
+    "validate": {
+      "label": "Validate the population",
+      "withPopulation_one": "Validate {{population}} inhabitant",
+      "withPopulation_other": "Validate {{population}} inhabitants"
+    },
+    "network": {
+      "title": "Network's local authority",
+      "none": "No local authority set."
+    },
+    "billable": {
+      "label": "Billable population",
+      "fromCommunities": "sum of the local-authority communities",
+      "status": {
+        "ready": "Ready",
+        "pending_validation": "Awaiting validation",
+        "missing": "Unknown"
+      }
+    },
+    "communities": {
+      "title": "Local-authority communities",
+      "empty": "No local-authority community in this network.",
+      "columns": {
+        "community": "Community",
+        "territory": "Local authority",
+        "population": "Inhabitants",
+        "source": "Source"
+      }
+    },
+    "community": {
+      "title": "Local authority",
+      "description": "The community's territory and where its population comes from.",
+      "none": "Neither a SIRET nor a declared population."
+    }
+  },
+  "list": {
+    "toolbar": {
+      "label": "List tools",
+      "search": "Search",
+      "searchPlaceholder": "Name, first name or email…",
+      "addFilter": "Filter",
+      "clearFilters": "Clear all",
+      "shortcut": "Shortcut: {{keys}}",
+      "addFilterKeys": "F or Ctrl + Shift + F"
+    },
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "ops": {
+      "in": "is",
+      "not_in": "is not",
+      "contains": "contains",
+      "not_contains": "does not contain",
+      "eq": "is exactly",
+      "neq": "is not exactly",
+      "before": "before",
+      "after": "after",
+      "between": "between",
+      "last": "in the last",
+      "older_than": "older than",
+      "is_empty": "is empty",
+      "is_not_empty": "is not empty"
+    },
+    "chip": {
+      "values": "{{field}} {{op}} {{values}}",
+      "or": " or ",
+      "between": "{{field}} between {{from}} and {{to}}",
+      "last": "{{field}}: {{duration}}",
+      "olderThan": "{{field}}: more than {{duration}} ago",
+      "noValues": "{{field}} {{op}}",
+      "edit": "Edit the filter “{{label}}”",
+      "remove": "Remove the filter “{{label}}”",
+      "listLabel": "Active filters"
+    },
+    "durations": {
+      "h_one": "last hour",
+      "h_other": "last {{count}} hours",
+      "d_one": "last day",
+      "d_other": "last {{count}} days",
+      "w_one": "last week",
+      "w_other": "last {{count}} weeks",
+      "m_one": "last month",
+      "m_other": "last {{count}} months",
+      "y_one": "last year",
+      "y_other": "last {{count}} years"
+    },
+    "amounts": {
+      "h_one": "{{count}} hour",
+      "h_other": "{{count}} hours",
+      "d_one": "{{count}} day",
+      "d_other": "{{count}} days",
+      "w_one": "{{count}} week",
+      "w_other": "{{count}} weeks",
+      "m_one": "{{count}} month",
+      "m_other": "{{count}} months",
+      "y_one": "{{count}} year",
+      "y_other": "{{count}} years"
+    },
+    "filter": {
+      "dialogLabel": "Add a filter",
+      "chooseField": "Filter by…",
+      "quickFilters": "Shortcuts",
+      "back": "Back to the fields",
+      "apply": "Apply",
+      "remove": "Remove the filter",
+      "condition": "Condition",
+      "values": "Values",
+      "value": "Value",
+      "from": "From",
+      "to": "To",
+      "badRange": "The start date must come before the end date.",
+      "amount": "Amount",
+      "unit": "Unit",
+      "units": {
+        "h": "hours",
+        "d": "days",
+        "w": "weeks",
+        "m": "months",
+        "y": "years"
+      },
+      "day": "Day",
+      "periods": {
+        "between": "Between two dates",
+        "last": "Recent period",
+        "before": "Before",
+        "after": "After",
+        "older_than": "Older than",
+        "is_empty": "No date",
+        "is_not_empty": "Has a date"
+      },
+      "picked": {
+        "in": "is one of",
+        "not_in": "is none of"
+      },
+      "noValues": "No value in this list.",
+      "numbers": {
+        "eq": "equals",
+        "neq": "differs from"
+      },
+      "column": "Filter “{{column}}”",
+      "columnActive": "Filter “{{column}}” (filter active)",
+      "searchValues": "Search values"
+    },
+    "ignored_one": "{{count}} criterion of the link is not applied: the list shows more rows than asked for.",
+    "ignored_other": "{{count}} criteria of the link are not applied: the list shows more rows than asked for.",
+    "ignoredDrop": "Remove these criteria",
+    "refused": {
+      "title_one": "The server refuses {{count}} criterion of this list:",
+      "title_other": "The server refuses {{count}} criteria of this list:",
+      "remove": "Remove these criteria",
+      "forbidden": "This list is reserved for platform administrators.",
+      "sort": "Sort by {{field}}",
+      "spec": "The list itself"
+    },
+    "empty": "No result matches these criteria.",
+    "error": "The list could not be loaded.",
+    "retry": "Retry",
+    "sort": {
+      "priority": "sort #{{index}}",
+      "hint": "Shift + click on a header adds a secondary sort."
+    },
+    "tiles": {
+      "label": "Breakdown"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}",
+      "pageOf": "Page {{page}} of {{count}}",
+      "pageSize": "Rows per page"
+    },
+    "users": {
+      "title": "Users",
+      "demo": "Show fake accounts",
+      "fields": {
+        "enabled": "Account",
+        "confirmed": "Email confirmed",
+        "totpEnabled": "Two-factor authentication",
+        "insurancePending": "Insurance certificate to review",
+        "termsAcceptedAt": "Terms accepted on",
+        "community": "Community",
+        "network": "Network",
+        "membershipStatus": "Membership status",
+        "communities": "Communities",
+        "networks": "Networks"
+      },
+      "choices": {
+        "enabled": "active",
+        "disabled": "disabled",
+        "yes": "yes",
+        "no": "no"
+      },
+      "tiles": {
+        "all": "All",
+        "enabled": "Active",
+        "disabled": "Disabled"
+      },
+      "quickFilters": {
+        "recent": "Signed up in the last 30 days",
+        "unconfirmed": "Email not confirmed",
+        "inactive90": "Inactive for 90 days",
+        "noTotp": "Without 2FA",
+        "insurancePending": "Insurance to review",
+        "termsNotAccepted": "Terms not accepted"
+      },
+      "views": {
+        "all": "All users",
+        "disabled": "Disabled accounts",
+        "recent": "New sign-ups"
+      },
+      "peek": {
+        "confirmed": "Email confirmed",
+        "unconfirmed": "Email not confirmed",
+        "totp": "2FA enabled",
+        "fake": "Fake user",
+        "never": "Never",
+        "termsNotAccepted": "Not accepted yet",
+        "notFound": "This user cannot be found.",
+        "roles": {
+          "admin": "Platform admin",
+          "superAdmin": "Super admin"
+        },
+        "manager": "manager",
+        "moreMemberships_one": "and {{count}} other membership",
+        "moreMemberships_other": "and {{count}} other memberships"
+      },
+      "commands": {
+        "disable_one": "Disable {{count}} user",
+        "disable_other": "Disable {{count}} users",
+        "enable_one": "Enable {{count}} user",
+        "enable_other": "Enable {{count}} users",
+        "edit": "Edit {{name}}"
+      },
+      "values": {
+        "noCommunity": "No community",
+        "someCommunity": "In a community",
+        "noNetwork": "No network",
+        "someNetwork": "In a network"
+      },
+      "membershipStatus": {
+        "pending": "pending request",
+        "invited": "invited",
+        "ok": "validated member",
+        "rejected": "request rejected",
+        "left": "left the community",
+        "refused": "invitation declined",
+        "kicked": "removed",
+        "cancelled": "request cancelled"
+      },
+      "columns": {
+        "more_one": "+{{count}}",
+        "more_other": "+{{count}}"
+      },
+      "group": {
+        "members_one": "{{count}} member",
+        "members_other": "{{count}} members",
+        "people_one": "{{count}} person",
+        "people_other": "{{count}} people",
+        "onPage_one": "({{count}} on this page)",
+        "onPage_other": "({{count}} on this page)",
+        "hint": "Grouped by “{{field}}”: a person appears in each of their groups; pages count memberships."
+      },
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "memberships_one": "{{count}} membership",
+      "memberships_other": "{{count}} memberships"
+    },
+    "quickFiltersLabel": "Shortcuts",
+    "views": {
+      "label": "Views",
+      "unsaved": "Unsaved view",
+      "modified": "View modified",
+      "save": "Save",
+      "saveAs": "Save as…",
+      "saveAsNew": "Save as a new view",
+      "saveUnder": "Save as",
+      "actions": "Actions for the view “{{name}}”",
+      "rename": "Rename",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "delete": "Delete",
+      "dialog": {
+        "createTitle": "Save the view",
+        "renameTitle": "Rename the view",
+        "deleteTitle": "Delete the view “{{name}}”?",
+        "deleteBody": "The view is removed from this browser. Links already shared still show the same list.",
+        "name": "View name",
+        "nameRequired": "Give the view a name.",
+        "localHint": "The view is saved in this browser. To share it, copy the page address.",
+        "confirmCreate": "Save",
+        "confirmRename": "Rename",
+        "confirmDelete": "Delete",
+        "watchTitle": "Watch “{{name}}” in “Today”",
+        "threshold": "Alert from",
+        "thresholdHint": "“Today” highlights the view as soon as the list has at least this many rows. 0: always.",
+        "thresholdInvalid": "Type a whole number between 0 and {{max}}.",
+        "confirmWatch": "Watch",
+        "unwatch": "Stop watching",
+        "target": "Where to save it",
+        "targets": {
+          "private": "For you, on the server",
+          "team": "For the whole team",
+          "local": "In this browser only"
+        },
+        "targetHints": {
+          "private": "You find it on all your devices. Nobody else sees it.",
+          "team": "Every administrator sees it. Only you can change or delete it.",
+          "local": "The view stays in this browser. To share it, copy the page address."
+        },
+        "deleteBodyServer": "The view is deleted from all your devices. Links already shared still show the same list.",
+        "deleteBodyTeam": "The view disappears for the whole team. Links already shared still show the same list."
+      },
+      "saveForTeam": "Save for the team",
+      "saveOnServer": "Save on the server (for you)",
+      "makePrivate": "Stop sharing with the team",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinned": "Pinned",
+      "team": "Team view",
+      "sharedBy": "Team view shared by {{name}}",
+      "degraded": "Part of this view can no longer be read: it shows more rows than intended.",
+      "watch": "Watch in “Today”",
+      "editWatch": "Change the alert threshold",
+      "importLocal_one": "Import your local view",
+      "importLocal_other": "Import your {{count}} local views",
+      "imported_one": "{{count}} view imported to the server.",
+      "imported_other": "{{count}} views imported to the server.",
+      "importRefused_one": "{{count}} view could not be imported: it stays in this browser.",
+      "importRefused_other": "{{count}} views could not be imported: they stay in this browser.",
+      "errors": {
+        "notOwner": "Only the person who created this view can change it.",
+        "invalid": "The server refused this view: a filter is not valid.",
+        "notFound": "This view no longer exists.",
+        "generic": "The view could not be saved. Try again in a moment."
+      }
+    },
+    "selection": {
+      "count_one": "{{count}} selected",
+      "count_other": "{{count}} selected",
+      "countOffPage_one": "{{count}} selected, {{offPage}} of them off this page",
+      "countOffPage_other": "{{count}} selected, {{offPage}} of them off this page",
+      "selectRow": "Select {{name}}",
+      "selectPage": "Select the rows of this page",
+      "cap": "Limit of {{cap}} selected rows reached."
+    },
+    "bulk": {
+      "enableButton": "Enable",
+      "disableButton": "Disable",
+      "enable": {
+        "title_one": "Enable {{count}} account?",
+        "title_other": "Enable {{count}} accounts?",
+        "body_one": "The selected account will be able to log in again.",
+        "body_other": "The {{count}} selected accounts will be able to log in again.",
+        "confirm_one": "Enable the account",
+        "confirm_other": "Enable the {{count}} accounts"
+      },
+      "disable": {
+        "title_one": "Disable {{count}} account?",
+        "title_other": "Disable {{count}} accounts?",
+        "body_one": "The selected account will no longer be able to log in and its sessions are ended. The server refuses to disable your own account, an administrator or the last administrator.",
+        "body_other": "The {{count}} selected accounts will no longer be able to log in and their sessions are ended. The server refuses to disable your own account, an administrator or the last administrator: those are reported at the end, the others are processed.",
+        "confirm_one": "Disable the account",
+        "confirm_other": "Disable the {{count}} accounts"
+      },
+      "progress": "{{completed}} of {{total}} processed",
+      "summary": {
+        "title": "Result",
+        "enabled_zero": "No account enabled.",
+        "enabled_one": "{{count}} account enabled.",
+        "enabled_other": "{{count}} accounts enabled.",
+        "disabled_zero": "No account disabled.",
+        "disabled_one": "{{count}} account disabled.",
+        "disabled_other": "{{count}} accounts disabled.",
+        "refused_one": "{{count}} refusal:",
+        "refused_other": "{{count}} refusals:",
+        "unknownError": "unknown error"
+      },
+      "close": "Close"
+    },
+    "group": {
+      "label": "Group by",
+      "none": "Group by…",
+      "option": "Grouped by {{field}}",
+      "clear": "Stop grouping by “{{field}}”",
+      "empty": "not set",
+      "totalOnPage_one": "{{total}} ({{count}} on this page)",
+      "totalOnPage_other": "{{total}} ({{count}} on this page)",
+      "onPage_one": "{{count}} on this page",
+      "onPage_other": "{{count}} on this page",
+      "hint": "Grouped by “{{field}}”: a group may continue on the next page; each group’s total counts the whole list."
+    },
+    "peek": {
+      "title": "Preview",
+      "label": "Preview of {{name}}",
+      "close": "Close the preview",
+      "error": "The preview could not be loaded."
+    },
+    "export": {
+      "button": "Export as CSV",
+      "running": "Exporting…",
+      "done_one": "{{formatted}} row exported.",
+      "done_other": "{{formatted}} rows exported.",
+      "truncated": "Export limited to the first {{max}} rows of {{total}}: narrow the filters to export them all.",
+      "incomplete_one": "Cannot export: {{count}} criterion of the link is not applied, so the list shown is wider than the one asked for. Remove it or fix the link, then export.",
+      "incomplete_other": "Cannot export: {{count}} criteria of the link are not applied, so the list shown is wider than the one asked for. Remove them or fix the link, then export.",
+      "rateLimited": "Too many exports in a short time: try again in {{delay}}.",
+      "rateLimitedLater": "Too many exports in a short time: try again in a few minutes.",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "invalid_one": "The server refuses this export: {{count}} invalid criterion ({{details}}).",
+      "invalid_other": "The server refuses this export: {{count}} invalid criteria ({{details}}).",
+      "invalidUnknown": "The server refuses this export: the list asked for is not valid.",
+      "unauthenticated": "Your session has expired: sign in again to export.",
+      "forbidden": "Exporting is reserved for platform administrators.",
+      "notFound": "This list cannot be exported yet.",
+      "failed": "The export failed. Try again in a moment."
+    },
+    "commands": {
+      "view": "View: {{name}}",
+      "clearFilters": "Clear filters and search",
+      "demoOn": "{{label}}: turn on",
+      "demoOff": "{{label}}: turn off",
+      "groupBy": "Group by “{{field}}”",
+      "ungroup": "Stop grouping",
+      "export": "Export as CSV",
+      "addFilter": "Add a filter",
+      "search": "Search the list",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "clearSelection": "Clear the selection",
+      "nextRow": "Next row",
+      "previousRow": "Previous row",
+      "toggleRow": "Check or uncheck the row (Shift: up to the last one checked)",
+      "openPeek": "Open the row preview",
+      "openRecord": "Open the row record",
+      "escape": "Close the preview, then clear the selection",
+      "viewTab": "Open view #{{index}}"
+    },
+    "networks": {
+      "demo": "Show demos",
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "description": "Description",
+        "template": "Template",
+        "isolated": "Dedicated space",
+        "organizationKind": "Organisation type",
+        "access": "Access",
+        "communitiesCount": "Communities",
+        "membersCount": "Members",
+        "createdAt": "Created on",
+        "disabled": "Status"
+      },
+      "kinds": {
+        "Association": "Association",
+        "Company": "Company",
+        "LocalAuthority": "Local authority"
+      },
+      "access": {
+        "open": "open",
+        "grace": "soon restricted",
+        "cut": "cut off"
+      },
+      "choices": {
+        "active": "active",
+        "disabled": "disabled"
+      },
+      "badges": {
+        "template": "Template",
+        "isolated": "Dedicated space",
+        "demo": "Demo"
+      },
+      "tiles": {
+        "all": "All",
+        "open": "Open",
+        "grace": "Soon restricted",
+        "cut": "Cut off"
+      },
+      "quickFilters": {
+        "dedicated": "Dedicated spaces",
+        "templates": "Templates",
+        "noMembers": "No members",
+        "noCommunities": "No community",
+        "recent": "Created in the last 30 days"
+      },
+      "views": {
+        "active": "Active networks",
+        "all": "All networks",
+        "templates": "Templates",
+        "disabled": "Disabled networks"
+      },
+      "actions": {
+        "communities": "See its communities",
+        "members": "See its members"
+      },
+      "links": {
+        "communities_one": "{{count}} community of {{name}}",
+        "communities_other": "{{count}} communities of {{name}}",
+        "members_one": "{{count}} member of {{name}}",
+        "members_other": "{{count}} members of {{name}}"
+      },
+      "commands": {
+        "communities": "See the communities of {{name}}",
+        "members": "See the members of {{name}}"
+      },
+      "peek": {
+        "notFound": "This network cannot be found."
+      },
+      "searchPlaceholder": "Name, slug or description…"
+    },
+    "communities": {
+      "demo": "Show demos",
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "city": "City",
+        "type": "Type",
+        "indexable": "Visibility",
+        "disabled": "Status",
+        "createdAt": "Created on",
+        "networkName": "Network",
+        "networkSlug": "Network slug",
+        "network": "Network",
+        "membersCount": "Members",
+        "pendingMembershipRequestsCount": "Pending requests",
+        "materialsCount": "Materials",
+        "vitality": "Vitality"
+      },
+      "types": {
+        "Neighborhood": "Neighbourhood",
+        "Building": "Building",
+        "Association": "Association",
+        "Company": "Company",
+        "LocalAuthority": "Local authority",
+        "PublicService": "Public service",
+        "ThirdPlace": "Third place",
+        "School": "School",
+        "Cooperative": "Cooperative",
+        "Club": "Club / Sports & leisure",
+        "Family": "Family",
+        "Friends": "Friends",
+        "Other": "Other"
+      },
+      "visibility": {
+        "public": "public",
+        "private": "private"
+      },
+      "vitality": {
+        "new": "new",
+        "active": "active",
+        "asleep": "asleep"
+      },
+      "choices": {
+        "active": "active",
+        "disabled": "disabled"
+      },
+      "badges": {
+        "demo": "Demo"
+      },
+      "tiles": {
+        "all": "All",
+        "new": "New",
+        "active": "Active",
+        "asleep": "Asleep"
+      },
+      "quickFilters": {
+        "pending": "Pending requests",
+        "asleep": "Asleep",
+        "noMembers": "No members",
+        "noNetwork": "No network",
+        "noMaterials": "No material",
+        "private": "Private"
+      },
+      "views": {
+        "all": "All communities",
+        "asleep": "Asleep",
+        "pending": "Pending requests",
+        "recent": "New communities"
+      },
+      "actions": {
+        "members": "See its members",
+        "pending": "See the pending requests"
+      },
+      "links": {
+        "members_one": "{{count}} member of {{name}}",
+        "members_other": "{{count}} members of {{name}}",
+        "pending_one": "{{count}} pending request for {{name}}",
+        "pending_other": "{{count}} pending requests for {{name}}"
+      },
+      "commands": {
+        "members": "See the members of {{name}}"
+      },
+      "peek": {
+        "notFound": "This community cannot be found.",
+        "networks": "Networks",
+        "noNetwork": "No network"
+      },
+      "searchPlaceholder": "Name, slug or city…"
+    },
+    "bookings": {
+      "title": "Booking management",
+      "demo": "Show demos",
+      "searchPlaceholder": "Material or borrower…",
+      "noMaterial": "Deleted material",
+      "fields": {
+        "materialName": "Material",
+        "borrowerName": "Borrower",
+        "borrowerCommunity": "Borrower’s community",
+        "ownerCommunity": "Owning community",
+        "status": "Status",
+        "overdue": "Overdue",
+        "pickedUp": "Pick-up",
+        "startDate": "Start",
+        "endDate": "End",
+        "createdAt": "Created on",
+        "price": "Price",
+        "networkName": "Network"
+      },
+      "statuses": {
+        "estimating": "estimating",
+        "pending": "pending",
+        "counter_proposal": "counter-proposal",
+        "confirmed": "confirmed",
+        "returned": "returned",
+        "closed": "closed",
+        "canceled": "canceled",
+        "rejected": "rejected"
+      },
+      "overdue": {
+        "true": "overdue",
+        "false": "on time"
+      },
+      "pickedUp": {
+        "true": "picked up",
+        "false": "not picked up"
+      },
+      "tiles": {
+        "all": "All",
+        "estimating": "Estimating",
+        "pending": "Pending",
+        "counter_proposal": "Counter-proposals",
+        "confirmed": "Confirmed",
+        "returned": "Returned",
+        "closed": "Closed",
+        "canceled": "Canceled or rejected"
+      },
+      "quickFilters": {
+        "overdue": "Overdue",
+        "pendingSince3d": "Pending for 3 days",
+        "pickedUpNotReturned": "Picked up, not returned"
+      },
+      "views": {
+        "all": "All",
+        "toProcess": "To process",
+        "overdue": "Overdue"
+      },
+      "peek": {
+        "notOnPage": "This booking is not on the page shown.",
+        "networks": "Borrower’s networks",
+        "pickedUpAt": "Picked up on",
+        "pickedUpBy": "{{date}} by {{name}}",
+        "reference": "Reference",
+        "readOnly": "The administration never changes a booking’s status: it can remind and write to the parties."
+      },
+      "actions": {
+        "material": "Material page",
+        "borrower": "View the borrower",
+        "ownerCommunity": "View the owning community"
+      },
+      "commands": {
+        "material": "Open the page of {{name}}",
+        "borrower": "View the borrower {{name}}",
+        "ownerCommunity": "View the community {{name}}"
+      }
+    },
+    "materials": {
+      "count_one": "{{count}} item",
+      "count_other": "{{count}} items",
+      "memberships_one": "{{count}} membership",
+      "memberships_other": "{{count}} memberships",
+      "group": {
+        "onPage_one": "({{count}} on this page)",
+        "onPage_other": "({{count}} on this page)",
+        "hint": "Grouped by “{{field}}”: an item appears in each of its groups; pages count memberships."
+      },
+      "demo": "Show demos",
+      "searchPlaceholder": "Name, brand, model or reference…",
+      "actionsAriaLabel": "Actions for {{name}}",
+      "fields": {
+        "name": "Name",
+        "slug": "Slug",
+        "brand": "Brand",
+        "model": "Model",
+        "reference": "Reference",
+        "description": "Description",
+        "status": "Status",
+        "isTemplate": "Catalogue template",
+        "category": "Category",
+        "ownerCommunity": "Owning community",
+        "ownerName": "Owner (person)",
+        "network": "Network",
+        "createdAt": "Created on",
+        "updatedAt": "Updated on",
+        "hasPhoto": "Photo",
+        "bookingsCount": "Bookings",
+        "lastBookedAt": "Last booking"
+      },
+      "columns": {
+        "owner": "Owner",
+        "care": "Needs care"
+      },
+      "status": {
+        "draft": "draft",
+        "published": "published",
+        "paused": "paused"
+      },
+      "choices": {
+        "isTemplate": {
+          "true": "template",
+          "false": "real item"
+        },
+        "hasPhoto": {
+          "true": "with photo",
+          "false": "no photo"
+        }
+      },
+      "values": {
+        "noCategory": "No category",
+        "someCategory": "With a category",
+        "noNetwork": "No network",
+        "someNetwork": "In a network"
+      },
+      "badges": {
+        "template": "Template",
+        "noPhoto": "No photo",
+        "neverBooked": "Never booked"
+      },
+      "tiles": {
+        "all": "All",
+        "published": "Published",
+        "draft": "Drafts",
+        "paused": "Paused"
+      },
+      "quickFilters": {
+        "noPhoto": "No photo",
+        "neverBooked": "Never booked",
+        "templates": "Templates",
+        "drafts": "Drafts"
+      },
+      "views": {
+        "catalogue": "Catalogue",
+        "care": "Needs care",
+        "templates": "Templates"
+      },
+      "actions": {
+        "publicPage": "View public page",
+        "ownerCommunity": "Owning community"
+      },
+      "commands": {
+        "publicPage": "View the public page of {{name}}",
+        "deleteSelection_one": "Delete the selected item",
+        "deleteSelection_other": "Delete the {{count}} selected items"
+      },
+      "peek": {
+        "notFound": "This item cannot be found.",
+        "category": "Main category"
+      }
+    },
+    "where": {
+      "open": "Advanced filters",
+      "title": "Advanced filters",
+      "intro": "Combine conditions with AND or OR, and group them. Filters added with “+ Filter” always apply as well.",
+      "showRows": "Show the rows that meet",
+      "rootOp": "How to combine the conditions",
+      "groupOp": "How to combine the conditions of group {{index}}",
+      "groupOf": "Group: the rows that meet",
+      "ops": {
+        "and": "all conditions (AND)",
+        "or": "at least one condition (OR)"
+      },
+      "joins": {
+        "and": "all required",
+        "or": "at least one"
+      },
+      "chip_one": "Advanced filters: {{count}} condition",
+      "chip_other": "Advanced filters: {{count}} conditions, {{join}}",
+      "addClause": "Condition",
+      "addGroup": "Group",
+      "editClause": "Edit the condition “{{label}}”",
+      "removeClause": "Remove the condition “{{label}}”",
+      "removeGroup": "Remove group {{index}}",
+      "editor": "Condition being typed",
+      "field": "Field",
+      "cancelClause": "Cancel this condition",
+      "empty": "No condition yet. Add one, or a group.",
+      "emptyGroup": "Empty group: it will be ignored.",
+      "full": "You reached the limit of 30 conditions.",
+      "clear": "Remove the advanced filters",
+      "apply": "Apply"
+    }
+  },
+  "palette": {
+    "title": "Command palette",
+    "description": "Search for a page, an action or a record, then press Enter.",
+    "placeholder": "Search a page, an action, a user…",
+    "empty": "No results",
+    "loading": "Searching records…",
+    "leaderHint": "Type a letter to navigate · 3 s",
+    "goTo": "go to",
+    "groups": {
+      "navigation": "Navigation",
+      "views": "Views",
+      "filters": "Filters",
+      "selection": "Selection",
+      "list": "List",
+      "peek": "Preview",
+      "records": "Records",
+      "help": "Help"
+    },
+    "records": {
+      "user": "User",
+      "community": "Community",
+      "network": "Network"
+    },
+    "footer": {
+      "navigate": "navigate",
+      "run": "run",
+      "close": "close"
+    }
+  },
+  "assistant": {
+    "button": "Assistant",
+    "title": "Assistant",
+    "command": "Ask the assistant",
+    "commandKeywords": "ai filter sentence natural language",
+    "provider": "Provider: {{provider}}",
+    "close": "Close the assistant",
+    "intro": "Describe the list you want to see in one sentence: the assistant prepares the filters, you stay in control.",
+    "noList": "Open an admin list (users, for instance) to ask the assistant for a view.",
+    "suggestionsLabel": "Examples",
+    "privacy": "Only your sentence and the filters on screen are sent, never the rows of the list.",
+    "unavailable": {
+      "notConfigured": "The assistant is not configured on this platform. The tech team can enable it by setting a provider, a key and a model.",
+      "disabled": "The assistant is disabled on this platform.",
+      "error": "The assistant's status could not be read. Reload the page to try again."
+    },
+    "input": {
+      "label": "Your request",
+      "placeholder": "E.g. unconfirmed accounts created in the last 30 days",
+      "hint": "Ctrl + Enter to send",
+      "send": "Send"
+    },
+    "steps": {
+      "read": "Reading the list…",
+      "prepare": "Preparing the view…"
+    },
+    "result": {
+      "applied": "View applied",
+      "count_one": "{{formatted}} result",
+      "count_other": "{{formatted}} results",
+      "undo": "Undo",
+      "undone": "The previous view is back.",
+      "unchanged": "The list already showed this view."
+    },
+    "errors": {
+      "invalidText": "This request could not be read: rephrase it in 2,000 characters at most.",
+      "invalidSpec": "The list on screen has a filter the assistant cannot take over. Remove it, then try again.",
+      "rateLimited": "Too many requests in a short time: try again in {{minutes}} min.",
+      "rateLimitedLater": "Too many requests in a short time: try again in a few minutes.",
+      "unavailable": "The assistant is not available: it is not configured on this platform.",
+      "misconfigured": "The assistant is misconfigured. Tell the tech team.",
+      "noView": "The assistant found no valid view for this request. Rephrase it more simply.",
+      "busy": "The assistant's provider is briefly unavailable. Try again in a moment.",
+      "provider": "The assistant's provider refused the request. Try again or tell the tech team.",
+      "invalidAnswer": "The assistant's answer could not be applied. Try again.",
+      "forbidden": "Your session does not allow using the assistant. Sign in again.",
+      "timeout": "The assistant is taking too long to answer. Try again.",
+      "network": "The assistant cannot be reached. Check your connection and try again.",
+      "turnRunning": "An answer is already running in this conversation: wait for it or stop it."
+    },
+    "suggestions": {
+      "user": {
+        "disabledThisMonth": "Disabled accounts that signed up this month",
+        "pendingMembers": "Pending members in a community",
+        "unconfirmedRecent": "Unconfirmed e-mail, signed up in the last 30 days"
+      },
+      "network": {
+        "networksRecent": "Networks created in the last 3 months"
+      },
+      "community": {
+        "communitiesRecent": "Communities created in the last 3 months"
+      },
+      "material": {
+        "generic": "Items created in the last 30 days",
+        "noPhoto": "Published items without a photo",
+        "neverBooked": "Items never booked, created more than 6 months ago"
+      },
+      "booking": {
+        "generic": "Items created in the last 30 days"
+      }
+    },
+    "conversation": {
+      "intro": "Ask a question about the platform’s data: the assistant reads it with your rights, explains what it finds and can propose a view. On a list, it takes the filters, the selection and the open preview into account.",
+      "placeholder": "E.g.: which members have never booked?",
+      "you": "You:",
+      "thinking": "Thinking…",
+      "answered": "The assistant’s answer is ready.",
+      "stop": "Stop",
+      "new": "New conversation",
+      "privacy": "Your question, the filters on screen and the ids of the selected rows are sent; the assistant reads the data with your admin rights.",
+      "context": {
+        "list": "Context: the list on screen.",
+        "selection_one": "Context: the list on screen and {{count}} selected row.",
+        "selection_other": "Context: the list on screen and {{count}} selected rows.",
+        "selectionCapped": "Context: the list on screen and the first {{max}} of {{total}} selected rows.",
+        "peek": "The open preview is included.",
+        "none": "Context: no list on this page, the assistant starts from your question.",
+        "page": {
+          "network": "Context: the network “{{label}}”.",
+          "community": "Context: the community “{{label}}”.",
+          "user": "Context: {{label}}’s account.",
+          "material": "Context: the material “{{label}}”.",
+          "booking": "Context: the booking “{{label}}”."
+        }
+      },
+      "steps": {
+        "think": "Thinking…",
+        "tool": "Looking at the data…",
+        "readCount_one": "Reading {{count}} item…",
+        "readCount_other": "Reading {{count}} items…",
+        "summary_one": "{{count}} check",
+        "summary_other": "{{count}} checks"
+      },
+      "outcome": {
+        "interrupted": "Answer interrupted: it may be incomplete.",
+        "limit": "The assistant reached its limit of checks for this question: the answer may be incomplete. Narrow the question to go further."
+      },
+      "budget": {
+        "used": "{{percent}}% of the assistant’s budget used.",
+        "exhausted": "The assistant’s budget is used up: available again on {{time}}.",
+        "exhaustedLater": "The assistant’s budget is used up: try again later."
+      },
+      "view": {
+        "untitled": "Proposed view",
+        "applied": "View applied to the list.",
+        "show": "Show this view",
+        "showOn": {
+          "user": "Open this view of users",
+          "material": "Open this view of materials",
+          "booking": "Open this view of bookings",
+          "network": "Open this view of networks",
+          "community": "Open this view of communities"
+        }
+      },
+      "threads": {
+        "toggle": "Conversations",
+        "label": "Recent conversations",
+        "loading": "Loading conversations…",
+        "empty": "No saved conversation.",
+        "error": "The conversations could not be loaded. Try again.",
+        "untitled": "Untitled conversation",
+        "delete": "Delete the conversation “{{title}}”"
+      }
+    },
+    "proposal": {
+      "untitled": "Assistant proposal",
+      "kind": {
+        "create_material": "Proposal: new item",
+        "create_booking": "Proposal: new booking"
+      },
+      "warnings": "To check",
+      "blocking": "Not possible as is",
+      "blockedHint": "No step can be applied: correct the request with the assistant.",
+      "discard": "Ignore",
+      "status": {
+        "applying": "Saving…",
+        "applied": "Created",
+        "discarded": "Proposal ignored: nothing was saved.",
+        "stale": "The data has changed: ask the assistant again.",
+        "refused": "Refused: nothing was saved.",
+        "failed": "Saving failed: nothing was saved."
+      },
+      "notice": {
+        "forbidden": "Your session does not allow this operation. Sign in again.",
+        "network": "The server could not be reached. Check your connection and try again.",
+        "error": "The operation did not go through. Try again in a moment."
+      },
+      "open": {
+        "material": "Open the created item",
+        "booking": "Open the created booking"
+      },
+      "legacyHint": "Proposal from a previous version of the assistant: it can no longer be applied. Ask the assistant again.",
+      "plan": {
+        "kind_one": "Proposal: {{count}}-step plan",
+        "kind_other": "Proposal: {{count}}-step plan",
+        "apply": "Apply {{count}}",
+        "retry": "Retry {{count}}",
+        "discard": "Discard",
+        "after": "after “{{titles}}”",
+        "details": "Details",
+        "dependsOnBlocked": "Depends on a step that is not possible as is.",
+        "open": "Open the created record",
+        "status": {
+          "applied": "Applied",
+          "partial_one": "Partly applied: {{applied}} step out of {{total}}",
+          "partial_other": "Partly applied: {{applied}} steps out of {{total}}",
+          "stale": "Data changed: nothing was applied. Ask the assistant again.",
+          "failed": "Failed: nothing was applied."
+        },
+        "step": {
+          "applied": "Applied",
+          "partial": "Applied in Communo, but Keycloak could not be updated: try again",
+          "earlier": "Already applied",
+          "skipped": "Not applied",
+          "not_selected": "Not selected",
+          "dependency": "Not applied: a step it depends on was not",
+          "blocked": "Not applied: not possible as is",
+          "stale": "Data changed",
+          "now_blocked": "Data changed: no longer possible",
+          "changed": "Data changed since the proposal",
+          "failed": "Failed",
+          "refused": "Refused",
+          "error": "Unexpected error: nothing was saved"
+        },
+        "undo": {
+          "button_one": "Undo the applied step",
+          "button_other": "Undo the {{count}} applied steps",
+          "done_one": "{{undone}} of {{total}} undone.",
+          "done_other": "{{undone}} of {{total}} undone.",
+          "failed": "The undo failed."
+        }
+      }
+    },
+    "questions": {
+      "user": {
+        "neverBooked": "Who has never booked?",
+        "unconfirmedThisMonth": "Which accounts created this month have not confirmed their email?",
+        "pendingMembers": "Who is still waiting for a community’s approval?"
+      },
+      "network": {
+        "inactive": "Which networks have had no booking for 3 months?",
+        "mostCommunities": "Which networks have the most communities?"
+      },
+      "community": {
+        "dormant": "Which communities are dormant, and why?",
+        "pendingMembers": "Which communities have pending membership requests?"
+      },
+      "booking": {
+        "lateReturns": "Which bookings are late to be returned?",
+        "thisMonth": "How many bookings this month compared with last month?"
+      },
+      "material": {
+        "neverBooked": "Which materials have never been booked?",
+        "noPhoto": "Which published materials have no photo?"
+      },
+      "global": {
+        "topMaterials": "Top 10 most borrowed materials",
+        "dormantCommunities": "Which communities of my network are dormant?",
+        "topBorrowers": "Who borrows the most this month?"
+      }
+    },
+    "globalButton": "Assistant",
+    "bubble": {
+      "open": "Open the assistant",
+      "close": "Close the assistant"
+    },
+    "expand": "Expand the assistant",
+    "collapse": "Shrink the assistant"
+  },
+  "operations": {
+    "ops": {
+      "user": {
+        "disable": {
+          "title_one": "Disable {{name}}’s account?",
+          "title_other": "Disable {{count}} accounts?",
+          "body_one": "The account can no longer log in and its sessions are closed. You can undo this for 7 days.",
+          "body_other": "The accounts can no longer log in and their sessions are closed. The server refuses your own account, an administrator or the last administrator: those accounts are listed below. You can undo this for 7 days.",
+          "confirm_one": "Disable",
+          "confirm_other": "Disable the {{count}} accounts"
+        },
+        "enable": {
+          "title_one": "Enable {{name}}’s account?",
+          "title_other": "Enable {{count}} accounts?",
+          "body_one": "The account can log in again. You can undo this for 7 days.",
+          "body_other": "The accounts can log in again. You can undo this for 7 days.",
+          "confirm_one": "Enable",
+          "confirm_other": "Enable the {{count}} accounts"
+        }
+      },
+      "material": {
+        "pause": {
+          "title_one": "Pause “{{name}}”?",
+          "title_other": "Pause {{count}} materials?",
+          "body_one": "The material is no longer offered for booking. You can undo this for 7 days.",
+          "body_other": "The materials are no longer offered for booking; those already paused are listed below. You can undo this for 7 days.",
+          "confirm_one": "Pause",
+          "confirm_other": "Pause the {{count}} materials"
+        },
+        "publish": {
+          "title_one": "Publish “{{name}}”?",
+          "title_other": "Publish {{count}} materials?",
+          "body_one": "The material is offered for booking again. You can undo this for 7 days.",
+          "body_other": "The materials are offered for booking again; those already published or incomplete are listed below. You can undo this for 7 days.",
+          "confirm_one": "Publish",
+          "confirm_other": "Publish the {{count}} materials"
+        }
+      },
+      "booking": {
+        "remind_owner": {
+          "title_one": "Remind the owner?",
+          "title_other": "Remind {{count}} owners?",
+          "body_one": "The owners get the pending request’s notification again. If the booking has a discussion, an automatic message signed “the Communo team” is also posted in it: the check below says so. The reminder cannot be undone.",
+          "body_other": "The owners of each booking get the request’s notification again. An automatic message signed “the Communo team” is also posted in the discussion of the bookings that have one: the check below says so for each. The reminders cannot be undone.",
+          "confirm_one": "Remind",
+          "confirm_other": "Remind {{count}} owners"
+        },
+        "remind_return": {
+          "title_one": "Remind the return?",
+          "title_other": "Remind {{count}} returns?",
+          "body_one": "The borrower receives the usual return reminder. It cannot be undone.",
+          "body_other": "Each borrower receives the usual return reminder. It cannot be undone.",
+          "confirm_one": "Remind",
+          "confirm_other": "Remind {{count}} returns"
+        },
+        "message_parties": {
+          "title_one": "Write to the parties",
+          "title_other": "Write to the parties of {{count}} bookings",
+          "body_one": "The message is posted in the booking’s discussion on behalf of the Communo team.",
+          "body_other": "The message is posted in each booking’s discussion on behalf of the Communo team.",
+          "confirm_one": "Send",
+          "confirm_other": "Send {{count}} messages"
+        }
+      }
+    },
+    "review": {
+      "staging": "Checking…",
+      "ready_one": "{{count}} record will be changed:",
+      "ready_other": "{{count}} records will be changed:",
+      "blocked_one": "{{count}} record cannot be:",
+      "blocked_other": "{{count}} records cannot be:"
+    },
+    "summary": {
+      "title": "Result",
+      "applied_one": "{{applied}} of {{total}} applied.",
+      "applied_other": "{{applied}} of {{total}} applied.",
+      "notApplied_one": "{{count}} not applied:",
+      "notApplied_other": "{{count}} not applied:"
+    },
+    "reasons": {
+      "blocked": "refused when checked",
+      "not_selected": "not selected",
+      "now_blocked": "refused: the record changed since it was checked",
+      "changed": "the record changed since it was checked",
+      "refused": "refused by a rule",
+      "error": "unexpected error",
+      "dependency": "depends on a step not applied",
+      "earlier": "already applied",
+      "stale": "the record changed since it was checked",
+      "skipped": "not applied",
+      "failed": "failed",
+      "missing": "no answer from the server",
+      "unresolved": "record not found",
+      "unknown": "unknown reason",
+      "too_many_requests": "too many requests in a short time",
+      "forbidden": "access denied",
+      "partial": "applied in Communo, but Keycloak could not be updated: try again"
+    },
+    "error": "The request failed. Please try again in a moment.",
+    "row": {
+      "pause": "Pause",
+      "publish": "Publish",
+      "booking": {
+        "remind_owner": "Remind the owner",
+        "remind_return": "Remind the return",
+        "message_parties": "Write to the parties"
+      },
+      "community": {
+        "message_admins": "Write to the managers"
+      }
+    },
+    "message": {
+      "title": "Write to the parties",
+      "label": "Your message",
+      "help": "Posted in the booking’s discussion, on behalf of the Communo team, as you write it.",
+      "send": "Send"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No event.",
+      "error": "The history could not be loaded.",
+      "actions": {
+        "user": {
+          "disable": "Account disabled",
+          "enable": "Account enabled"
+        },
+        "material": {
+          "pause": "Material paused",
+          "publish": "Material published",
+          "create": "Material created"
+        },
+        "booking": {
+          "remind_owner": "Owner reminded",
+          "remind_return": "Return reminded",
+          "message_parties": "Message sent to the parties",
+          "create": "Booking created"
+        },
+        "community": {
+          "create": "Community created",
+          "message_admins": "Message sent to the managers"
+        },
+        "member": {
+          "add": "Member added"
+        },
+        "network": {
+          "create": "Network created",
+          "configure": "Network configured"
+        }
+      },
+      "adminLine": "{{action}} by {{actor}} ({{origin}})",
+      "adminLineNoActor": "{{action}} ({{origin}})",
+      "details": {
+        "noDiscussion": "no message posted, as the booking has no discussion; only the notification was sent again"
+      },
+      "created": "Booking created",
+      "fields": {
+        "material": "Material",
+        "requestedQuantity": "Quantity",
+        "startDate": "Start",
+        "endDate": "End",
+        "user": "Borrower",
+        "circle": "Community",
+        "status": "Status",
+        "comment": "Comment",
+        "ownerUnavailability": "Owner unavailability",
+        "price": "Price",
+        "counterProposalPreviousPrice": "Price before the counter-proposal",
+        "parentBookingForAccessory": "Main booking"
+      }
+    },
+    "undoReasons": {
+      "undo_of_undo": "it is an undo already",
+      "already_undone": "already undone",
+      "not_applied": "action not applied",
+      "no_inverse": "this action cannot be undone",
+      "expired": "undo period over",
+      "superseded": "a later action changed this record",
+      "changed": "the record changed since this action"
+    },
+    "errors": {
+      "tooManyRequests": "Too many requests in a short time: try again in {{minutes}} min.",
+      "tooManyRequestsLater": "Too many requests in a short time: try again in a few minutes.",
+      "undoOfUndo": "This line is an undo already: it cannot be undone.",
+      "notFound": "This record no longer exists.",
+      "forbidden": "Your account has no access to this action."
+    },
+    "communityMessage": {
+      "title": "Write to the managers",
+      "label": "Your message",
+      "help": "Sent to each manager of the community (owner or administrator) as an in-app notification, on behalf of the Communo team, as you write it.",
+      "send": "Send"
+    }
+  },
+  "journal": {
+    "title": "Journal",
+    "subtitle": "Every administration action, whatever its origin.",
+    "empty": "No action matches these filters.",
+    "error": "The journal could not be loaded.",
+    "more": "Show older actions",
+    "undo": "Undo",
+    "undone": "Undone",
+    "undoOf": "Undo",
+    "filterByActor": "Filter on {{name}}’s actions",
+    "origins": {
+      "manual": "manual",
+      "assistant": "assistant",
+      "mcp": "MCP",
+      "rule": "rule"
+    },
+    "statuses": {
+      "failed": "failed",
+      "refused": "refused",
+      "skipped": "skipped",
+      "partial": "partial"
+    },
+    "filters": {
+      "action": "Action",
+      "origin": "Origin",
+      "from": "From",
+      "to": "To",
+      "all": "All",
+      "remove": "Remove this filter",
+      "actorChip": "By",
+      "targetChip": "One record",
+      "batchChip": "One batch",
+      "clear": "Clear filters"
+    },
+    "batch": {
+      "label_one": "Batch of {{count}} action",
+      "label_other": "Batch of {{count}} actions",
+      "undo_one": "Undo the batch ({{count}})",
+      "undo_other": "Undo the batch ({{count}})"
+    },
+    "actions": {
+      "user": {
+        "disable": "Account disabled",
+        "enable": "Account enabled"
+      },
+      "material": {
+        "pause": "Material paused",
+        "publish": "Material published",
+        "create": "Material created"
+      },
+      "booking": {
+        "remind_owner": "Owner reminded",
+        "remind_return": "Return reminded",
+        "message_parties": "Message to the parties",
+        "create": "Booking created"
+      },
+      "community": {
+        "create": "Community created",
+        "message_admins": "Message to the managers"
+      },
+      "member": {
+        "add": "Member added"
+      },
+      "network": {
+        "create": "Network created",
+        "configure": "Network configured"
+      }
+    }
+  },
+  "today": {
+    "title": "Today",
+    "subtitle": "What needs your attention, and the views you watch.",
+    "loading": "Loading the signals…",
+    "error": "The signals could not be loaded.",
+    "retry": "Try again",
+    "empty": "No signal for now.",
+    "threshold": "Alert from {{threshold}}",
+    "alert": "To handle",
+    "invalid": "Unreadable view: open it to fix it",
+    "open": "Open the list “{{name}}”",
+    "team": "Team view",
+    "omitted_one": "{{count}} other watched view is not shown.",
+    "omitted_other": "{{count}} other watched views are not shown.",
+    "hint": "To watch a view here, open its menu in a list and choose “Watch in “Today””.",
+    "signals": {
+      "overdueReturns": "Overdue returns",
+      "pendingBookings": "Requests unanswered for 2 days",
+      "insuranceToReview": "Insurance certificates to review",
+      "newUsers": "New sign-ups (24 h)",
+      "newCommunities": "New communities (7 days)",
+      "newMaterials": "New materials (24 h)"
+    },
+    "entities": {
+      "user": "Users",
+      "material": "Materials",
+      "booking": "Bookings",
+      "network": "Networks",
+      "community": "Communities"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation deleteCircleImage($id: ID!) {
+  deleteCircleImage(input: { id: $id }) {
+    clientMutationId
+  }
+}

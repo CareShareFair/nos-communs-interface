@@ -1,0 +1,4 @@
+fragment Blaze__User on User {
+  roles
+  fullname
+}

@@ -1,0 +1,13 @@
+#import "../../../molecules/Subscription/LicenceExpiryNotice.graphql"
+
+# The licence is only readable by the network's managers (and Communo admins): for anyone
+# else `subscription` is null and the banner stays hidden.
+query networkLicenceExpiryBanner($id: ID!) {
+  network(id: $id) {
+    id
+    subscription {
+      id
+      ...LicenceExpiryNotice__Subscription
+    }
+  }
+}

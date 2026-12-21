@@ -1,0 +1,30 @@
+query getUserNetworks(
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+  $disabled: Boolean
+) {
+  myNetworks(
+    first: $first
+    after: $after
+    before: $before
+    last: $last
+    disabled: $disabled
+  ) {
+    edges {
+      node {
+        ...NetworkCard_Network
+        ...NetworkMembershipsTable__Network
+      }
+      cursor
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    totalCount
+  }
+}

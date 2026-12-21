@@ -1,0 +1,8 @@
+mutation NewCommunity($input: createCircleInput!) {
+  createCircle(input: $input) {
+    circle {
+      id
+      slug
+    }
+  }
+}

@@ -1,0 +1,37 @@
+query CommunityMaterialsList(
+  $searchTerms: String!
+  $circleSlugs: Iterable
+  $nbToFetch: Int
+  $afterCursor: String
+  $beforeCursor: String
+) {
+  searchMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    searchTerms: $searchTerms
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+    circleSlugs: $circleSlugs
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...SearchMaterial
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}
+
+query CommunityMaterialsList_CommunityHierarchy($slug: String!) {
+  parentsCircles(slug: $slug) {
+    id
+    slug
+  }
+}

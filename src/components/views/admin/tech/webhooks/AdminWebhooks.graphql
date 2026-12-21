@@ -1,0 +1,78 @@
+fragment AdminWebhooks__Endpoint on WebhookEndpoint {
+  id
+  label
+  url
+  enabled
+  scope
+  networkName
+  networkSlug
+  subscribedEvents
+  consecutiveFailures
+  lastDeliveryAt
+  disabledAt
+  disabledReason
+  # Never the secret itself: the API refuses to serialise it. This only says whether one is set.
+  hasSecret
+}
+
+fragment AdminWebhooks__Delivery on WebhookDelivery {
+  id
+  eventLabel
+  # Which consumer this delivery went to. The endpoint's own read group travels with it, and
+  # the secret is not in it — the API refuses to serialise it.
+  endpoint {
+    id
+    label
+  }
+  eventId
+  status
+  httpStatus
+  attempts
+  error
+  occurredAt
+  deliveredAt
+}
+
+query adminWebhookEndpoints {
+  webhookEndpoints {
+    edges {
+      node {
+        ...AdminWebhooks__Endpoint
+      }
+    }
+  }
+}
+
+query adminWebhookDeliveries {
+  webhookDeliveries(first: 20) {
+    edges {
+      node {
+        ...AdminWebhooks__Delivery
+      }
+    }
+  }
+}
+
+mutation createWebhookEndpoint($input: createWebhookEndpointInput!) {
+  createWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      ...AdminWebhooks__Endpoint
+    }
+  }
+}
+
+mutation updateWebhookEndpoint($input: updateWebhookEndpointInput!) {
+  updateWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      ...AdminWebhooks__Endpoint
+    }
+  }
+}
+
+mutation deleteWebhookEndpoint($input: deleteWebhookEndpointInput!) {
+  deleteWebhookEndpoint(input: $input) {
+    webhookEndpoint {
+      id
+    }
+  }
+}

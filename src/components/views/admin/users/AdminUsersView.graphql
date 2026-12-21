@@ -1,0 +1,73 @@
+fragment AdminUserTable_User on User {
+  id
+  slug
+  firstname
+  lastname
+  fullname
+  email
+  avatar {
+    id
+    contentUrl
+  }
+  postalCode
+  city
+  confirmed
+  enabled
+  fakeUser
+  totpEnabled
+  createdAt
+  lastLoginAt
+  phoneNumber
+  gender
+  managedMaterialsCount
+  bookingsAsOwnerCount
+  bookingsAsBorrowerCount
+}
+
+query AdminUsersView(
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+  $lastname: String
+  $firstname: String
+  $postalCode: String
+  $email: String
+  $confirmed: Boolean
+  $enabled: Boolean
+  $isFakeUser: Boolean
+  $circleMembership_status: String
+  $circleMembership_circle_slug: String
+  $createdAt: [UserFilter_createdAt]
+  $order: [UserFilter_order]
+) {
+  users(
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+    lastname: $lastname
+    firstname: $firstname
+    postalCode: $postalCode
+    email: $email
+    confirmed: $confirmed
+    enabled: $enabled
+    isFakeUser: $isFakeUser
+    circleMembership_status: $circleMembership_status
+    circleMembership_circle_slug: $circleMembership_circle_slug
+    createdAt: $createdAt
+    order: $order
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...AdminUserTable_User
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}

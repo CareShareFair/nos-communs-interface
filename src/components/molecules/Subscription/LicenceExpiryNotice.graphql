@@ -1,0 +1,19 @@
+# What a network's managers are told about a lapsed licence: grace period, cut-off,
+# postponements left (see LicenceExpiryNotice.tsx).
+fragment LicenceExpiryNotice__Subscription on NetworkSubscription {
+  id
+  status
+  endDate
+  cutoffAt
+  postponementsLeft
+  expiryState
+  portalAvailable
+}
+
+mutation postponeLicenceCutoff($id: ID!) {
+  postponeLicenceCutoffNetworkSubscription(input: { id: $id }) {
+    networkSubscription {
+      ...LicenceExpiryNotice__Subscription
+    }
+  }
+}

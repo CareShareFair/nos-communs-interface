@@ -1,0 +1,57 @@
+query CommunityMembersView_Community($id: ID!) {
+  circle(id: $id) {
+    id
+    name
+    slug
+    activeUserActions
+    ...InvitationFormDialog_Circle
+  }
+}
+
+query CommunityMembersView_Invitations(
+  $id: ID!
+  $userId: String
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+) {
+  circle(id: $id) {
+    id
+    slug
+    invitations(
+      user_id: $userId
+      first: $first
+      after: $after
+      before: $before
+      last: $last
+    ) {
+      edges {
+        node {
+          id
+          email
+          firstname
+          lastname
+          permission
+          reminder1SentAt
+          reminder2SentAt
+          inviteLink
+          user {
+            id
+          }
+        }
+      }
+      totalCount
+      pageInfo {
+        endCursor
+        startCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+    invitationLinks {
+      id
+      numberOfUses
+    }
+  }
+}

@@ -1,0 +1,62 @@
+fragment AdminNetworkSubscriptionDetail__Subscription on NetworkSubscription {
+  id
+  price
+  seats
+  status
+  startDate
+  endDate
+  billingFrequency
+  nextBillingDate
+  nextAmountCents
+  nextAmountCurrency
+  paymentMethod
+  paymentMethodLabel
+  syncedAt
+  portalAvailable
+  expiryState
+  graceStartedAt
+  cutoffAt
+  cutoffPostponements
+  postponementsLeft
+  cutoffOverriddenBy
+  exemptFromExpiry
+  expiryExemptPeriodEnd
+  plan {
+    id
+    slug
+    name
+  }
+  network {
+    id
+    name
+    slug
+    squareIcon {
+      id
+      contentUrl
+    }
+  }
+}
+
+query adminNetworkSubscriptionDetail($id: ID!) {
+  networkSubscription(id: $id) {
+    ...AdminNetworkSubscriptionDetail__Subscription
+  }
+}
+
+query adminNetworkSubscriptionDetailPlans {
+  plans {
+    id
+    slug
+    name
+  }
+}
+
+mutation adminUpdateNetworkSubscription(
+  $input: updateNetworkSubscriptionInput!
+) {
+  updateNetworkSubscription(input: $input) {
+    networkSubscription {
+      ...AdminNetworkSubscriptionDetail__Subscription
+    }
+  }
+}

@@ -1,0 +1,32 @@
+query DiscoverCommunities(
+  $first: Int
+  $searchTerms: String!
+  $afterCursor: String
+  $beforeCursor: String
+) {
+  circles(
+    first: $first
+    searchTerms: $searchTerms
+    order: { name: "asc" }
+    after: $afterCursor
+    before: $beforeCursor
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        ...DiscoverCommunities_Community
+      }
+    }
+  }
+}
+
+fragment DiscoverCommunities_Community on Circle {
+  ...CommunityCard_Community
+  ...CommunitiesMap_Community
+}

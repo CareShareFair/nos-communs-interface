@@ -1,0 +1,18 @@
+# Availability of a page of results at the searched dates (US-22, COM-270): an indication shown
+# on each row and pin, never a filter. `itemsJson` is read by `availabilityBatch.ts`.
+query SearchAvailabilityBatch(
+  $materialIds: [String!]
+  $startDate: String
+  $endDate: String
+  $quantity: Int
+) {
+  materialAvailabilityBatch(
+    materialIds: $materialIds
+    startDate: $startDate
+    endDate: $endDate
+    quantity: $quantity
+  ) {
+    id
+    itemsJson
+  }
+}

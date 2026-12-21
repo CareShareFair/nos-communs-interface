@@ -1,0 +1,14 @@
+#import "../../../../../../graphql/fragments/networkWebhooks.graphql"
+
+query networkWebhookDelivery($id: ID!) {
+  webhookDelivery(id: $id) {
+    ...NetworkWebhook__Delivery
+    payload
+    attemptTimeline
+    # The attempt budget sizes the stepper's pending slots.
+    endpoint {
+      id
+      maxAttempts
+    }
+  }
+}

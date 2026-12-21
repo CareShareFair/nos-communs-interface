@@ -1,0 +1,2582 @@
+{
+  "title": "Administration COMMUNO",
+  "subtitle": "Tableau de bord administrateur",
+  "adminLabel": "Admin",
+  "actions": {
+    "view": "Voir",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "filter": "Filtrer",
+    "reset": "Réinitialiser",
+    "more": "Plus d'actions",
+    "apply": "Appliquer",
+    "clear": "Effacer"
+  },
+  "shortcuts": {
+    "closeDrawer": "Appuyez sur Échap pour fermer",
+    "toggleFilter": "Ouvrir/fermer les filtres"
+  },
+  "keyboardShortcuts": {
+    "title": "Raccourcis clavier",
+    "description": "Ctrl + K ouvre la palette de commandes. Hors d'un champ, deux appuis sur Maj puis une lettre mènent à une section.",
+    "general": "Général",
+    "letterNavigation": "Après deux appuis sur Maj",
+    "page": "Sur cette page",
+    "noContextualShortcuts": "Aucun raccourci propre à cette page",
+    "openPalette": "Ouvrir la palette de commandes",
+    "doubleShift": "Naviguer par lettre",
+    "showHelp": "Afficher les raccourcis clavier",
+    "adminHome": "Accueil Admin",
+    "keys": {
+      "ctrl": "Ctrl",
+      "shift": "Maj",
+      "alt": "Alt",
+      "meta": "Meta",
+      "enter": "Entrée",
+      "escape": "Échap",
+      "space": "Espace"
+    }
+  },
+  "backToAppFront": "Retour à l'app",
+  "navigation": {
+    "dashboard": "Tableau de bord",
+    "sections": {
+      "platform": "Produit",
+      "revenue": "Offre & revenus"
+    },
+    "entitiesManagement": {
+      "title": "Gestion des entités",
+      "users": "Utilisateurs",
+      "materials": "Matériel",
+      "categories": "Catégories",
+      "tech": "Tech",
+      "subscriptions": "Abonnements",
+      "plans": "Plans",
+      "communities": "Communautés",
+      "invitations": "Invitations",
+      "networks": "Réseaux",
+      "announcements": "Annonces",
+      "bookings": "Réservations",
+      "journal": "Journal"
+    },
+    "userMenu": "Menu utilisateur"
+  },
+  "menu": {
+    "configuration": {
+      "label": "Configuration",
+      "instance": {
+        "label": "Instance"
+      }
+    },
+    "accountManagement": {
+      "label": "Gestion des comptes",
+      "users": {
+        "label": "Utilisateurs"
+      }
+    },
+    "communities": {
+      "label": "Communautés"
+    },
+    "pooling": {
+      "label": "Mise en commun",
+      "material": {
+        "label": "Matériel",
+        "booking": {
+          "label": "Réservations"
+        }
+      },
+      "categories": {
+        "label": "Catégories"
+      }
+    }
+  },
+  "accountManagement": {
+    "users": {
+      "title": "Gestion des utilisateurs",
+      "table": {
+        "title": "{{count}} utilisateur",
+        "title_one": "{{count}} utilisateur",
+        "title_other": "{{count}} utilisateurs",
+        "avatar": "Avatar",
+        "fullname": "Nom complet",
+        "firstname": "Prénom",
+        "lastname": "Nom",
+        "email": "Email",
+        "postalCode": "Code postal",
+        "city": "Ville",
+        "location": "Localisation",
+        "phoneNumber": "Téléphone",
+        "gender": "Genre",
+        "createdAt": "Créé le",
+        "updatedAt": "Modifié le",
+        "lastLoginAt": "Dernière connexion",
+        "managedMaterials": "Matériels",
+        "bookingsAsOwner": "Résa. prêteur",
+        "bookingsAsBorrower": "Résa. emprunteur",
+        "status": {
+          "label": "Statut",
+          "confirmed": "Confirmé·e",
+          "confirmed_male": "Confirmé",
+          "confirmed_female": "Confirmée",
+          "confirmed_nonBinary": "Confirmé·e",
+          "notConfirmed": "Non confirmé·e",
+          "notConfirmed_male": "Non confirmé",
+          "notConfirmed_female": "Non confirmée",
+          "notConfirmed_nonBinary": "Non confirmé·e",
+          "enabled": "Activé·e",
+          "enabled_male": "Activé",
+          "enabled_female": "Activée",
+          "enabled_nonBinary": "Activé·e",
+          "disabled": "Désactivé·e",
+          "disabled_male": "Désactivé",
+          "disabled_female": "Désactivée",
+          "disabled_nonBinary": "Désactivé·e",
+          "totpEnabled": "Double authentification (2FA) activée",
+          "totpEnabledTooltip": "Double authentification activée : ce compte utilise une appli d’authentification et un code à la connexion.",
+          "totpRemoveClickTooltip": "Retirer la double authentification pour ce compte (super-admin).",
+          "choices": {
+            "confirmed": "Confirmé",
+            "notConfirmed": "Non confirmé",
+            "enabled": "Activé",
+            "disabled": "Désactivé"
+          },
+          "allStatuses": "Tous les statuts"
+        },
+        "type": {
+          "label": "Type de compte",
+          "real": "Vrais utilisateurs",
+          "fake": "Utilisateurs modèles"
+        }
+      },
+      "actions": {
+        "enable": "Activer",
+        "disable": "Désactiver",
+        "impersonate": {
+          "label": "Se connecter en tant que",
+          "tooltip": "Se connecter en tant que {{name}}",
+          "success": "Connexion réussie en tant que {{name}}",
+          "success_male": "Connexion réussie en tant que {{name}}",
+          "success_female": "Connexion réussie en tant que {{name}}",
+          "success_nonBinary": "Connexion réussie en tant que {{name}}",
+          "error": "Erreur lors de la connexion en tant qu'utilisateur⋅ice",
+          "noToken": "Aucun jeton d'authentification renvoyé par le serveur.",
+          "notImplemented": "Cette fonctionnalité sera bientôt disponible"
+        },
+        "endImpersonation": {
+          "label": "Revenir à mon compte",
+          "signOutHint": "Déconnexion. Reconnectez-vous avec votre compte administrateur si besoin.",
+          "success": "Retour au compte {{name}}",
+          "successDefault": "Retour à votre session administrateur",
+          "success_male": "Retour au compte {{name}}",
+          "success_female": "Retour au compte {{name}}",
+          "success_nonBinary": "Retour au compte {{name}}",
+          "error": "Erreur lors de la fin d’usurpation",
+          "noData": "Aucune donnée de compte original trouvée",
+          "restoreFailed": "Impossible de restaurer la session administrateur. Déconnexion complète.",
+          "noSnapshotFallback": "Aucune session administrateur enregistrée dans cet onglet. Déconnexion complète."
+        },
+        "statusChanged_enabled": "L'utilisateur⋅ice {{name}} a été activé",
+        "statusChanged_disabled": "L'utilisateur⋅ice {{name}} a été désactivé",
+        "statusChanged_enabled_male": "L'utilisateur {{name}} a été activé",
+        "statusChanged_enabled_female": "L'utilisatrice {{name}} a été activée",
+        "statusChanged_enabled_nonBinary": "L'utilisateur⋅ice {{name}} a été activé",
+        "statusChanged_disabled_male": "L'utilisateur {{name}} a été désactivé",
+        "statusChanged_disabled_female": "L'utilisatrice {{name}} a été désactivée",
+        "statusChanged_disabled_nonBinary": "L'utilisateur⋅ice {{name}} a été désactivé",
+        "statusChangeError": "Erreur lors du changement de statut de l'utilisateur⋅ice : {{error}}",
+        "statusChangeError_male": "Erreur lors du changement de statut de l'utilisateur : {{error}}",
+        "statusChangeError_female": "Erreur lors du changement de statut de l'utilisatrice : {{error}}",
+        "statusChangeError_nonBinary": "Erreur lors du changement de statut de l'utilisateur⋅ice : {{error}}",
+        "confirmEnable": {
+          "title": "Activer l'utilisateur⋅ice",
+          "title_male": "Activer l'utilisateur",
+          "title_female": "Activer l'utilisatrice",
+          "body": "Êtes-vous sûr⋅e de vouloir activer l'utilisateur⋅ice {{name}} ?",
+          "body_male": "Êtes-vous sûr de vouloir activer l'utilisateur {{name}} ?",
+          "body_female": "Êtes-vous sûre de vouloir activer l'utilisatrice {{name}} ?",
+          "body_nonBinary": "Êtes-vous sûr⋅e de vouloir activer l'utilisateur⋅ice {{name}} ?",
+          "button": "Activer l'utilisateur⋅ice",
+          "button_male": "Activer l'utilisateur",
+          "button_female": "Activer l'utilisatrice",
+          "button_nonBinary": "Activer l'utilisateur⋅ice"
+        },
+        "confirmDisable": {
+          "title": "Désactiver l'utilisateur⋅ice",
+          "title_male": "Désactiver l'utilisateur",
+          "title_female": "Désactiver l'utilisatrice",
+          "body": "Êtes-vous sûr⋅e de vouloir désactiver l'utilisateur⋅ice {{name}} ? Cela l'empêchera de se connecter.",
+          "body_male": "Êtes-vous sûr de vouloir désactiver l'utilisateur {{name}} ? Cela l'empêchera de se connecter.",
+          "body_female": "Êtes-vous sûre de vouloir désactiver l'utilisatrice {{name}} ? Cela l'empêchera de se connecter.",
+          "body_nonBinary": "Êtes-vous sûr⋅e de vouloir désactiver l'utilisateur⋅ice {{name}} ? Cela l'empêchera de se connecter.",
+          "button": "Désactiver l'utilisateur⋅ice",
+          "button_male": "Désactiver l'utilisateur",
+          "button_female": "Désactiver l'utilisatrice",
+          "button_nonBinary": "Désactiver l'utilisateur⋅ice"
+        },
+        "confirmRemoveTotp": {
+          "title": "Retirer la double authentification",
+          "title_male": "Retirer la double authentification",
+          "title_female": "Retirer la double authentification",
+          "title_nonBinary": "Retirer la double authentification",
+          "body": "Retirer l’authentification OTP (2FA) pour {{name}} ? La personne pourra se reconnecter sans code à usage unique.",
+          "body_male": "Retirer l’authentification OTP (2FA) pour {{name}} ? La personne pourra se reconnecter sans code à usage unique.",
+          "body_female": "Retirer l’authentification OTP (2FA) pour {{name}} ? La personne pourra se reconnecter sans code à usage unique.",
+          "body_nonBinary": "Retirer l’authentification OTP (2FA) pour {{name}} ? La personne pourra se reconnecter sans code à usage unique.",
+          "button": "Retirer la 2FA",
+          "button_male": "Retirer la 2FA",
+          "button_female": "Retirer la 2FA",
+          "button_nonBinary": "Retirer la 2FA"
+        },
+        "removeTotpSuccess": "La double authentification a été retirée pour {{name}}.",
+        "removeTotpSuccess_male": "La double authentification a été retirée pour {{name}}.",
+        "removeTotpSuccess_female": "La double authentification a été retirée pour {{name}}.",
+        "removeTotpSuccess_nonBinary": "La double authentification a été retirée pour {{name}}.",
+        "removeTotpError": "Impossible de retirer la 2FA : {{error}}",
+        "removeTotpError_male": "Impossible de retirer la 2FA : {{error}}",
+        "removeTotpError_female": "Impossible de retirer la 2FA : {{error}}",
+        "removeTotpError_nonBinary": "Impossible de retirer la 2FA : {{error}}",
+        "createFake": {
+          "button": "Créer un compte démo",
+          "title": "Créer un compte démo",
+          "firstnamePlaceholder": "Prénom",
+          "lastnamePlaceholder": "Nom",
+          "genderMale": "Homme",
+          "genderFemale": "Femme",
+          "genderNonBinary": "Non-binaire",
+          "birthDate": "Date de naissance",
+          "confirm": "Créer",
+          "regenerateAvatar": "Changer l'avatar",
+          "regenerateAll": "Régénérer",
+          "tooltip": "Ce compte est réservé aux démonstrations. Les emails envoyés seront disponibles dans la boîte mail centralisée interne.",
+          "success": "Le faux compte a été créé avec succès.",
+          "error": "Impossible de créer le faux compte : {{error}}",
+          "viewProfile": "Voir la fiche"
+        },
+        "convertToFake": {
+          "button": "Convertir en faux compte",
+          "success": "{{name}} a été converti·e en faux compte.",
+          "success_male": "{{name}} a été converti en faux compte.",
+          "success_female": "{{name}} a été convertie en faux compte.",
+          "success_nonBinary": "{{name}} a été converti·e en faux compte.",
+          "selfSuccess": "Votre compte a été converti en faux compte.",
+          "error": "Impossible de convertir en faux compte : {{error}}"
+        }
+      },
+      "edit": {
+        "title_male": "Modifier l'utilisateur",
+        "title_female": "Modifier l'utilisatrice",
+        "title": "Modifier l'utilisateur⋅ice",
+        "profilePhoto": "Photo de profil",
+        "profilePhotoDesc_male": "Gérer la photo de profil de l'utilisateur",
+        "profilePhotoDesc_female": "Gérer la photo de profil de l'utilisatrice",
+        "profilePhotoDesc": "Gérer la photo de profil de l'utilisateur⋅ice",
+        "changePhoto": "Changer la photo",
+        "photoRequirements": "JPG, GIF ou PNG. Max 3MB",
+        "personalInfo": "Informations personnelles",
+        "personalInfoDesc_male": "Informations de base de l'utilisateur",
+        "personalInfoDesc_female": "Informations de base de l'utilisatrice",
+        "personalInfoDesc": "Informations de base de l'utilisateur⋅ice",
+        "contactInfo": "Informations de contact",
+        "contactInfoDesc_male": "Coordonnées de contact de l'utilisateur",
+        "contactInfoDesc_female": "Coordonnées de contact de l'utilisatrice",
+        "contactInfoDesc": "Coordonnées de contact de l'utilisateur⋅ice",
+        "address": "Adresse",
+        "addressDesc_male": "Informations de localisation de l'utilisateur",
+        "addressDesc_female": "Informations de localisation de l'utilisatrice",
+        "addressDesc": "Informations de localisation de l'utilisateur⋅ice",
+        "accountSettings": "Paramètres du compte",
+        "accountSettingsDesc_male": "Configuration et statut du compte utilisateur",
+        "accountSettingsDesc_female": "Configuration et statut du compte utilisatrice",
+        "accountSettingsDesc": "Configuration et statut du compte utilisateur⋅ice",
+        "bio": "Biographie",
+        "bioPlaceholder": "Décrivez-vous en quelques mots...",
+        "bioHelper": "Une courte description personnelle",
+        "phone": "Téléphone",
+        "phonePlaceholder": "+33 6 12 34 56 78",
+        "streetAddress": "Adresse",
+        "streetAddressPlaceholder": "123 Rue de la Paix",
+        "postalCode": "Code postal",
+        "postalCodePlaceholder": "75001",
+        "city": "Ville",
+        "cityPlaceholder": "Paris",
+        "country": "Pays",
+        "countryPlaceholder": "France",
+        "accountConfirmed": "Compte confirmé",
+        "confirmed": "Confirmé⋅e",
+        "confirmed_male": "Confirmé",
+        "confirmed_female": "Confirmée",
+        "confirmed_nonBinary": "Confirmé⋅e",
+        "notConfirmed": "Non confirmé⋅e",
+        "notConfirmed_male": "Non confirmé",
+        "notConfirmed_female": "Non confirmée",
+        "notConfirmed_nonBinary": "Non confirmé⋅e",
+        "confirmationHelper": "Indique si l'utilisateur⋅ice a confirmé son adresse email",
+        "confirmationHelper_male": "Indique si l'utilisateur a confirmé son adresse email",
+        "confirmationHelper_female": "Indique si l'utilisatrice a confirmé son adresse email",
+        "confirmationHelper_nonBinary": "Indique si l'utilisateur⋅ice a confirmé son adresse email",
+        "gender": {
+          "label": "Genre",
+          "male": "Homme",
+          "female": "Femme",
+          "other": "Autre"
+        },
+        "selectGender": "Sélectionner un genre",
+        "success": "Utilisateur⋅ice modifié⋅e avec succès",
+        "success_male": "Utilisateur modifié avec succès",
+        "success_female": "Utilisatrice modifiée avec succès",
+        "success_nonBinary": "Utilisateur⋅ice modifié⋅e avec succès",
+        "error": "Erreur lors de la modification de l'utilisateur⋅ice",
+        "error_male": "Erreur lors de la modification de l'utilisateur",
+        "error_female": "Erreur lors de la modification de l'utilisatrice",
+        "error_nonBinary": "Erreur lors de la modification de l'utilisateur⋅ice",
+        "userNotFound": "Utilisateur⋅ice non trouvé⋅e",
+        "userNotFound_male": "Utilisateur non trouvé",
+        "userNotFound_female": "Utilisatrice non trouvée",
+        "userNotFound_nonBinary": "Utilisateur⋅ice non trouvé⋅e",
+        "insuranceCertificate": {
+          "description": "Gérez le certificat d'assurance de l'utilisateur⋅ice. La validation est un interrupteur qui rend le certificat visible publiquement.",
+          "validation": {
+            "label": "Validation du certificat",
+            "hint": "Activez ou désactivez la validation du certificat d'assurance. Un certificat validé est visible publiquement.",
+            "validate": "Valider le certificat",
+            "unvalidate": "Annuler la validation",
+            "validated": "Certificat validé"
+          }
+        }
+      },
+      "filters": {
+        "createdAt": {
+          "title": "Date de création",
+          "startDate": {
+            "title": "De",
+            "placeholder": "Date de début..."
+          },
+          "endDate": {
+            "title": "À",
+            "placeholder": "Date de fin..."
+          }
+        }
+      }
+    }
+  },
+  "dashboard": {
+    "newUsersLastMonths": "Nouveaux utilisateurs (3 derniers mois)",
+    "newUsersLastMonthsDescription": "Evolution du nombre de nouveaux utilisateurs inscrits",
+    "newMaterialsLastMonths": "Nouveaux matériels (3 derniers mois)",
+    "newMaterialsLastMonthsDescription": "Evolution du nombre de nouveaux matériels ajoutés",
+    "userStats": {
+      "totalUsers": "Total utilisateurs",
+      "totalUsersDesc": "Tous les utilisateurs inscrits",
+      "confirmedUsers": "Utilisateurs confirmés",
+      "confirmedUsersDesc": "{{rate}}% de confirmation",
+      "unconfirmedUsers": "En attente de confirmation",
+      "unconfirmedUsersDesc": "Comptes non confirmés",
+      "newThisMonth": "Nouveaux ce mois",
+      "newThisMonthDesc": "{{month}}",
+      "newThisPeriod": "Nouveaux sur la période",
+      "newThisPeriodDesc": "{{period}}",
+      "growthTitle": "Croissance des utilisateurs - {{period}}",
+      "newUsers": "nouveaux",
+      "newUsers_one": "nouveau",
+      "confirmed": "confirmé·es",
+      "confirmed_male": "confirmés",
+      "confirmed_female": "confirmées",
+      "confirmed_nonBinary": "confirmé·es",
+      "confirmationRate": "Taux de confirmation des comptes",
+      "confirmationRateLabel": "Taux de confirmation",
+      "confirmationRateDesc": "{{confirmed}} confirmé·es sur {{total}} utilisateurs",
+      "confirmationRateDesc_one": "{{confirmed}} confirmé·e sur {{total}} utilisateur",
+      "confirmationRateDesc_male": "{{confirmed}} confirmés sur {{total}} utilisateurs",
+      "confirmationRateDesc_female": "{{confirmed}} confirmées sur {{total}} utilisateurs",
+      "confirmationRateDesc_nonBinary": "{{confirmed}} confirmé·es sur {{total}} utilisateurs"
+    },
+    "recentUsers": {
+      "title": "Derniers utilisateurs",
+      "viewAll": "Voir tous",
+      "loading": "Chargement...",
+      "noUsers": "Aucun utilisateur trouvé"
+    },
+    "userChart": {
+      "title": "Évolution des utilisateurs",
+      "loading": "Chargement...",
+      "noData": "Aucune donnée disponible pour cette période",
+      "totalUsers": "Total",
+      "confirmedUsers": "Confirmés",
+      "unconfirmedUsers": "Non confirmés",
+      "weekLabel": "Semaine",
+      "usersLabel": "Utilisateurs"
+    },
+    "periodFilter": {
+      "title": "Période d'analyse",
+      "range": "Du {{start}} au {{end}}",
+      "periods": {
+        "last7days": "7 derniers jours",
+        "last30days": "30 derniers jours",
+        "thisMonth": "Ce mois-ci",
+        "lastMonth": "Le mois dernier",
+        "thisQuarter": "Trimestre en cours",
+        "lastQuarter": "Trimestre dernier",
+        "thisSemester": "Semestre en cours",
+        "lastSemester": "Semestre dernier",
+        "thisYear": "Année en cours",
+        "lastYear": "Année dernière",
+        "custom": "Période personnalisée"
+      },
+      "customPeriod": {
+        "title": "Sélectionner une période personnalisée",
+        "startDate": "Date de début",
+        "endDate": "Date de fin",
+        "apply": "Appliquer",
+        "clear": "Effacer",
+        "invalidRange": "La date de début doit être antérieure à la date de fin"
+      }
+    }
+  },
+  "statistics": {
+    "users": "Utilisateurs",
+    "invitations": "Invitations",
+    "communities": "Communautés",
+    "materials": "Matériels",
+    "bookings": "Réservations"
+  },
+  "communities": {
+    "title": "Gestion des communautés",
+    "subtitle": "Gérer les communautés de la plateforme",
+    "list": {
+      "badge": "{{count}} communautés"
+    },
+    "table": {
+      "title": "{{count}} communauté",
+      "title_one": "{{count}} communauté",
+      "title_other": "{{count}} communautés",
+      "logo": "Logo",
+      "name": "Nom",
+      "location": "Localisation",
+      "members": "Membres",
+      "visibility": "Visibilité",
+      "createdAt": "Créé le",
+      "public": "Publique",
+      "private": "Privée"
+    },
+    "detail": {
+      "title": "Détails de la communauté",
+      "basicInfo": "Informations de base",
+      "basicInfoDesc": "Informations générales de la communauté",
+      "locationInfo": "Informations de localisation",
+      "locationInfoDesc": "Adresse et coordonnées de la communauté",
+      "managementInfo": "Gestion",
+      "managementInfoDesc": "Administrateurs de la communauté",
+      "hierarchyInfo": "Hiérarchie",
+      "hierarchyInfoDesc": "Relations parent-enfant de la communauté",
+      "accountInfo": "Informations du compte",
+      "accountInfoDesc": "Dates de création et de modification",
+      "createdAt": "Créé le",
+      "updatedAt": "Modifié le"
+    },
+    "edit": {
+      "success": "Communauté mise à jour avec succès",
+      "error": "Erreur lors de la mise à jour de la communauté"
+    },
+    "form": {
+      "address": {
+        "label": "Adresse"
+      },
+      "parents": {
+        "label": "Communautés parentes",
+        "helperText": "Sélectionnez une ou plusieurs communautés parentes.",
+        "searchPlaceholder": "Rechercher une communauté...",
+        "placeholder": "Ajouter une communauté parente",
+        "noOptions": "Aucune communauté disponible"
+      },
+      "insuranceCertificate": {
+        "description": "En tant qu'administrateur, vous pouvez valider le certificat d'assurance et définir les dates de validité. Une fois validé, le certificat sera visible publiquement.",
+        "validation": {
+          "label": "Validation du certificat",
+          "hint": "Cliquez sur le bouton pour valider ou invalider le certificat.",
+          "validate": "Valider le certificat",
+          "validated": "Certificat validé",
+          "unvalidate": "Annuler la validation"
+        }
+      }
+    },
+    "filters": {
+      "title": "Filtres des communautés",
+      "name": {
+        "title": "Nom de la communauté",
+        "placeholder": "Rechercher par nom..."
+      },
+      "slug": {
+        "title": "Slug",
+        "placeholder": "Rechercher par slug..."
+      },
+      "description": {
+        "title": "Description",
+        "placeholder": "Rechercher dans la description..."
+      },
+      "city": {
+        "title": "Ville",
+        "placeholder": "Rechercher par ville..."
+      },
+      "explicitLocationLabel": {
+        "title": "Label de localisation",
+        "placeholder": "Rechercher par label de localisation..."
+      },
+      "indexable": {
+        "title": "Visibilité",
+        "public": "Indexées",
+        "private": "Non indexées"
+      },
+      "type": {
+        "label": "Type de communauté",
+        "all": "Toutes",
+        "normal": "Communautés normales",
+        "demo": "Communautés démo"
+      }
+    }
+  },
+  "networks": {
+    "title": "Gestion des réseaux",
+    "subtitle": "Gérer les réseaux de la plateforme",
+    "list": {
+      "badge": "{{count}} réseaux",
+      "count": "Réseaux ({{count}})",
+      "templatesBadge": "{{count}} réseaux modèles"
+    },
+    "table": {
+      "name": "Nom",
+      "slug": "Slug",
+      "communities": "Communautés",
+      "members": "Membres",
+      "status": "Statut",
+      "statusActive": "Actif",
+      "statusDisabled": "Désactivé",
+      "subscription": "Abonnement",
+      "subscriptionNone": "Aucun",
+      "subscriptionSeats": "Seats: {{seats}}",
+      "actionsAriaLabel": "Actions {{name}}",
+      "templateColumn": "Modèle / source",
+      "templateModelBadge": "Modèle",
+      "demoBadge": "Démo",
+      "clonedFrom": "Cloné depuis : {{name}}"
+    },
+    "filters": {
+      "all": "Tous",
+      "isTemplate": {
+        "label": "Réseau modèle",
+        "yes": "Modèles uniquement",
+        "no": "Hors modèles"
+      },
+      "isDemo": {
+        "label": "Projet démo",
+        "yes": "Démo uniquement",
+        "no": "Hors démo"
+      },
+      "type": {
+        "label": "Type de réseau",
+        "all": "Tous",
+        "normal": "Réseau normal",
+        "template": "Réseau modèle",
+        "demo": "Réseau démo"
+      }
+    },
+    "fields": {
+      "name": "Nom",
+      "description": "Description",
+      "logo": "Logo"
+    },
+    "actions": {
+      "create": "Créer un réseau",
+      "viewDetail": "Voir la fiche",
+      "subscription": "Abonnement",
+      "cloneFromTemplate": "Créer un réseau depuis ce modèle",
+      "markAsTemplate": "Marquer comme modèle",
+      "unmarkAsTemplate": "Retirer le statut modèle",
+      "markAsTemplateSuccess": "Statut modèle mis à jour",
+      "markAsTemplateError": "Impossible de mettre à jour le statut modèle"
+    },
+    "duplicate": {
+      "title": "Dupliquer le modèle « {{name}} »",
+      "submit": "Lancer la duplication",
+      "isDemoLabel": "Marquer le nouveau réseau comme projet de démonstration",
+      "progressTitle": "Duplication en cours",
+      "success": "Réseau créé à partir du modèle",
+      "startError": "Impossible de lancer la duplication",
+      "errorAuth": "Session expirée ou non authentifiée",
+      "errorGeneric": "Une erreur est survenue",
+      "phase": {
+        "queued": "En file d’attente…",
+        "running": "Copie en cours…",
+        "completed": "Terminé",
+        "failed": "Échec"
+      }
+    },
+    "detail": {
+      "title": "Détails du réseau",
+      "subscription": {
+        "title": "Abonnement",
+        "none": "Aucun abonnement",
+        "manage": "Gérer l'abonnement",
+        "goToSubscriptions": "Gestion des abonnements",
+        "plan": "Plan"
+      },
+      "communities": {
+        "title": "Communautés ({{count}})",
+        "empty": "Aucune communauté"
+      },
+      "members": {
+        "title": "Membres ({{count}})",
+        "empty": "Aucun membre",
+        "user": "Utilisateur",
+        "permission": "Permission",
+        "status": "Statut"
+      }
+    },
+    "edit": {
+      "title": "Édition du réseau",
+      "subtitle": "Édition des informations du réseau",
+      "success": "Réseau mis à jour",
+      "error": "Erreur lors de la mise à jour du réseau",
+      "communities": {
+        "availableTitle": "Communautés disponibles",
+        "selectedTitle": "Communautés sélectionnées ({{count}})",
+        "searchPlaceholder": "Rechercher une communauté...",
+        "emptyAvailable": "Aucune communauté disponible",
+        "emptySelected": "Aucune communauté sélectionnée",
+        "seatsLimitReachedTitle": "Limite de communautés atteinte",
+        "seatsLimitReachedDescription": "Ce réseau a atteint sa limite d'abonnement ({{count}} communautés).",
+        "manageSubscription": "Gérer l'abonnement"
+      },
+      "members": {
+        "availableTitle": "Utilisateurs disponibles",
+        "selectedTitle": "Membres sélectionnés ({{count}})",
+        "searchPlaceholder": "Rechercher un utilisateur...",
+        "emptyAvailable": "Aucun utilisateur disponible",
+        "emptySelected": "Aucun membre sélectionné",
+        "notPersistedInfo": "Les modifications de membres sont préparées dans l'interface mais ne sont pas encore persistées côté API.",
+        "limitError": "Impossible d'ajouter plus de {{count}} membres (limite seats).",
+        "permissionLabel": "Permission",
+        "permissions": {
+          "administrator": "Administrateur",
+          "owner": "Propriétaire"
+        }
+      }
+    },
+    "bulkSelector": {
+      "addAllVisible": "Ajouter toute la page visible",
+      "clearSelected": "Vider la sélection",
+      "emptyAvailable": "Aucun résultat",
+      "emptySelected": "Aucun élément sélectionné",
+      "availableTitle": "Disponibles ({{count}})",
+      "selectedTitle": "Sélectionnés ({{count}})",
+      "selectedBadge": "Déjà sélectionné",
+      "clickToSelect": "Cliquer pour sélectionner",
+      "remove": "Retirer"
+    },
+    "subscriptionDialog": {
+      "createTitle": "Créer un abonnement d'essai",
+      "editTitle": "Modifier l'abonnement",
+      "createSuccess": "Abonnement d'essai créé",
+      "updateSuccess": "Abonnement mis à jour",
+      "saveError": "Erreur lors de la sauvegarde de l'abonnement",
+      "fields": {
+        "plan": "Plan",
+        "seats": "Seats",
+        "startDate": "Date de début",
+        "endDate": "Date de fin",
+        "price": "Prix unitaire (optionnel)"
+      },
+      "validation": {
+        "planRequired": "Le plan est requis",
+        "seatsRequired": "Le nombre de seats est requis",
+        "seatsMin": "Minimum 1 seat",
+        "startDateRequired": "La date de début est requise",
+        "nameRequired": "Le nom est requis"
+      }
+    },
+    "forbidden": "Action réservée à l’administration",
+    "loadError": "Erreur de chargement",
+    "emptyDescription": "Aucune description",
+    "validation": {
+      "nameRequired": "Le nom est requis"
+    }
+  },
+  "invitations": {
+    "title": "Gestion des invitations"
+  },
+  "materials": {
+    "title": "Gestion du matériel",
+    "subtitle": "Gérer le matériel de la plateforme",
+    "materials": "matériels",
+    "searchPlaceholder": "Rechercher un matériel...",
+    "filtersLabel": "Filtres",
+    "actions": {
+      "forkAsTemplate": "Dupliquer comme modèle",
+      "forkAsTemplateSuccess": "Le matériel \"{{name}}\" a été dupliqué comme modèle avec succès",
+      "forkAsTemplateError": "Une erreur est survenue lors de la duplication du matériel comme modèle",
+      "assignCategory": {
+        "button": "Appliquer la catégorie",
+        "selectPlaceholder": "Choisir une catégorie…",
+        "invalidCategory": "Catégorie introuvable.",
+        "success_one": "Catégorie mise à jour pour {{count}} matériel",
+        "success_other": "Catégorie mise à jour pour {{count}} matériels",
+        "error": "Erreur lors de la mise à jour de la catégorie"
+      },
+      "delete": {
+        "success": "Le matériel a été supprimé avec succès",
+        "error": "Une erreur est survenue lors de la suppression du matériel",
+        "confirm": {
+          "title": "Supprimer ce matériel",
+          "title_male": "Supprimer ce matériel",
+          "title_female": "Supprimer ce matériel",
+          "title_nonBinary": "Supprimer ce matériel",
+          "body": "Êtes-vous sûr de vouloir supprimer ce matériel ? Cette action est irréversible.",
+          "body_male": "Êtes-vous sûr de vouloir supprimer ce matériel ? Cette action est irréversible.",
+          "body_female": "Êtes-vous sûre de vouloir supprimer ce matériel ? Cette action est irréversible.",
+          "body_nonBinary": "Êtes-vous sûr de vouloir supprimer ce matériel ? Cette action est irréversible.",
+          "button": "Supprimer le matériel",
+          "button_male": "Supprimer le matériel",
+          "button_female": "Supprimer le matériel",
+          "button_nonBinary": "Supprimer le matériel"
+        },
+        "bulkTitle": "Supprimer des matériels",
+        "bulkDescription_one": "Voulez-vous vraiment supprimer le matériel sélectionné ? Cette action est irréversible.",
+        "bulkDescription_other": "Voulez-vous vraiment supprimer les {{count}} matériels sélectionnés ? Cette action est irréversible.",
+        "bulkSuccess_one": "{{count}} matériel supprimé avec succès",
+        "bulkSuccess_other": "{{count}} matériels supprimés avec succès"
+      },
+      "logBook": "Carnet de suivi"
+    },
+    "table": {
+      "title": "{{count}} matériel",
+      "title_one": "{{count}} matériel",
+      "title_other": "{{count}} matériels",
+      "material": "Matériel",
+      "owner": "Propriétaire",
+      "brand": "Marque",
+      "model": "Modèle",
+      "price": "Prix",
+      "status": "Statut",
+      "createdAt": "Créé le",
+      "noOwner": "Aucun propriétaire",
+      "published": "Publié",
+      "draft": "Brouillon",
+      "storage": "Lieu de stockage"
+    },
+    "filters": {
+      "period": {
+        "title": "Période"
+      },
+      "search": {
+        "title": "Recherche libre"
+      },
+      "precise": {
+        "title": "Filtres précis"
+      },
+      "name": {
+        "title": "Nom",
+        "placeholder": "Nom du matériel..."
+      },
+      "description": {
+        "title": "Description",
+        "placeholder": "Description..."
+      },
+      "brand": {
+        "title": "Marque",
+        "placeholder": "Marque..."
+      },
+      "model": {
+        "title": "Modèle",
+        "placeholder": "Modèle..."
+      },
+      "reference": {
+        "title": "Référence",
+        "placeholder": "Référence..."
+      },
+      "searchTerms": {
+        "title": "Recherche globale",
+        "placeholder": "Rechercher dans tous les champs..."
+      },
+      "category_name": {
+        "title": "Catégorie",
+        "placeholder": "Catégorie...",
+        "all": "Toutes les catégories",
+        "searchFilter": "Filtrer les catégories…",
+        "searchNoResults": "Aucune catégorie ne correspond."
+      },
+      "status": {
+        "title": "Statut",
+        "placeholder": "Sélectionner un statut...",
+        "available": "Disponible",
+        "unavailable": "Indisponible"
+      },
+      "isTemplate": {
+        "title": "Type",
+        "showTemplates": "Modèles",
+        "showMaterials": "Matériels réels"
+      },
+      "dateRange": {
+        "title": "Date de création",
+        "startDate": "De",
+        "startDatePlaceholder": "Date de début...",
+        "endDate": "À",
+        "endDatePlaceholder": "Date de fin..."
+      },
+      "createdAt": {
+        "title": "Date de création",
+        "startDate": {
+          "title": "De",
+          "placeholder": "Date de début..."
+        },
+        "endDate": {
+          "title": "À",
+          "placeholder": "Date de fin..."
+        }
+      }
+    },
+    "edit": {
+      "title": "Modifier le matériel",
+      "subtitle": "Modifier les informations du matériel",
+      "basicInfo": "Informations de base",
+      "basicInfoDesc": "Informations générales du matériel",
+      "pricing": "Tarification et statut",
+      "pricingDesc": "Configuration du prix et du statut de publication",
+      "media": "Médias",
+      "mediaDesc": "Images et documents du matériel",
+      "image": "Image",
+      "addImage": "Ajouter une image",
+      "name": "Nom",
+      "namePlaceholder": "Nom du matériel",
+      "description": "Description",
+      "descriptionPlaceholder": "Description du matériel",
+      "brand": "Marque",
+      "brandPlaceholder": "Marque du matériel",
+      "model": "Modèle",
+      "modelPlaceholder": "Modèle du matériel",
+      "reference": "Référence",
+      "referencePlaceholder": "Référence du matériel",
+      "featuredTemplate": "Mis en avant dans le catalogue modèles",
+      "featuredTemplateHelper": "Si activé, ce modèle apparaît en tête de liste lorsque les utilisateurs ajoutent du matériel depuis les modèles.",
+      "price": "Prix",
+      "pricePlaceholder": "0.00",
+      "status": "Statut",
+      "statusPlaceholder": "Sélectionner un statut",
+      "statusAvailable": "Disponible",
+      "statusUnavailable": "Indisponible",
+      "statusMaintenance": "En maintenance",
+      "published": "Publié",
+      "publishedYes": "Le matériel est visible par les utilisateurs",
+      "publishedNo": "Le matériel n'est pas visible par les utilisateurs",
+      "success": "Matériel modifié avec succès",
+      "error": "Erreur lors de la modification du matériel"
+    }
+  },
+  "categories": {
+    "title": "Catégories matériel",
+    "categories": "catégories",
+    "table": {
+      "title": "{{count}} catégorie",
+      "title_one": "{{count}} catégorie",
+      "title_other": "{{count}} catégories",
+      "name": "Nom",
+      "slug": "Slug",
+      "parent": "Parent",
+      "materialsCount": "Nb. matériels",
+      "noParent": "—"
+    },
+    "filtersLabel": "Filtres",
+    "filters": {
+      "name": {
+        "title": "Nom",
+        "placeholder": "Nom de la catégorie..."
+      },
+      "slug": {
+        "title": "Slug",
+        "placeholder": "Slug..."
+      }
+    },
+    "columnView": {
+      "roots": "Racines",
+      "children": "Enfants"
+    },
+    "search": {
+      "drawerTitle": "Rechercher une catégorie",
+      "placeholder": "Rechercher une catégorie...",
+      "noResults": "Aucun résultat",
+      "loading": "Chargement..."
+    },
+    "create": {
+      "placeholder": "Nom de la catégorie",
+      "button": "Ajouter",
+      "success": "Catégorie créée",
+      "error": "Erreur lors de la création"
+    },
+    "edit": {
+      "button": "Modifier",
+      "dialogTitle": "Modifier la catégorie",
+      "nameFr": "Nom (français)",
+      "nameEn": "Nom (anglais)",
+      "nameFrPlaceholder": "Libellé affiché pour la locale fr",
+      "nameEnPlaceholder": "Libellé affiché pour la locale en",
+      "validationAtLeastOne": "Renseignez au moins un des deux noms (français ou anglais).",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "success": "Catégorie modifiée",
+      "error": "Erreur lors de la modification",
+      "description": "Description (facultative)",
+      "descriptionPlaceholder": "Exemple : mètre ruban, télémètre laser, niveau à bulles…",
+      "descriptionHelp": "Affichée dans une info-bulle « ? » à côté de la catégorie, quand on choisit la catégorie d'un objet."
+    },
+    "delete": {
+      "button": "Supprimer",
+      "dialogTitle": "Supprimer la catégorie",
+      "dialogDescription": "Êtes-vous sûr de vouloir supprimer cette catégorie ?",
+      "bulkTitle": "Supprimer les catégories",
+      "bulkDescription": "Êtes-vous sûr de vouloir supprimer les {{count}} catégories sélectionnées ?",
+      "success": "Catégorie supprimée",
+      "bulkSuccess": "{{count}} catégorie(s) supprimée(s)",
+      "error": "Erreur lors de la suppression"
+    },
+    "image": {
+      "label": "Image",
+      "helperText": "Cliquez sur l'image pour la remplacer, ou sur la corbeille pour la supprimer.",
+      "uploadSuccess": "Image de la catégorie enregistrée",
+      "uploadError": "Erreur lors de l'enregistrement de l'image",
+      "deleteSuccess": "Image de la catégorie supprimée",
+      "deleteError": "Erreur lors de la suppression de l'image"
+    }
+  },
+  "tech": {
+    "title": "Tech",
+    "subtitle": "Tâches et informations techniques",
+    "reindex": {
+      "title": "Réindexation du moteur de recherche",
+      "description": "La réindexation peut prendre un certain temps selon la taille de la base de données.",
+      "button": "Réindexer {{target}}",
+      "currentStatus": "Statut :",
+      "finishedAt": "Terminé le :",
+      "progress": "{{value}}%",
+      "requestLaunched": "Réindexation {{target}} lancée",
+      "alreadyRunning": "Réindexation {{target}} déjà en cours",
+      "requestError": "Erreur lors du lancement de la réindexation {{target}}",
+      "statusError": "Erreur lors de la récupération du statut pour {{target}}",
+      "targets": {
+        "materials": "des matériels",
+        "materialCategories": "des catégories de matériels",
+        "circles": "des cercles"
+      },
+      "states": {
+        "idle": "Inactif",
+        "queued": "En file d'attente",
+        "running": "En cours",
+        "completed": "Terminé",
+        "failed": "Échoué",
+        "unknown": "Inconnu"
+      }
+    },
+    "digestTest": {
+      "title": "Test des e-mails de digest",
+      "description": "Recherchez un utilisateur, sélectionnez-le, puis envoyez un digest de notifications ou un digest admin vers sa boîte. Le digest de notifications marque les entrées en file comme envoyées (comme la tâche planifiée).",
+      "userSearchPlaceholder": "Rechercher un utilisateur (min. 2 caractères)",
+      "selectedUser": "Destinataire",
+      "clearSelection": "Effacer",
+      "notificationDigest": "Envoyer le digest de notifications",
+      "adminDigest": "Envoyer le digest admin",
+      "needSelection": "Sélectionnez d'abord un utilisateur.",
+      "success": "Action terminée.",
+      "skipped": "Rien à envoyer.",
+      "error": "Échec de la requête."
+    },
+    "webhooks": {
+      "title": "Webhooks sortants",
+      "description": "Chaque événement coché est envoyé à cette URL, signé avec le secret partagé. Les envois sont asynchrones : le journal en bas dit ce qui est réellement arrivé.",
+      "add": "Ajouter un webhook",
+      "empty": "Aucun webhook configuré. Rien ne sort de la plateforme pour le moment.",
+      "test": "Tester",
+      "noSecret": "sans secret",
+      "eventCount_one": "{{count}} événement souscrit",
+      "eventCount_other": "{{count}} événements souscrits",
+      "lastDelivery": "dernier envoi : {{date}}",
+      "never": "jamais",
+      "health": {
+        "healthy": "opérationnel",
+        "idle": "en attente",
+        "failing": "en échec",
+        "disabled": "désactivé"
+      },
+      "form": {
+        "createTitle": "Nouveau webhook",
+        "editTitle": "Modifier le webhook",
+        "label": "Nom",
+        "labelPlaceholder": "CRM — acquisition",
+        "labelRequired": "Le nom est obligatoire.",
+        "url": "URL de destination",
+        "urlHelper": "En https uniquement : le contenu envoyé comporte des noms et des adresses email.",
+        "urlInvalid": "Renseignez une URL https valide.",
+        "secret": "Secret partagé",
+        "secretHelperCreate": "Sert à signer chaque envoi. À reporter à l'identique côté destinataire ; il ne sera plus jamais affiché.",
+        "secretHelperEdit": "Laissez vide pour conserver le secret enregistré. Une valeur saisie ici le remplace.",
+        "secretRequired": "Le secret est obligatoire.",
+        "events": "Événements envoyés",
+        "eventsHelper": "Seuls les événements cochés sont transmis. La liste est fournie par l'API.",
+        "enabled": "Webhook actif",
+        "eventsUnavailable": "Le catalogue d'événements n'a pas pu être chargé. Rechargez la page avant d'enregistrer : un webhook sans événement coché ne transmet rien."
+      },
+      "delete": {
+        "title": "Supprimer ce webhook ?",
+        "description": "« {{label}} » ne recevra plus aucun événement, et son journal d'envois sera supprimé. Pour l'interrompre temporairement, désactivez-le plutôt."
+      },
+      "deliveries": {
+        "title": "Derniers envois",
+        "event": "Événement",
+        "status": "Résultat",
+        "when": "Date",
+        "endpoint": "Destinataire",
+        "status_Pending": "En attente",
+        "status_Success": "Livré",
+        "status_Failed": "Échec"
+      },
+      "deleteLabel": "Supprimer le webhook « {{label}} »",
+      "scope": {
+        "global": "Global (toute la plateforme)",
+        "network": "Réseau {{name}}"
+      }
+    }
+  },
+  "plans": {
+    "title": "Gestion des plans",
+    "subtitle": "Gérer les formules de la plateforme",
+    "plans": "plans",
+    "table": {
+      "title": "{{count}} plan",
+      "title_one": "{{count}} plan",
+      "title_other": "{{count}} plans",
+      "name": "Nom",
+      "price": "Prix",
+      "features": "Fonctionnalités",
+      "featuresCount": "{{count}} fonctionnalité",
+      "featuresCount_one": "{{count}} fonctionnalité",
+      "featuresCount_other": "{{count}} fonctionnalités",
+      "noFeatures": "Aucune fonctionnalité"
+    },
+    "fields": {
+      "name": "Nom",
+      "slug": "Slug",
+      "priceInCents": "Prix (centimes)"
+    },
+    "edit": {
+      "subtitle": "Modifier le plan",
+      "information": {
+        "title": "Informations",
+        "description": "Nom et slug du plan"
+      },
+      "pricing": {
+        "title": "Tarification",
+        "description": "Définir le prix en centimes"
+      },
+      "features": {
+        "title": "Fonctionnalités",
+        "description": "Sélectionner les fonctionnalités incluses"
+      }
+    },
+    "filters": {
+      "empty": "Aucun filtre disponible pour le moment."
+    },
+    "features": {
+      "enable": "Activer",
+      "empty": "Aucune fonctionnalité disponible",
+      "unnamed": "Fonctionnalité sans nom",
+      "noDescription": "Aucune description"
+    },
+    "validation": {
+      "priceMin": "Le prix doit être supérieur ou égal à 0"
+    }
+  },
+  "announcements": {
+    "title": "Envoyer une annonce",
+    "subtitle": "Envoyer un message à tous les utilisateurs via les notifications",
+    "badge": "Annonce",
+    "form": {
+      "title": "Titre",
+      "titleDescription": "Un titre court et explicite pour l'annonce",
+      "message": "Message",
+      "messageDescription": "Le contenu de l'annonce envoyée à tous les utilisateurs"
+    },
+    "fields": {
+      "title": "Titre",
+      "titlePlaceholder": "Ex. Maintenance prévue ce weekend",
+      "message": "Message",
+      "messagePlaceholder": "Rédigez votre message..."
+    },
+    "send": "Envoyer l'annonce",
+    "success": "L'annonce a été envoyée à tous les utilisateurs",
+    "error": "Erreur lors de l'envoi de l'annonce",
+    "validation": {
+      "required": "Le titre et le message sont obligatoires"
+    }
+  },
+  "subscriptions": {
+    "title": "Gestion des abonnements",
+    "subtitle": "Gérer les abonnements des networks",
+    "subscriptions": "abonnements",
+    "table": {
+      "title": "{{count}} abonnement",
+      "title_one": "{{count}} abonnement",
+      "title_other": "{{count}} abonnements",
+      "network": "Network",
+      "status": "Statut",
+      "price": "Prix",
+      "seats": "Seats",
+      "startDate": "Début",
+      "endDate": "Fin"
+    },
+    "status": {
+      "trial": "Essai",
+      "active": "Actif",
+      "waitingPayment": "En attente de paiement",
+      "formalNoticed": "Mise en demeure",
+      "suspended": "Suspendu",
+      "stopped": "Arrêté",
+      "expired": "Expiré",
+      "canceled": "Annulé",
+      "unknown": "Inconnu"
+    },
+    "filters": {
+      "status": "Statut",
+      "statusPlaceholder": "Sélectionner un statut...",
+      "network": "Network",
+      "networkPlaceholder": "Sélectionner un network...",
+      "noResult": "Aucun résultat"
+    },
+    "detail": {
+      "title": "Détails de l'abonnement",
+      "information": {
+        "title": "Informations",
+        "description": "Informations générales de l'abonnement"
+      },
+      "pricing": {
+        "title": "Tarification",
+        "description": "Mettre à jour le prix et les seats"
+      },
+      "dates": {
+        "title": "Dates",
+        "description": "Période de validité de l'abonnement"
+      }
+    },
+    "fields": {
+      "network": "Network",
+      "status": "Statut",
+      "plan": "Plan",
+      "price": "Prix annuel HT (€)",
+      "seats": "Seats",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "totalAmount": "Montant total"
+    },
+    "validation": {
+      "priceMin": "Le prix doit être supérieur ou égal à 0",
+      "seatsMin": "Le nombre de seats doit être supérieur ou égal à 0"
+    },
+    "sync": {
+      "title": "Licence synchronisée",
+      "description": "Ce qu'a poussé le service de facturation en dernier. Toute modification faite ici est écrasée à la prochaine synchronisation si le service connaît ce réseau.",
+      "selfHosted": "Aucun portail de souscription n'est configuré : la licence est définie ici ou par licensing:set-plan.",
+      "frequency": "Fréquence de paiement",
+      "nextBilling": "Prochaine échéance",
+      "paymentMethod": "Moyen de paiement",
+      "syncedAt": "Dernière synchronisation",
+      "never": "Jamais",
+      "unavailable": "—"
+    },
+    "expiry": {
+      "title": "Fin de licence",
+      "description": "Une licence arrivée à échéance sans règlement a 15 jours de grâce, que les gestionnaires peuvent prolonger deux fois de 15 jours. Ici, vous fixez n’importe quelle date : passée, la suspension est immédiate ; future, la période de grâce reprend.",
+      "state": {
+        "label": "État",
+        "CURRENT": "En cours",
+        "GRACE": "Période de grâce",
+        "CUT_OFF": "Suspendue"
+      },
+      "graceStartedAt": "Début de la période de grâce",
+      "cutoffAt": "Suspension",
+      "postponements": "Reports",
+      "postponementsValue": "{{used}} utilisé(s), {{left}} restant(s)",
+      "overriddenBy": "Date fixée à la main par {{by}}.",
+      "exempt": "Licence échue le {{endDate}}, avant la mise en place de la fin de licence : elle n’est ni relancée ni suspendue automatiquement. Fixer une date ci-dessous la remet dans le circuit.",
+      "newCutoff": "Nouvelle date de suspension",
+      "newCutoffHelp": "Au début de la journée, heure de Paris.",
+      "resetPostponements": "Rendre aux gestionnaires leurs deux reports",
+      "submit": "Fixer la date"
+    }
+  },
+  "territory": {
+    "tab": "Collectivité",
+    "pendingCount_one": "{{count}} population à valider",
+    "pendingCount_other": "{{count}} populations à valider",
+    "validate": {
+      "label": "Valider la population",
+      "withPopulation_one": "Valider {{population}} habitant",
+      "withPopulation_other": "Valider {{population}} habitants"
+    },
+    "network": {
+      "title": "Collectivité du réseau",
+      "none": "Aucune collectivité renseignée."
+    },
+    "billable": {
+      "label": "Population facturable",
+      "fromCommunities": "somme des communautés collectivités",
+      "status": {
+        "ready": "Prête",
+        "pending_validation": "En attente de validation",
+        "missing": "Inconnue"
+      }
+    },
+    "communities": {
+      "title": "Communautés collectivités",
+      "empty": "Aucune communauté collectivité dans ce réseau.",
+      "columns": {
+        "community": "Communauté",
+        "territory": "Collectivité",
+        "population": "Habitants",
+        "source": "Source"
+      }
+    },
+    "community": {
+      "title": "Collectivité",
+      "description": "Le territoire de la communauté et l'origine de sa population.",
+      "none": "Ni SIRET ni population déclarée."
+    }
+  },
+  "list": {
+    "toolbar": {
+      "label": "Outils de la liste",
+      "search": "Rechercher",
+      "searchPlaceholder": "Nom, prénom ou e-mail…",
+      "addFilter": "Filtre",
+      "clearFilters": "Tout effacer",
+      "shortcut": "Raccourci : {{keys}}",
+      "addFilterKeys": "F ou Ctrl + Maj + F"
+    },
+    "results_one": "{{count}} résultat",
+    "results_other": "{{count}} résultats",
+    "ops": {
+      "in": "est",
+      "not_in": "n’est pas",
+      "contains": "contient",
+      "not_contains": "ne contient pas",
+      "eq": "est exactement",
+      "neq": "n’est pas exactement",
+      "before": "avant le",
+      "after": "après le",
+      "between": "entre",
+      "last": "dans les derniers",
+      "older_than": "plus ancien que",
+      "is_empty": "est vide",
+      "is_not_empty": "n’est pas vide"
+    },
+    "chip": {
+      "values": "{{field}} {{op}} {{values}}",
+      "or": " ou ",
+      "between": "{{field}} entre le {{from}} et le {{to}}",
+      "last": "{{field}} : {{duration}}",
+      "olderThan": "{{field}} : il y a plus de {{duration}}",
+      "noValues": "{{field}} {{op}}",
+      "edit": "Modifier le filtre « {{label}} »",
+      "remove": "Retirer le filtre « {{label}} »",
+      "listLabel": "Filtres actifs"
+    },
+    "durations": {
+      "h_one": "dernière heure",
+      "h_other": "{{count}} dernières heures",
+      "d_one": "dernier jour",
+      "d_other": "{{count}} derniers jours",
+      "w_one": "dernière semaine",
+      "w_other": "{{count}} dernières semaines",
+      "m_one": "dernier mois",
+      "m_other": "{{count}} derniers mois",
+      "y_one": "dernière année",
+      "y_other": "{{count}} dernières années"
+    },
+    "amounts": {
+      "h_one": "{{count}} heure",
+      "h_other": "{{count}} heures",
+      "d_one": "{{count}} jour",
+      "d_other": "{{count}} jours",
+      "w_one": "{{count}} semaine",
+      "w_other": "{{count}} semaines",
+      "m_one": "{{count}} mois",
+      "m_other": "{{count}} mois",
+      "y_one": "{{count}} an",
+      "y_other": "{{count}} ans"
+    },
+    "filter": {
+      "dialogLabel": "Ajouter un filtre",
+      "chooseField": "Filtrer par…",
+      "quickFilters": "Raccourcis",
+      "back": "Retour aux champs",
+      "apply": "Appliquer",
+      "remove": "Retirer le filtre",
+      "condition": "Condition",
+      "values": "Valeurs",
+      "value": "Valeur",
+      "from": "Du",
+      "to": "Au",
+      "badRange": "La date de début doit précéder la date de fin.",
+      "amount": "Nombre",
+      "unit": "Unité",
+      "units": {
+        "h": "heures",
+        "d": "jours",
+        "w": "semaines",
+        "m": "mois",
+        "y": "ans"
+      },
+      "day": "Jour",
+      "periods": {
+        "between": "Entre deux dates",
+        "last": "Période récente",
+        "before": "Avant le",
+        "after": "Après le",
+        "older_than": "Plus ancien que",
+        "is_empty": "Sans date",
+        "is_not_empty": "Avec une date"
+      },
+      "picked": {
+        "in": "est parmi",
+        "not_in": "n’est parmi aucun"
+      },
+      "noValues": "Aucune valeur dans cette liste.",
+      "numbers": {
+        "eq": "est égal à",
+        "neq": "est différent de"
+      },
+      "column": "Filtrer « {{column}} »",
+      "columnActive": "Filtrer « {{column}} » (filtre actif)",
+      "searchValues": "Rechercher une valeur"
+    },
+    "ignored_one": "{{count}} critère du lien n’est pas appliqué : la liste affiche plus de lignes que demandé.",
+    "ignored_other": "{{count}} critères du lien ne sont pas appliqués : la liste affiche plus de lignes que demandé.",
+    "ignoredDrop": "Retirer ces critères",
+    "refused": {
+      "title_one": "Le serveur refuse {{count}} critère de cette liste :",
+      "title_other": "Le serveur refuse {{count}} critères de cette liste :",
+      "remove": "Retirer ces critères",
+      "forbidden": "Cette liste est réservée aux administrateurs de la plateforme.",
+      "sort": "Tri par {{field}}",
+      "spec": "La liste elle-même"
+    },
+    "empty": "Aucun résultat ne correspond à ces critères.",
+    "error": "La liste n’a pas pu être chargée.",
+    "retry": "Réessayer",
+    "sort": {
+      "priority": "tri n° {{index}}",
+      "hint": "Maj + clic sur un en-tête ajoute un tri secondaire."
+    },
+    "tiles": {
+      "label": "Répartition"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "pageOf": "Page {{page}} sur {{count}}",
+      "pageSize": "Lignes par page"
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "demo": "Afficher les fictifs",
+      "fields": {
+        "enabled": "Compte",
+        "confirmed": "E-mail confirmé",
+        "totpEnabled": "Double authentification",
+        "insurancePending": "Attestation d’assurance à vérifier",
+        "termsAcceptedAt": "CGU acceptées le",
+        "community": "Communauté",
+        "network": "Réseau",
+        "membershipStatus": "Statut d’adhésion",
+        "communities": "Communautés",
+        "networks": "Réseaux"
+      },
+      "choices": {
+        "enabled": "actif",
+        "disabled": "désactivé",
+        "yes": "oui",
+        "no": "non"
+      },
+      "tiles": {
+        "all": "Tous",
+        "enabled": "Actifs",
+        "disabled": "Désactivés"
+      },
+      "quickFilters": {
+        "recent": "Inscrits ces 30 derniers jours",
+        "unconfirmed": "E-mail non confirmé",
+        "inactive90": "Inactifs depuis 90 jours",
+        "noTotp": "Sans 2FA",
+        "insurancePending": "Assurance à vérifier",
+        "termsNotAccepted": "CGU non acceptées"
+      },
+      "views": {
+        "all": "Tous les utilisateurs",
+        "disabled": "Comptes désactivés",
+        "recent": "Nouveaux inscrits"
+      },
+      "peek": {
+        "confirmed": "E-mail confirmé",
+        "unconfirmed": "E-mail non confirmé",
+        "totp": "2FA activée",
+        "fake": "Utilisateur fictif",
+        "never": "Jamais",
+        "termsNotAccepted": "Pas encore acceptées",
+        "notFound": "Cet utilisateur est introuvable.",
+        "roles": {
+          "admin": "Admin plateforme",
+          "superAdmin": "Super-admin"
+        },
+        "manager": "gestionnaire",
+        "moreMemberships_one": "et {{count}} autre adhésion",
+        "moreMemberships_other": "et {{count}} autres adhésions"
+      },
+      "commands": {
+        "disable_one": "Désactiver {{count}} utilisateur",
+        "disable_other": "Désactiver {{count}} utilisateurs",
+        "enable_one": "Activer {{count}} utilisateur",
+        "enable_other": "Activer {{count}} utilisateurs",
+        "edit": "Modifier {{name}}"
+      },
+      "values": {
+        "noCommunity": "Sans communauté",
+        "someCommunity": "Avec une communauté",
+        "noNetwork": "Sans réseau",
+        "someNetwork": "Avec un réseau"
+      },
+      "membershipStatus": {
+        "pending": "demande en attente",
+        "invited": "invité·e",
+        "ok": "membre validé·e",
+        "rejected": "demande rejetée",
+        "left": "a quitté la communauté",
+        "refused": "invitation déclinée",
+        "kicked": "exclu·e",
+        "cancelled": "demande annulée"
+      },
+      "columns": {
+        "more_one": "+{{count}}",
+        "more_other": "+{{count}}"
+      },
+      "group": {
+        "members_one": "{{count}} membre",
+        "members_other": "{{count}} membres",
+        "people_one": "{{count}} personne",
+        "people_other": "{{count}} personnes",
+        "onPage_one": "({{count}} sur cette page)",
+        "onPage_other": "({{count}} sur cette page)",
+        "hint": "Groupé par « {{field}} » : une personne apparaît dans chacun de ses groupes ; les pages comptent les appartenances."
+      },
+      "people_one": "{{count}} personne",
+      "people_other": "{{count}} personnes",
+      "memberships_one": "{{count}} appartenance",
+      "memberships_other": "{{count}} appartenances"
+    },
+    "quickFiltersLabel": "Raccourcis",
+    "views": {
+      "label": "Vues",
+      "unsaved": "Vue non enregistrée",
+      "modified": "Vue modifiée",
+      "save": "Enregistrer",
+      "saveAs": "Enregistrer comme…",
+      "saveAsNew": "Enregistrer comme nouvelle vue",
+      "saveUnder": "Enregistrer sous",
+      "actions": "Actions de la vue « {{name}} »",
+      "rename": "Renommer",
+      "moveLeft": "Déplacer vers la gauche",
+      "moveRight": "Déplacer vers la droite",
+      "delete": "Supprimer",
+      "dialog": {
+        "createTitle": "Enregistrer la vue",
+        "renameTitle": "Renommer la vue",
+        "deleteTitle": "Supprimer la vue « {{name}} » ?",
+        "deleteBody": "La vue disparaît de ce navigateur. Les liens déjà partagés affichent toujours la même liste.",
+        "name": "Nom de la vue",
+        "nameRequired": "Donnez un nom à la vue.",
+        "localHint": "La vue est enregistrée dans ce navigateur. Pour la partager, copiez l’adresse de la page.",
+        "confirmCreate": "Enregistrer",
+        "confirmRename": "Renommer",
+        "confirmDelete": "Supprimer",
+        "watchTitle": "Suivre « {{name}} » dans « Aujourd’hui »",
+        "threshold": "Alerter à partir de",
+        "thresholdHint": "« Aujourd’hui » met la vue en avant dès que la liste compte au moins ce nombre de lignes. 0 : toujours.",
+        "thresholdInvalid": "Saisissez un nombre entier entre 0 et {{max}}.",
+        "confirmWatch": "Suivre",
+        "unwatch": "Ne plus suivre",
+        "target": "Où l’enregistrer",
+        "targets": {
+          "private": "Pour vous, sur le serveur",
+          "team": "Pour toute l’équipe",
+          "local": "Dans ce navigateur seulement"
+        },
+        "targetHints": {
+          "private": "Vous la retrouvez sur tous vos appareils. Personne d’autre ne la voit.",
+          "team": "Tous les administrateurs la voient. Vous seul·e pouvez la modifier ou la supprimer.",
+          "local": "La vue reste dans ce navigateur. Pour la partager, copiez l’adresse de la page."
+        },
+        "deleteBodyServer": "La vue est supprimée de tous vos appareils. Les liens déjà partagés affichent toujours la même liste.",
+        "deleteBodyTeam": "La vue disparaît pour toute l’équipe. Les liens déjà partagés affichent toujours la même liste."
+      },
+      "saveForTeam": "Enregistrer pour l’équipe",
+      "saveOnServer": "Enregistrer sur le serveur (pour vous)",
+      "makePrivate": "Ne plus partager avec l’équipe",
+      "pin": "Épingler",
+      "unpin": "Désépingler",
+      "pinned": "Épinglée",
+      "team": "Vue d’équipe",
+      "sharedBy": "Vue d’équipe partagée par {{name}}",
+      "degraded": "Une partie de cette vue n’est plus lisible : elle affiche plus de lignes que prévu.",
+      "watch": "Suivre dans « Aujourd’hui »",
+      "editWatch": "Modifier le seuil d’alerte",
+      "importLocal_one": "Importer votre vue locale",
+      "importLocal_other": "Importer vos {{count}} vues locales",
+      "imported_one": "{{count}} vue importée sur le serveur.",
+      "imported_other": "{{count}} vues importées sur le serveur.",
+      "importRefused_one": "{{count}} vue n’a pas pu être importée : elle reste dans ce navigateur.",
+      "importRefused_other": "{{count}} vues n’ont pas pu être importées : elles restent dans ce navigateur.",
+      "errors": {
+        "notOwner": "Seule la personne qui a créé cette vue peut la modifier.",
+        "invalid": "Le serveur a refusé cette vue : un filtre n’est pas valable.",
+        "notFound": "Cette vue n’existe plus.",
+        "generic": "La vue n’a pas pu être enregistrée. Réessayez dans un instant."
+      }
+    },
+    "selection": {
+      "count_one": "{{count}} sélectionné",
+      "count_other": "{{count}} sélectionnés",
+      "countOffPage_one": "{{count}} sélectionné, dont {{offPage}} hors de cette page",
+      "countOffPage_other": "{{count}} sélectionnés, dont {{offPage}} hors de cette page",
+      "selectRow": "Sélectionner {{name}}",
+      "selectPage": "Sélectionner les lignes de cette page",
+      "cap": "Limite de {{cap}} lignes sélectionnées atteinte."
+    },
+    "bulk": {
+      "enableButton": "Activer",
+      "disableButton": "Désactiver",
+      "enable": {
+        "title_one": "Activer {{count}} compte ?",
+        "title_other": "Activer {{count}} comptes ?",
+        "body_one": "Le compte sélectionné pourra de nouveau se connecter.",
+        "body_other": "Les {{count}} comptes sélectionnés pourront de nouveau se connecter.",
+        "confirm_one": "Activer le compte",
+        "confirm_other": "Activer les {{count}} comptes"
+      },
+      "disable": {
+        "title_one": "Désactiver {{count}} compte ?",
+        "title_other": "Désactiver {{count}} comptes ?",
+        "body_one": "Le compte sélectionné ne pourra plus se connecter et ses sessions sont fermées. Le serveur refuse de désactiver votre propre compte, un administrateur ou le dernier administrateur.",
+        "body_other": "Les {{count}} comptes sélectionnés ne pourront plus se connecter et leurs sessions sont fermées. Le serveur refuse de désactiver votre propre compte, un administrateur ou le dernier administrateur : ces comptes-là sont signalés à la fin, les autres sont traités.",
+        "confirm_one": "Désactiver le compte",
+        "confirm_other": "Désactiver les {{count}} comptes"
+      },
+      "progress": "{{completed}} sur {{total}} traités",
+      "summary": {
+        "title": "Résultat",
+        "enabled_zero": "Aucun compte activé.",
+        "enabled_one": "{{count}} compte activé.",
+        "enabled_other": "{{count}} comptes activés.",
+        "disabled_zero": "Aucun compte désactivé.",
+        "disabled_one": "{{count}} compte désactivé.",
+        "disabled_other": "{{count}} comptes désactivés.",
+        "refused_one": "{{count}} refus :",
+        "refused_other": "{{count}} refus :",
+        "unknownError": "erreur inconnue"
+      },
+      "close": "Fermer"
+    },
+    "group": {
+      "label": "Grouper par",
+      "none": "Grouper par…",
+      "option": "Groupé par {{field}}",
+      "clear": "Ne plus grouper par « {{field}} »",
+      "empty": "non renseigné",
+      "totalOnPage_one": "{{total}} ({{count}} sur cette page)",
+      "totalOnPage_other": "{{total}} ({{count}} sur cette page)",
+      "onPage_one": "{{count}} sur cette page",
+      "onPage_other": "{{count}} sur cette page",
+      "hint": "Groupé par « {{field}} » : un groupe peut se poursuivre sur la page voisine ; le total de chaque groupe compte toute la liste."
+    },
+    "peek": {
+      "title": "Aperçu",
+      "label": "Aperçu de {{name}}",
+      "close": "Fermer l’aperçu",
+      "error": "L’aperçu n’a pas pu être chargé."
+    },
+    "export": {
+      "button": "Exporter en CSV",
+      "running": "Export…",
+      "done_one": "{{formatted}} ligne exportée.",
+      "done_other": "{{formatted}} lignes exportées.",
+      "truncated": "Export limité aux {{max}} premières lignes sur {{total}} : affinez les filtres pour tout exporter.",
+      "incomplete_one": "Export impossible : {{count}} critère du lien n’est pas appliqué, la liste affichée est plus large que celle demandée. Retirez-le ou corrigez le lien, puis exportez.",
+      "incomplete_other": "Export impossible : {{count}} critères du lien ne sont pas appliqués, la liste affichée est plus large que celle demandée. Retirez-les ou corrigez le lien, puis exportez.",
+      "rateLimited": "Trop d’exports en peu de temps : réessayez dans {{delay}}.",
+      "rateLimitedLater": "Trop d’exports en peu de temps : réessayez dans quelques minutes.",
+      "seconds_one": "{{count}} seconde",
+      "seconds_other": "{{count}} secondes",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "invalid_one": "Le serveur refuse cet export : {{count}} critère invalide ({{details}}).",
+      "invalid_other": "Le serveur refuse cet export : {{count}} critères invalides ({{details}}).",
+      "invalidUnknown": "Le serveur refuse cet export : la liste demandée n’est pas valide.",
+      "unauthenticated": "Votre session a expiré : reconnectez-vous pour exporter.",
+      "forbidden": "L’export est réservé aux administrateurs de la plateforme.",
+      "notFound": "Cette liste ne peut pas encore être exportée.",
+      "failed": "L’export a échoué. Réessayez dans un instant."
+    },
+    "commands": {
+      "view": "Vue : {{name}}",
+      "clearFilters": "Effacer les filtres et la recherche",
+      "demoOn": "{{label}} : activer",
+      "demoOff": "{{label}} : désactiver",
+      "groupBy": "Grouper par « {{field}} »",
+      "ungroup": "Ne plus grouper",
+      "export": "Exporter en CSV",
+      "addFilter": "Ajouter un filtre",
+      "search": "Rechercher dans la liste",
+      "previousPage": "Page précédente",
+      "nextPage": "Page suivante",
+      "clearSelection": "Vider la sélection",
+      "nextRow": "Ligne suivante",
+      "previousRow": "Ligne précédente",
+      "toggleRow": "Cocher ou décocher la ligne (Maj : jusqu'à la dernière cochée)",
+      "openPeek": "Ouvrir l'aperçu de la ligne",
+      "openRecord": "Ouvrir la fiche de la ligne",
+      "escape": "Fermer l'aperçu, puis vider la sélection",
+      "viewTab": "Ouvrir la vue n° {{index}}"
+    },
+    "networks": {
+      "demo": "Afficher les démos",
+      "fields": {
+        "name": "Nom",
+        "slug": "Slug",
+        "description": "Description",
+        "template": "Modèle",
+        "isolated": "Espace dédié",
+        "organizationKind": "Type d’organisation",
+        "access": "Accès",
+        "communitiesCount": "Communautés",
+        "membersCount": "Membres",
+        "createdAt": "Créé le",
+        "disabled": "Statut"
+      },
+      "kinds": {
+        "Association": "Association",
+        "Company": "Entreprise",
+        "LocalAuthority": "Collectivité"
+      },
+      "access": {
+        "open": "ouvert",
+        "grace": "bientôt restreint",
+        "cut": "coupé"
+      },
+      "choices": {
+        "active": "actif",
+        "disabled": "désactivé"
+      },
+      "badges": {
+        "template": "Modèle",
+        "isolated": "Espace dédié",
+        "demo": "Démo"
+      },
+      "tiles": {
+        "all": "Tous",
+        "open": "Ouverts",
+        "grace": "Bientôt restreints",
+        "cut": "Coupés"
+      },
+      "quickFilters": {
+        "dedicated": "Espaces dédiés",
+        "templates": "Modèles",
+        "noMembers": "Sans membres",
+        "noCommunities": "Sans communauté",
+        "recent": "Créés ces 30 derniers jours"
+      },
+      "views": {
+        "active": "Réseaux actifs",
+        "all": "Tous les réseaux",
+        "templates": "Modèles",
+        "disabled": "Réseaux désactivés"
+      },
+      "actions": {
+        "communities": "Voir ses communautés",
+        "members": "Voir ses membres"
+      },
+      "links": {
+        "communities_one": "{{count}} communauté de {{name}}",
+        "communities_other": "{{count}} communautés de {{name}}",
+        "members_one": "{{count}} membre de {{name}}",
+        "members_other": "{{count}} membres de {{name}}"
+      },
+      "commands": {
+        "communities": "Voir les communautés de {{name}}",
+        "members": "Voir les membres de {{name}}"
+      },
+      "peek": {
+        "notFound": "Ce réseau est introuvable."
+      },
+      "searchPlaceholder": "Nom, slug ou description…"
+    },
+    "communities": {
+      "demo": "Afficher les démos",
+      "fields": {
+        "name": "Nom",
+        "slug": "Slug",
+        "city": "Ville",
+        "type": "Type",
+        "indexable": "Visibilité",
+        "disabled": "Statut",
+        "createdAt": "Créée le",
+        "networkName": "Réseau",
+        "networkSlug": "Slug du réseau",
+        "network": "Réseau",
+        "membersCount": "Membres",
+        "pendingMembershipRequestsCount": "Demandes en attente",
+        "materialsCount": "Matériels",
+        "vitality": "Vitalité"
+      },
+      "types": {
+        "Neighborhood": "Quartier",
+        "Building": "Immeuble / Copropriété",
+        "Association": "Association",
+        "Company": "Entreprise",
+        "LocalAuthority": "Collectivité",
+        "PublicService": "Service public",
+        "ThirdPlace": "Tiers-lieu",
+        "School": "Établissement scolaire",
+        "Cooperative": "Coopérative",
+        "Club": "Club / Sport & loisirs",
+        "Family": "Famille",
+        "Friends": "Groupe d’amis",
+        "Other": "Autre"
+      },
+      "visibility": {
+        "public": "publique",
+        "private": "privée"
+      },
+      "vitality": {
+        "new": "nouvelle",
+        "active": "active",
+        "asleep": "en sommeil"
+      },
+      "choices": {
+        "active": "active",
+        "disabled": "désactivée"
+      },
+      "badges": {
+        "demo": "Démo"
+      },
+      "tiles": {
+        "all": "Toutes",
+        "new": "Nouvelles",
+        "active": "Actives",
+        "asleep": "En sommeil"
+      },
+      "quickFilters": {
+        "pending": "Demandes en attente",
+        "asleep": "En sommeil",
+        "noMembers": "Sans membres",
+        "noNetwork": "Sans réseau",
+        "noMaterials": "Sans matériel",
+        "private": "Privées"
+      },
+      "views": {
+        "all": "Toutes les communautés",
+        "asleep": "En sommeil",
+        "pending": "Demandes en attente",
+        "recent": "Nouvelles communautés"
+      },
+      "actions": {
+        "members": "Voir ses membres",
+        "pending": "Voir les demandes en attente"
+      },
+      "links": {
+        "members_one": "{{count}} membre de {{name}}",
+        "members_other": "{{count}} membres de {{name}}",
+        "pending_one": "{{count}} demande en attente pour {{name}}",
+        "pending_other": "{{count}} demandes en attente pour {{name}}"
+      },
+      "commands": {
+        "members": "Voir les membres de {{name}}"
+      },
+      "peek": {
+        "notFound": "Cette communauté est introuvable.",
+        "networks": "Réseaux",
+        "noNetwork": "Aucun réseau"
+      },
+      "searchPlaceholder": "Nom, slug ou ville…"
+    },
+    "bookings": {
+      "title": "Gestion des réservations",
+      "demo": "Afficher les démos",
+      "searchPlaceholder": "Matériel ou emprunteur…",
+      "noMaterial": "Matériel supprimé",
+      "fields": {
+        "materialName": "Matériel",
+        "borrowerName": "Emprunteur",
+        "borrowerCommunity": "Communauté de l’emprunteur",
+        "ownerCommunity": "Communauté propriétaire",
+        "status": "Statut",
+        "overdue": "En retard",
+        "pickedUp": "Retrait",
+        "startDate": "Début",
+        "endDate": "Fin",
+        "createdAt": "Créée le",
+        "price": "Prix",
+        "networkName": "Réseau"
+      },
+      "statuses": {
+        "estimating": "estimation en cours",
+        "pending": "en attente",
+        "counter_proposal": "contre-proposition",
+        "confirmed": "confirmée",
+        "returned": "rendue",
+        "closed": "clôturée",
+        "canceled": "annulée",
+        "rejected": "refusée"
+      },
+      "overdue": {
+        "true": "en retard",
+        "false": "à l’heure"
+      },
+      "pickedUp": {
+        "true": "retirée",
+        "false": "non retirée"
+      },
+      "tiles": {
+        "all": "Toutes",
+        "estimating": "Estimations",
+        "pending": "En attente",
+        "counter_proposal": "Contre-propositions",
+        "confirmed": "Confirmées",
+        "returned": "Rendues",
+        "closed": "Clôturées",
+        "canceled": "Annulées ou refusées"
+      },
+      "quickFilters": {
+        "overdue": "En retard",
+        "pendingSince3d": "En attente depuis 3 jours",
+        "pickedUpNotReturned": "Retirées non rendues"
+      },
+      "views": {
+        "all": "Toutes",
+        "toProcess": "À traiter",
+        "overdue": "En retard"
+      },
+      "peek": {
+        "notOnPage": "Cette réservation n’est pas sur la page affichée.",
+        "networks": "Réseaux de l’emprunteur",
+        "pickedUpAt": "Retirée le",
+        "pickedUpBy": "{{date}} par {{name}}",
+        "reference": "Référence",
+        "readOnly": "L’administration ne change jamais le statut d’une réservation : elle peut relancer et écrire aux parties."
+      },
+      "actions": {
+        "material": "Page du matériel",
+        "borrower": "Voir l’emprunteur",
+        "ownerCommunity": "Voir la communauté propriétaire"
+      },
+      "commands": {
+        "material": "Ouvrir la page de {{name}}",
+        "borrower": "Voir l’emprunteur {{name}}",
+        "ownerCommunity": "Voir la communauté {{name}}"
+      }
+    },
+    "materials": {
+      "count_one": "{{count}} matériel",
+      "count_other": "{{count}} matériels",
+      "memberships_one": "{{count}} appartenance",
+      "memberships_other": "{{count}} appartenances",
+      "group": {
+        "onPage_one": "({{count}} sur cette page)",
+        "onPage_other": "({{count}} sur cette page)",
+        "hint": "Groupé par « {{field}} » : un matériel apparaît dans chacun de ses groupes ; les pages comptent les appartenances."
+      },
+      "demo": "Afficher les démos",
+      "searchPlaceholder": "Nom, marque, modèle ou référence…",
+      "actionsAriaLabel": "Actions sur {{name}}",
+      "fields": {
+        "name": "Nom",
+        "slug": "Slug",
+        "brand": "Marque",
+        "model": "Modèle",
+        "reference": "Référence",
+        "description": "Description",
+        "status": "Statut",
+        "isTemplate": "Modèle du catalogue",
+        "category": "Catégorie",
+        "ownerCommunity": "Communauté propriétaire",
+        "ownerName": "Propriétaire (personne)",
+        "network": "Réseau",
+        "createdAt": "Créé le",
+        "updatedAt": "Modifié le",
+        "hasPhoto": "Photo",
+        "bookingsCount": "Réservations",
+        "lastBookedAt": "Dernière réservation"
+      },
+      "columns": {
+        "owner": "Propriétaire",
+        "care": "À soigner"
+      },
+      "status": {
+        "draft": "brouillon",
+        "published": "publié",
+        "paused": "en pause"
+      },
+      "choices": {
+        "isTemplate": {
+          "true": "modèle",
+          "false": "matériel réel"
+        },
+        "hasPhoto": {
+          "true": "avec photo",
+          "false": "sans photo"
+        }
+      },
+      "values": {
+        "noCategory": "Sans catégorie",
+        "someCategory": "Avec une catégorie",
+        "noNetwork": "Sans réseau",
+        "someNetwork": "Dans un réseau"
+      },
+      "badges": {
+        "template": "Modèle",
+        "noPhoto": "Sans photo",
+        "neverBooked": "Jamais réservé"
+      },
+      "tiles": {
+        "all": "Tous",
+        "published": "Publiés",
+        "draft": "Brouillons",
+        "paused": "En pause"
+      },
+      "quickFilters": {
+        "noPhoto": "Sans photo",
+        "neverBooked": "Jamais réservés",
+        "templates": "Modèles",
+        "drafts": "Brouillons"
+      },
+      "views": {
+        "catalogue": "Catalogue",
+        "care": "À soigner",
+        "templates": "Modèles"
+      },
+      "actions": {
+        "publicPage": "Voir la page publique",
+        "ownerCommunity": "Communauté propriétaire"
+      },
+      "commands": {
+        "publicPage": "Voir la page publique de {{name}}",
+        "deleteSelection_one": "Supprimer le matériel sélectionné",
+        "deleteSelection_other": "Supprimer les {{count}} matériels sélectionnés"
+      },
+      "peek": {
+        "notFound": "Ce matériel est introuvable.",
+        "category": "Catégorie principale"
+      }
+    },
+    "where": {
+      "open": "Filtres avancés",
+      "title": "Filtres avancés",
+      "intro": "Combinez des conditions avec ET ou OU, et regroupez-les. Les filtres ajoutés avec « + Filtre » s’appliquent toujours en plus.",
+      "showRows": "Afficher les lignes qui remplissent",
+      "rootOp": "Comment combiner les conditions",
+      "groupOp": "Comment combiner les conditions du groupe {{index}}",
+      "groupOf": "Groupe : les lignes qui remplissent",
+      "ops": {
+        "and": "toutes les conditions (ET)",
+        "or": "au moins une condition (OU)"
+      },
+      "joins": {
+        "and": "toutes requises",
+        "or": "au moins une"
+      },
+      "chip_one": "Filtres avancés : {{count}} condition",
+      "chip_other": "Filtres avancés : {{count}} conditions, {{join}}",
+      "addClause": "Condition",
+      "addGroup": "Groupe",
+      "editClause": "Modifier la condition « {{label}} »",
+      "removeClause": "Retirer la condition « {{label}} »",
+      "removeGroup": "Retirer le groupe {{index}}",
+      "editor": "Condition en cours de saisie",
+      "field": "Champ",
+      "cancelClause": "Annuler cette condition",
+      "empty": "Aucune condition pour le moment. Ajoutez-en une, ou un groupe.",
+      "emptyGroup": "Groupe vide : il sera ignoré.",
+      "full": "Vous avez atteint la limite de 30 conditions.",
+      "clear": "Retirer les filtres avancés",
+      "apply": "Appliquer"
+    }
+  },
+  "palette": {
+    "title": "Palette de commandes",
+    "description": "Cherchez une page, une action ou une fiche, puis validez avec Entrée.",
+    "placeholder": "Rechercher une page, une action, un utilisateur…",
+    "empty": "Aucun résultat",
+    "loading": "Recherche des fiches…",
+    "leaderHint": "Tapez une lettre pour naviguer · 3 s",
+    "goTo": "aller à",
+    "groups": {
+      "navigation": "Navigation",
+      "views": "Vues",
+      "filters": "Filtres",
+      "selection": "Sélection",
+      "list": "Liste",
+      "peek": "Aperçu",
+      "records": "Fiches",
+      "help": "Aide"
+    },
+    "records": {
+      "user": "Utilisateur",
+      "community": "Communauté",
+      "network": "Réseau"
+    },
+    "footer": {
+      "navigate": "naviguer",
+      "run": "exécuter",
+      "close": "fermer"
+    }
+  },
+  "assistant": {
+    "button": "Assistant",
+    "title": "Assistant",
+    "command": "Demander à l’assistant",
+    "commandKeywords": "ia filtrer phrase langage naturel",
+    "provider": "Fournisseur : {{provider}}",
+    "close": "Fermer l’assistant",
+    "intro": "Décrivez en une phrase la liste que vous voulez voir : l’assistant prépare les filtres, vous gardez la main.",
+    "noList": "Ouvrez une liste d’administration (par exemple les utilisateurs) pour demander une vue à l’assistant.",
+    "suggestionsLabel": "Exemples",
+    "privacy": "Seuls votre phrase et les filtres affichés sont envoyés, jamais les lignes de la liste.",
+    "unavailable": {
+      "notConfigured": "L’assistant n’est pas configuré sur cette plateforme. L’équipe technique peut l’activer en renseignant un fournisseur, une clé et un modèle.",
+      "disabled": "L’assistant est désactivé sur cette plateforme.",
+      "error": "L’état de l’assistant n’a pas pu être lu. Rechargez la page pour réessayer."
+    },
+    "input": {
+      "label": "Votre demande",
+      "placeholder": "Ex. : comptes non confirmés créés depuis 30 jours",
+      "hint": "Ctrl + Entrée pour envoyer",
+      "send": "Envoyer"
+    },
+    "steps": {
+      "read": "Je lis la liste…",
+      "prepare": "Je prépare la vue…"
+    },
+    "result": {
+      "applied": "Vue appliquée",
+      "count_one": "{{formatted}} résultat",
+      "count_other": "{{formatted}} résultats",
+      "undo": "Annuler",
+      "undone": "La vue précédente est rétablie.",
+      "unchanged": "La liste affichait déjà cette vue."
+    },
+    "errors": {
+      "invalidText": "Cette demande n’a pas pu être lue : reformulez-la en 2 000 caractères au plus.",
+      "invalidSpec": "La liste affichée contient un filtre que l’assistant ne peut pas reprendre. Retirez-le, puis réessayez.",
+      "rateLimited": "Trop de demandes en peu de temps : réessayez dans {{minutes}} min.",
+      "rateLimitedLater": "Trop de demandes en peu de temps : réessayez dans quelques minutes.",
+      "unavailable": "L’assistant n’est pas disponible : il n’est pas configuré sur cette plateforme.",
+      "misconfigured": "L’assistant est mal configuré. Prévenez l’équipe technique.",
+      "noView": "L’assistant n’a pas trouvé de vue valide pour cette demande. Reformulez-la plus simplement.",
+      "busy": "Le fournisseur de l’assistant est momentanément indisponible. Réessayez dans un instant.",
+      "provider": "Le fournisseur de l’assistant a refusé la demande. Réessayez ou prévenez l’équipe technique.",
+      "invalidAnswer": "La réponse de l’assistant n’a pas pu être appliquée. Réessayez.",
+      "forbidden": "Votre session ne permet pas d’utiliser l’assistant. Reconnectez-vous.",
+      "timeout": "L’assistant met trop de temps à répondre. Réessayez.",
+      "network": "Impossible de joindre l’assistant. Vérifiez votre connexion et réessayez.",
+      "turnRunning": "Une réponse est déjà en cours dans cette conversation : attendez-la ou arrêtez-la."
+    },
+    "suggestions": {
+      "user": {
+        "disabledThisMonth": "Comptes désactivés inscrits ce mois-ci",
+        "pendingMembers": "Membres en attente dans une communauté",
+        "unconfirmedRecent": "E-mail non confirmé, inscrits depuis 30 jours"
+      },
+      "network": {
+        "networksRecent": "Réseaux créés ces 3 derniers mois"
+      },
+      "community": {
+        "communitiesRecent": "Communautés créées ces 3 derniers mois"
+      },
+      "material": {
+        "generic": "Éléments créés ces 30 derniers jours",
+        "noPhoto": "Matériels publiés sans photo",
+        "neverBooked": "Matériels jamais réservés créés il y a plus de 6 mois"
+      },
+      "booking": {
+        "generic": "Éléments créés ces 30 derniers jours"
+      }
+    },
+    "conversation": {
+      "intro": "Posez une question sur les données de la plateforme : l’assistant les lit avec vos droits, explique ce qu’il trouve et peut proposer une vue. Sur une liste, il tient compte des filtres, de la sélection et de l’aperçu ouvert.",
+      "placeholder": "Ex. : quels membres n’ont jamais réservé ?",
+      "you": "Vous :",
+      "thinking": "Je réfléchis…",
+      "answered": "Réponse de l’assistant prête.",
+      "stop": "Arrêter",
+      "new": "Nouvelle conversation",
+      "privacy": "Votre question, les filtres affichés et les identifiants des lignes sélectionnées sont envoyés ; l’assistant lit les données avec vos droits d’administration.",
+      "context": {
+        "list": "Contexte : la liste affichée.",
+        "selection_one": "Contexte : la liste affichée et {{count}} ligne sélectionnée.",
+        "selection_other": "Contexte : la liste affichée et {{count}} lignes sélectionnées.",
+        "selectionCapped": "Contexte : la liste affichée et les {{max}} premières des {{total}} lignes sélectionnées.",
+        "peek": "L’aperçu ouvert est joint.",
+        "none": "Contexte : aucune liste sur cette page, l’assistant part de votre question.",
+        "page": {
+          "network": "Contexte : le réseau « {{label}} ».",
+          "community": "Contexte : la communauté « {{label}} ».",
+          "user": "Contexte : le compte de {{label}}.",
+          "material": "Contexte : le matériel « {{label}} ».",
+          "booking": "Contexte : la réservation « {{label}} »."
+        }
+      },
+      "steps": {
+        "think": "Je réfléchis…",
+        "tool": "Je consulte les données…",
+        "readCount_one": "Je lis {{count}} élément…",
+        "readCount_other": "Je lis {{count}} éléments…",
+        "summary_one": "{{count}} vérification",
+        "summary_other": "{{count}} vérifications"
+      },
+      "outcome": {
+        "interrupted": "Réponse interrompue : elle peut être incomplète.",
+        "limit": "L’assistant a atteint sa limite de vérifications pour cette question : la réponse peut être incomplète. Précisez la question pour aller plus loin."
+      },
+      "budget": {
+        "used": "Budget de l’assistant utilisé à {{percent}} %.",
+        "exhausted": "Budget de l’assistant épuisé : de nouveau disponible le {{time}}.",
+        "exhaustedLater": "Budget de l’assistant épuisé : réessayez plus tard."
+      },
+      "view": {
+        "untitled": "Vue proposée",
+        "applied": "Vue appliquée à la liste.",
+        "show": "Afficher cette vue",
+        "showOn": {
+          "user": "Ouvrir cette vue des utilisateurs",
+          "material": "Ouvrir cette vue des matériels",
+          "booking": "Ouvrir cette vue des réservations",
+          "network": "Ouvrir cette vue des réseaux",
+          "community": "Ouvrir cette vue des communautés"
+        }
+      },
+      "threads": {
+        "toggle": "Conversations",
+        "label": "Conversations récentes",
+        "loading": "Chargement des conversations…",
+        "empty": "Aucune conversation enregistrée.",
+        "error": "Les conversations n’ont pas pu être chargées. Réessayez.",
+        "untitled": "Conversation sans titre",
+        "delete": "Supprimer la conversation « {{title}} »"
+      }
+    },
+    "proposal": {
+      "untitled": "Proposition de l’assistant",
+      "kind": {
+        "create_material": "Proposition : nouveau matériel",
+        "create_booking": "Proposition : nouvelle réservation"
+      },
+      "warnings": "À vérifier",
+      "blocking": "Impossible en l’état",
+      "blockedHint": "Aucune étape ne peut être appliquée : corrigez la demande auprès de l’assistant.",
+      "discard": "Ignorer",
+      "status": {
+        "applying": "Enregistrement…",
+        "applied": "Créé",
+        "discarded": "Proposition ignorée : rien n’a été enregistré.",
+        "stale": "Les données ont changé : redemandez à l’assistant.",
+        "refused": "Refusé : rien n’a été enregistré.",
+        "failed": "L’enregistrement a échoué : rien n’a été enregistré."
+      },
+      "notice": {
+        "forbidden": "Votre session ne permet pas cette opération. Reconnectez-vous.",
+        "network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+        "error": "L’opération n’a pas abouti. Réessayez dans un instant."
+      },
+      "open": {
+        "material": "Ouvrir le matériel créé",
+        "booking": "Ouvrir la réservation créée"
+      },
+      "legacyHint": "Proposition d’une version précédente de l’assistant : elle ne peut plus être appliquée. Redemandez-la à l’assistant.",
+      "plan": {
+        "kind_one": "Proposition : plan en {{count}} étape",
+        "kind_other": "Proposition : plan en {{count}} étapes",
+        "apply": "Appliquer {{count}}",
+        "retry": "Réessayer {{count}}",
+        "discard": "Écarter",
+        "after": "après « {{titles}} »",
+        "details": "Détails",
+        "dependsOnBlocked": "Dépend d’une étape impossible en l’état.",
+        "open": "Ouvrir la fiche créée",
+        "status": {
+          "applied": "Appliqué",
+          "partial_one": "Partiellement appliqué : {{applied}} étape sur {{total}}",
+          "partial_other": "Partiellement appliqué : {{applied}} étapes sur {{total}}",
+          "stale": "Données changées : rien n’a été appliqué. Redemandez à l’assistant.",
+          "failed": "Échec : rien n’a été appliqué."
+        },
+        "step": {
+          "applied": "Appliquée",
+          "partial": "Appliquée dans Communo, mais Keycloak n’a pas pu être mis à jour : réessayez",
+          "earlier": "Déjà appliquée",
+          "skipped": "Non appliquée",
+          "not_selected": "Non sélectionnée",
+          "dependency": "Non appliquée : une étape dont elle dépend ne l’a pas été",
+          "blocked": "Non appliquée : impossible en l’état",
+          "stale": "Données changées",
+          "now_blocked": "Données changées : désormais impossible",
+          "changed": "Données changées depuis la proposition",
+          "failed": "Échec",
+          "refused": "Refusée",
+          "error": "Erreur inattendue : rien n’a été enregistré"
+        },
+        "undo": {
+          "button_one": "Annuler l’étape appliquée",
+          "button_other": "Annuler les {{count}} étapes appliquées",
+          "done_one": "{{undone}} sur {{total}} annulée.",
+          "done_other": "{{undone}} sur {{total}} annulées.",
+          "failed": "L’annulation n’a pas abouti."
+        }
+      }
+    },
+    "questions": {
+      "user": {
+        "neverBooked": "Qui n’a jamais réservé ?",
+        "unconfirmedThisMonth": "Quels comptes créés ce mois-ci n’ont pas confirmé leur e-mail ?",
+        "pendingMembers": "Qui attend encore la validation d’une communauté ?"
+      },
+      "network": {
+        "inactive": "Quels réseaux n’ont eu aucune réservation depuis 3 mois ?",
+        "mostCommunities": "Quels réseaux comptent le plus de communautés ?"
+      },
+      "community": {
+        "dormant": "Quelles communautés sont en sommeil et pourquoi ?",
+        "pendingMembers": "Quelles communautés ont des demandes d’adhésion en attente ?"
+      },
+      "booking": {
+        "lateReturns": "Quelles réservations sont en retard de retour ?",
+        "thisMonth": "Combien de réservations ce mois-ci par rapport au mois dernier ?"
+      },
+      "material": {
+        "neverBooked": "Quels matériels n’ont jamais été réservés ?",
+        "noPhoto": "Quels matériels publiés n’ont pas de photo ?"
+      },
+      "global": {
+        "topMaterials": "Top 10 des matériels les plus empruntés",
+        "dormantCommunities": "Quelles communautés de mon réseau sont en sommeil ?",
+        "topBorrowers": "Qui emprunte le plus ce mois-ci ?"
+      }
+    },
+    "globalButton": "Assistant",
+    "bubble": {
+      "open": "Ouvrir l’assistant",
+      "close": "Fermer l’assistant"
+    },
+    "expand": "Agrandir l’assistant",
+    "collapse": "Réduire l’assistant"
+  },
+  "operations": {
+    "ops": {
+      "user": {
+        "disable": {
+          "title_one": "Désactiver le compte de {{name}} ?",
+          "title_other": "Désactiver {{count}} comptes ?",
+          "body_one": "Le compte ne pourra plus se connecter et ses sessions seront fermées. Vous pourrez annuler pendant 7 jours.",
+          "body_other": "Les comptes ne pourront plus se connecter et leurs sessions seront fermées. Le serveur refuse votre propre compte, un administrateur ou le dernier administrateur : ces comptes sont listés ci-dessous. Vous pourrez annuler pendant 7 jours.",
+          "confirm_one": "Désactiver",
+          "confirm_other": "Désactiver les {{count}} comptes"
+        },
+        "enable": {
+          "title_one": "Activer le compte de {{name}} ?",
+          "title_other": "Activer {{count}} comptes ?",
+          "body_one": "Le compte pourra de nouveau se connecter. Vous pourrez annuler pendant 7 jours.",
+          "body_other": "Les comptes pourront de nouveau se connecter. Vous pourrez annuler pendant 7 jours.",
+          "confirm_one": "Activer",
+          "confirm_other": "Activer les {{count}} comptes"
+        }
+      },
+      "material": {
+        "pause": {
+          "title_one": "Mettre en pause « {{name}} » ?",
+          "title_other": "Mettre en pause {{count}} matériels ?",
+          "body_one": "Le matériel ne sera plus proposé à la réservation. Vous pourrez annuler pendant 7 jours.",
+          "body_other": "Les matériels ne seront plus proposés à la réservation ; ceux déjà en pause sont listés ci-dessous. Vous pourrez annuler pendant 7 jours.",
+          "confirm_one": "Mettre en pause",
+          "confirm_other": "Mettre en pause les {{count}} matériels"
+        },
+        "publish": {
+          "title_one": "Publier « {{name}} » ?",
+          "title_other": "Publier {{count}} matériels ?",
+          "body_one": "Le matériel sera de nouveau proposé à la réservation. Vous pourrez annuler pendant 7 jours.",
+          "body_other": "Les matériels seront de nouveau proposés à la réservation ; ceux déjà publiés ou incomplets sont listés ci-dessous. Vous pourrez annuler pendant 7 jours.",
+          "confirm_one": "Publier",
+          "confirm_other": "Publier les {{count}} matériels"
+        }
+      },
+      "booking": {
+        "remind_owner": {
+          "title_one": "Relancer le propriétaire ?",
+          "title_other": "Relancer {{count}} propriétaires ?",
+          "body_one": "Les propriétaires reçoivent de nouveau la notification de la demande en attente. Si la réservation a une discussion, un message automatique signé « l’équipe Communo » y est aussi posté : la vérification ci-dessous l’indique. La relance ne peut pas être annulée.",
+          "body_other": "Les propriétaires de chaque réservation reçoivent de nouveau la notification de la demande. Un message automatique signé « l’équipe Communo » est aussi posté dans la discussion des réservations qui en ont une : la vérification ci-dessous l’indique pour chacune. Les relances ne peuvent pas être annulées.",
+          "confirm_one": "Relancer",
+          "confirm_other": "Relancer {{count}} propriétaires"
+        },
+        "remind_return": {
+          "title_one": "Relancer le retour ?",
+          "title_other": "Relancer {{count}} retours ?",
+          "body_one": "L’emprunteur reçoit le rappel de retour habituel. Il ne peut pas être annulé.",
+          "body_other": "Chaque emprunteur reçoit le rappel de retour habituel. Il ne peut pas être annulé.",
+          "confirm_one": "Relancer",
+          "confirm_other": "Relancer {{count}} retours"
+        },
+        "message_parties": {
+          "title_one": "Écrire aux parties",
+          "title_other": "Écrire aux parties de {{count}} réservations",
+          "body_one": "Le message est posté dans la discussion de la réservation au nom de l’équipe Communo.",
+          "body_other": "Le message est posté dans la discussion de chaque réservation au nom de l’équipe Communo.",
+          "confirm_one": "Envoyer",
+          "confirm_other": "Envoyer {{count}} messages"
+        }
+      }
+    },
+    "review": {
+      "staging": "Vérification en cours…",
+      "ready_one": "{{count}} fiche sera modifiée :",
+      "ready_other": "{{count}} fiches seront modifiées :",
+      "blocked_one": "{{count}} fiche ne peut pas l’être :",
+      "blocked_other": "{{count}} fiches ne peuvent pas l’être :"
+    },
+    "summary": {
+      "title": "Résultat",
+      "applied_one": "{{applied}} sur {{total}} appliquée.",
+      "applied_other": "{{applied}} sur {{total}} appliquées.",
+      "notApplied_one": "{{count}} non appliquée :",
+      "notApplied_other": "{{count}} non appliquées :"
+    },
+    "reasons": {
+      "blocked": "refusé à la vérification",
+      "not_selected": "non sélectionné",
+      "now_blocked": "refusé : la fiche a changé depuis la vérification",
+      "changed": "la fiche a changé depuis la vérification",
+      "refused": "refusé par une règle",
+      "error": "erreur inattendue",
+      "dependency": "dépend d’une étape non appliquée",
+      "earlier": "déjà appliqué",
+      "stale": "la fiche a changé depuis la vérification",
+      "skipped": "non appliqué",
+      "failed": "échec",
+      "missing": "sans réponse du serveur",
+      "unresolved": "fiche introuvable",
+      "unknown": "raison inconnue",
+      "too_many_requests": "trop de demandes en peu de temps",
+      "forbidden": "accès refusé",
+      "partial": "appliqué dans Communo, mais Keycloak n’a pas pu être mis à jour : réessayez"
+    },
+    "error": "La demande n’a pas abouti. Réessayez dans un instant.",
+    "row": {
+      "pause": "Mettre en pause",
+      "publish": "Publier",
+      "booking": {
+        "remind_owner": "Relancer le propriétaire",
+        "remind_return": "Relancer le retour",
+        "message_parties": "Écrire aux parties"
+      },
+      "community": {
+        "message_admins": "Écrire aux gestionnaires"
+      }
+    },
+    "message": {
+      "title": "Écrire aux parties",
+      "label": "Votre message",
+      "help": "Posté dans la discussion de la réservation, au nom de l’équipe Communo, tel que vous l’écrivez.",
+      "send": "Envoyer"
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "Aucun événement.",
+      "error": "L’historique n’a pas pu être chargé.",
+      "actions": {
+        "user": {
+          "disable": "Compte désactivé",
+          "enable": "Compte activé"
+        },
+        "material": {
+          "pause": "Matériel mis en pause",
+          "publish": "Matériel publié",
+          "create": "Matériel créé"
+        },
+        "booking": {
+          "remind_owner": "Propriétaire relancé",
+          "remind_return": "Retour relancé",
+          "message_parties": "Message envoyé aux parties",
+          "create": "Réservation créée"
+        },
+        "community": {
+          "create": "Communauté créée",
+          "message_admins": "Message envoyé aux gestionnaires"
+        },
+        "member": {
+          "add": "Membre ajouté"
+        },
+        "network": {
+          "create": "Réseau créé",
+          "configure": "Réseau configuré"
+        }
+      },
+      "adminLine": "{{action}} par {{actor}} ({{origin}})",
+      "adminLineNoActor": "{{action}} ({{origin}})",
+      "details": {
+        "noDiscussion": "aucun message posté, faute de discussion ; seule la notification a été renvoyée"
+      },
+      "created": "Réservation créée",
+      "fields": {
+        "material": "Matériel",
+        "requestedQuantity": "Quantité",
+        "startDate": "Début",
+        "endDate": "Fin",
+        "user": "Emprunteur",
+        "circle": "Communauté",
+        "status": "Statut",
+        "comment": "Commentaire",
+        "ownerUnavailability": "Indisponibilité du propriétaire",
+        "price": "Prix",
+        "counterProposalPreviousPrice": "Prix avant contre-proposition",
+        "parentBookingForAccessory": "Réservation principale"
+      }
+    },
+    "undoReasons": {
+      "undo_of_undo": "c’est déjà une annulation",
+      "already_undone": "déjà annulée",
+      "not_applied": "action non appliquée",
+      "no_inverse": "cette action ne s’annule pas",
+      "expired": "délai d’annulation dépassé",
+      "superseded": "une action plus récente a modifié cette fiche",
+      "changed": "la fiche a changé depuis cette action"
+    },
+    "errors": {
+      "tooManyRequests": "Trop de demandes en peu de temps : réessayez dans {{minutes}} min.",
+      "tooManyRequestsLater": "Trop de demandes en peu de temps : réessayez dans quelques minutes.",
+      "undoOfUndo": "Cette ligne est déjà une annulation : elle ne s’annule pas.",
+      "notFound": "Cette fiche n’existe plus.",
+      "forbidden": "Votre compte n’a pas accès à cette action."
+    },
+    "communityMessage": {
+      "title": "Écrire aux gestionnaires",
+      "label": "Votre message",
+      "help": "Envoyé à chaque gestionnaire de la communauté (propriétaire ou administrateur) en notification dans l’application, au nom de l’équipe Communo, tel que vous l’écrivez.",
+      "send": "Envoyer"
+    }
+  },
+  "journal": {
+    "title": "Journal",
+    "subtitle": "Toutes les actions d’administration, quelle que soit leur origine.",
+    "empty": "Aucune action ne correspond à ces filtres.",
+    "error": "Le journal n’a pas pu être chargé.",
+    "more": "Afficher les actions plus anciennes",
+    "undo": "Annuler",
+    "undone": "Annulée",
+    "undoOf": "Annulation",
+    "filterByActor": "Filtrer sur les actions de {{name}}",
+    "origins": {
+      "manual": "manuel",
+      "assistant": "assistant",
+      "mcp": "MCP",
+      "rule": "règle"
+    },
+    "statuses": {
+      "failed": "échec",
+      "refused": "refusée",
+      "skipped": "ignorée",
+      "partial": "partielle"
+    },
+    "filters": {
+      "action": "Action",
+      "origin": "Origine",
+      "from": "Du",
+      "to": "Au",
+      "all": "Toutes",
+      "remove": "Retirer ce filtre",
+      "actorChip": "Par",
+      "targetChip": "Une fiche",
+      "batchChip": "Un lot",
+      "clear": "Effacer les filtres"
+    },
+    "batch": {
+      "label_one": "Lot de {{count}} action",
+      "label_other": "Lot de {{count}} actions",
+      "undo_one": "Annuler le lot ({{count}})",
+      "undo_other": "Annuler le lot ({{count}})"
+    },
+    "actions": {
+      "user": {
+        "disable": "Compte désactivé",
+        "enable": "Compte activé"
+      },
+      "material": {
+        "pause": "Matériel mis en pause",
+        "publish": "Matériel publié",
+        "create": "Matériel créé"
+      },
+      "booking": {
+        "remind_owner": "Propriétaire relancé",
+        "remind_return": "Retour relancé",
+        "message_parties": "Message aux parties",
+        "create": "Réservation créée"
+      },
+      "community": {
+        "create": "Communauté créée",
+        "message_admins": "Message aux gestionnaires"
+      },
+      "member": {
+        "add": "Membre ajouté"
+      },
+      "network": {
+        "create": "Réseau créé",
+        "configure": "Réseau configuré"
+      }
+    }
+  },
+  "today": {
+    "title": "Aujourd’hui",
+    "subtitle": "Ce qui demande votre attention, et les vues que vous suivez.",
+    "loading": "Chargement des signaux…",
+    "error": "Les signaux n’ont pas pu être chargés.",
+    "retry": "Réessayer",
+    "empty": "Aucun signal pour le moment.",
+    "threshold": "Alerte dès {{threshold}}",
+    "alert": "À traiter",
+    "invalid": "Vue illisible : ouvrez-la pour la corriger",
+    "open": "Ouvrir la liste « {{name}} »",
+    "team": "Vue d’équipe",
+    "omitted_one": "{{count}} autre vue suivie n’est pas affichée.",
+    "omitted_other": "{{count}} autres vues suivies ne sont pas affichées.",
+    "hint": "Pour suivre une vue ici, ouvrez son menu dans une liste et choisissez « Suivre dans « Aujourd’hui » ».",
+    "signals": {
+      "overdueReturns": "Retours en retard",
+      "pendingBookings": "Demandes sans réponse depuis 2 jours",
+      "insuranceToReview": "Attestations d’assurance à vérifier",
+      "newUsers": "Nouveaux inscrits (24 h)",
+      "newCommunities": "Nouvelles communautés (7 jours)",
+      "newMaterials": "Nouveaux matériels (24 h)"
+    },
+    "entities": {
+      "user": "Utilisateurs",
+      "material": "Matériels",
+      "booking": "Réservations",
+      "network": "Réseaux",
+      "community": "Communautés"
+    }
+  }
+}

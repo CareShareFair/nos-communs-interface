@@ -1,0 +1,11 @@
+# The member's saved searches, for the empty state to tell whether this very search (same
+# criteria, same "for whom") is saved already: a name match says nothing about the criteria.
+query CreateAlertFromSearchSavedSearches {
+  materialSearchAlerts(first: 100) {
+    edges {
+      node {
+        ...SearchAlert
+      }
+    }
+  }
+}

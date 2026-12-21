@@ -1,0 +1,46 @@
+#import "../../../../../../../graphql/fragments/bookingContract.graphql"
+
+# Everything the upload dialog needs, fetched network-only on open so the
+# presigned URL of the stored document is fresh.
+query bookingExternalDocumentContext($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    status
+    documentSource
+    contractSignatureStatus
+    effectiveDocumentTerm
+    contract {
+      ...BookingContract__Document
+    }
+    user {
+      id
+      fullname
+    }
+    circle {
+      id
+      name
+    }
+    material {
+      id
+      mainOwnershipCircle {
+        id
+        name
+        contractSignatories(first: 50) {
+          edges {
+            node {
+              id
+              position
+              displayName
+              # The API refuses a signatory who left or was demoted.
+              membership {
+                id
+                status
+                permission
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

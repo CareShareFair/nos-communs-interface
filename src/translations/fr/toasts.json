@@ -1,0 +1,707 @@
+{
+  "auth": {
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter."
+  },
+  "accountManagement": {
+    "deleteAccount": {
+      "success": "Compte supprimé"
+    },
+    "invite": {
+      "error": "Oups, l'invitation a été bloquée par une erreur. Vérifiez les données et réessayez",
+      "resendError": "Oups, le renvoi de l'invitation a échoué. Réessayez.",
+      "resendSuccess": "L'invitation a été renvoyée !",
+      "success": "L'invitation a été envoyée !"
+    },
+    "my": {
+      "preferences": {
+        "update": {
+          "error": "Échec de l'enregistrement. Réessayez.",
+          "success": "Préférences enregistrées"
+        }
+      },
+      "profile": {
+        "update": {
+          "error": "Échec de l'enregistrement. Réessayez.",
+          "success": "Profil mis à jour"
+        },
+        "location": {
+          "update": {
+            "success": "Localisation enregistrée"
+          }
+        }
+      },
+      "alerts": {
+        "delete": {
+          "error": "Une erreur est survenue lors de la suppression"
+        }
+      }
+    }
+  },
+  "communities": {
+    "delete": {
+      "success": "Compris !"
+    },
+    "update": {
+      "success": "La communauté a été mise à jour.",
+      "error": "Une erreur est survenue lors de la mise à jour de la communauté."
+    },
+    "form": {
+      "delete": {
+        "success": "La communauté a été supprimée"
+      }
+    },
+    "joinCommunity": {
+      "modal": {
+        "error": "Oups, une erreur est survenue lors de l'acceptation de l'invitation. Faites-vous déjà partie de cette communauté ?",
+        "success": "Invitation acceptée"
+      }
+    },
+    "new": {
+      "error": "Échec de l'enregistrement. Réessayez.",
+      "pleaseComplete": "Continuez de compléter les informations ici puis rendez-vous sur la page de la communauté pour gérer les membres.",
+      "seeMyCommunity": "Se rendre sur la fiche Communauté",
+      "success": "Communauté créée"
+    },
+    "show": {
+      "actions": {
+        "askToJoin": {
+          "error": "Échec de l'envoi. Réessayez.",
+          "success": "Demande envoyée"
+        },
+        "joinManaged": {
+          "error": "Impossible de rejoindre la communauté.",
+          "success": "Vous faites partie de la communauté."
+        },
+        "cancel": {
+          "error": "Échec de l'envoi. Réessayez.",
+          "success": "Votre demande a bien été annulée."
+        }
+      },
+      "users": {
+        "updatePermission": {
+          "promoteToAdmin": "{{name}} a désormais le rôle Admin 💪",
+          "promoteToOwner": {
+            "female": "{{name}} est la nouvelle Superadmin de la communauté 🦸‍♀️",
+            "male": "{{name}} est le nouveau Superadmin de la communauté 🦸‍♂️",
+            "nonBinary": "{{name}} est la nouvelle Superadmin de la communauté 🦸‍♀️"
+          }
+        },
+        "updateStatus": {
+          "accept": {
+            "success": "{{name}} a rejoint la communauté"
+          },
+          "reject": {
+            "success": "Compris. N'hésitez pas à lui envoyer un petit message pour lui expliquer votre choix {{email}}"
+          }
+        }
+      }
+    },
+    "bookingDocuments": {
+      "saved": "Réglages des documents enregistrés.",
+      "error": "Impossible d’enregistrer les réglages."
+    }
+  },
+  "communityMembership": {
+    "acceptInvitation": "Bienvenue dans la communauté {{name}} !"
+  },
+  "contact": {
+    "success": "Message reçu !",
+    "error": "Erreur lors de l'envoi du message"
+  },
+  "discussion": {
+    "message": {
+      "send": {
+        "error": "Une erreur s'est produite lors de l'envoi du message"
+      },
+      "delete": {
+        "error": "Une erreur s'est produite en tentant de supprimer le message",
+        "success": "Message supprimé"
+      }
+    }
+  },
+  "forgotPassword": {
+    "error": "Erreur lors de l'envoi de l'email de réinitialisation",
+    "success": "Email de réinitialisation envoyé ! Vérifiez votre boîte de réception.",
+    "reset": {
+      "success": "Mot de passe modifié !"
+    }
+  },
+  "login": {
+    "error": {
+      "1": "😓 Aïe. Un problème de mot de passe ?",
+      "2": "🥴 Ça ne passe pas...",
+      "3": "☝️ N'hésite pas à réinitialiser ton mot de passe",
+      "4": "🤷 Oubli de mot de passe ?",
+      "5": "👮‍♀️ Non, ça ne fonctionne pas"
+    },
+    "success": {
+      "1": "🤗 Bienvenue {{user.firstname}} !",
+      "2": "Bonjour {{user.firstname}}",
+      "3": "😀 Hello",
+      "4": "🦄 Bienvenue"
+    }
+  },
+  "logout": {
+    "success": "😿 À bientôt !"
+  },
+  "pooling": {
+    "booking": {
+      "bulk": {
+        "archive": {
+          "success_one": "{{count}} réservation archivée",
+          "success_other": "{{count}} réservations archivées",
+          "error": "Impossible d'archiver la sélection"
+        },
+        "unarchive": {
+          "success_one": "{{count}} réservation restaurée",
+          "success_other": "{{count}} réservations restaurées",
+          "error": "Impossible de désarchiver la sélection",
+          "noClosedSelected": "Aucune réservation « clôturée » sélectionnée : seules les réservations archivées ainsi peuvent être désarchivées."
+        },
+        "decision": {
+          "confirm_one": "{{count}} demande acceptée",
+          "confirm_other": "{{count}} demandes acceptées",
+          "reject_one": "{{count}} demande refusée",
+          "reject_other": "{{count}} demandes refusées",
+          "refused_one": "Non traitée (indisponible ou déjà changée) : {{names}}",
+          "refused_other": "{{count}} non traitées (indisponibles ou déjà changées) : {{names}}",
+          "error": "Impossible de traiter la sélection",
+          "return_one": "{{count}} retour confirmé",
+          "return_other": "{{count}} retours confirmés",
+          "close_one": "{{count}} réservation clôturée",
+          "close_other": "{{count}} réservations clôturées",
+          "oneByOne_one": "À confirmer à part (checklist ou consommables) : {{names}}",
+          "oneByOne_other": "{{count}} à confirmer une par une (checklist ou consommables) : {{names}}"
+        }
+      },
+      "estimate": {
+        "error": "Échec du calcul. Réessayez."
+      },
+      "updatePrice": {
+        "error": "Impossible de mettre à jour le prix. Veuillez réessayer",
+        "invalidPrice": "Le prix doit être un nombre positif",
+        "priceTooHigh": "Le prix proposé ne peut pas être supérieur au prix actuel",
+        "success": "Contre-proposition envoyée"
+      },
+      "updateInstances": {
+        "success": "Instances mises à jour !",
+        "error": "Impossible de mettre à jour les instances"
+      },
+      "updateQuantity": {
+        "success": "Quantité mise à jour !",
+        "error": "Impossible de mettre à jour la quantité"
+      },
+      "updateBookingOptions": {
+        "success": "Options mises à jour !",
+        "error": "Impossible de mettre à jour les options"
+      },
+      "updateStatus": {
+        "error": "Échec de l'envoi. Réessayez.",
+        "success": "C'est noté"
+      },
+      "recurrence": {
+        "create": {
+          "success": "Réservations récurrentes créées avec succès !",
+          "error": "Une erreur est survenue lors de la création des réservations récurrentes"
+        },
+        "update": {
+          "success": "Règle de récurrence mise à jour !",
+          "error": "Erreur lors de la mise à jour de la règle de récurrence"
+        },
+        "notEnabled": "La récurrence nécessite un abonnement actif"
+      },
+      "period": {
+        "cancel": {
+          "success": "Créneau annulé.",
+          "error": "Impossible d'annuler ce créneau."
+        },
+        "restore": {
+          "success": "Créneau rétabli.",
+          "error": "Impossible de rétablir ce créneau."
+        }
+      },
+      "reschedule": {
+        "success": "Dates modifiées",
+        "error": "Impossible de reprogrammer cette réservation."
+      },
+      "variantAdjustment": {
+        "sent": "Proposition envoyée à l'emprunteur."
+      },
+      "externalDocument": {
+        "uploadSuccess": "Document déposé",
+        "uploadError": "Le document n’a pas pu être déposé. Réessayez.",
+        "fileRejected": "Ce fichier ne peut pas être déposé : choisissez un PDF, DOC ou DOCX de 10 Mo maximum.",
+        "zonesSaved": "Zones enregistrées : le document est envoyé en signature.",
+        "zonesError": "Les zones n’ont pas pu être enregistrées. Réessayez.",
+        "seeDocumentsTab": "Le document de cette réservation se gère depuis l’onglet Documents.",
+        "errors": {
+          "BOOKING_IS_ACCESSORY": "Un accessoire suit le document de sa réservation principale : déposez-le sur celle-ci.",
+          "BOOKING_NOT_CONFIRMED": "Le document ne peut être déposé que sur une réservation confirmée ou restituée.",
+          "CONTRACT_SOURCE_NOT_EXTERNAL": "Votre communauté n’utilise plus de fichier externe pour ses documents de réservation.",
+          "CONTRACT_SOURCE_EXTERNAL": "Ce document est déposé par la communauté : il ne peut pas être régénéré.",
+          "FEATURE_REQUIRED": "Le dépôt d’un document externe nécessite l’offre Signature.",
+          "CONTRACT_FULLY_SIGNED": "Le document est déjà signé par toutes les parties : il ne peut plus être remplacé.",
+          "CONTRACT_NOT_READY": "Le document n’est pas encore prêt. Rechargez la page et réessayez.",
+          "CONTRACT_ALREADY_SENT": "Le document est déjà parti en signature : déposez-le à nouveau pour déplacer les zones.",
+          "DOCUMENT_IS_REPORT": "Ce document est un procès-verbal : personne n’a à le signer.",
+          "DOCUMENT_CONVERSION_FAILED": "Le fichier Word n’a pas pu être converti en PDF. Exportez-le en PDF et déposez ce PDF.",
+          "INVALID_OWNER_SIGNATORY": "Ce signataire ne peut pas signer pour la communauté. Choisissez-en un autre.",
+          "NO_OWNER_SIGNATORY": "Personne ne peut signer pour la communauté : ajoutez un signataire dans ses réglages.",
+          "OWNER_SIGNATORY_WITHOUT_EMAIL": "Le signataire choisi n’a pas d’adresse e-mail : il ne pourrait pas recevoir le document.",
+          "BORROWER_WITHOUT_EMAIL": "L’emprunteur n’a pas d’adresse e-mail : il ne pourrait pas recevoir le document.",
+          "NOTHING_TO_SIGN": "Les deux parties ont déjà signé : rien à envoyer en signature.",
+          "NO_RECIPIENT": "Aucune partie restante n’a d’adresse e-mail : le document n’a pas pu être envoyé.",
+          "PDF_UNREADABLE": "Ce PDF est illisible ou endommagé. Exportez-le à nouveau et réessayez.",
+          "PDF_ENCRYPTED": "Ce PDF est protégé : déposez une version sans mot de passe ni restriction.",
+          "PDF_TOO_COMPLEX": "Ce PDF est trop lourd pour être traité. Exportez-le à nouveau (ou imprimez-le en PDF) et réessayez.",
+          "UPLOAD_ERROR": "Le fichier n’a pas pu être transmis. Vérifiez sa taille et réessayez.",
+          "UNSUPPORTED_FILE_TYPE": "Ce type de fichier n’est pas accepté : déposez un PDF, DOC ou DOCX.",
+          "FILE_TOO_LARGE": "Le fichier dépasse 10 Mo.",
+          "FILE_REQUIRED": "Choisissez un fichier à déposer.",
+          "SIGNATURE_FIELDS_NOT_PLACED": "Placez les zones de signature avant d’envoyer le document.",
+          "LAYOUT_INVALID": "Les zones de signature n’ont pas pu être lues. Placez-les à nouveau.",
+          "LAYOUT_MISSING_SEAT": "Il manque des zones : placez celles de chaque partie qui doit signer.",
+          "LAYOUT_UNKNOWN_SEAT": "Une zone concerne une partie qui n’a pas à signer. Retirez-la et réessayez.",
+          "LAYOUT_PAGE_OUT_OF_RANGE": "Une zone est placée sur une page qui n’existe pas dans le document.",
+          "LAYOUT_RECT_OUT_OF_BOUNDS": "Une zone dépasse le bord de la page : déplacez-la vers l’intérieur.",
+          "RATE_LIMITED": "Trop de dépôts en peu de temps. Patientez une minute et réessayez."
+        }
+      },
+      "pickUp": {
+        "undone": "Remise annulée",
+        "undoError": "Impossible d'annuler la remise",
+        "errors": {
+          "BOOKING_PICK_UP_NOT_CONFIRMED": "Seule une réservation confirmée peut être remise.",
+          "BOOKING_ALREADY_PICKED_UP": "Le matériel a déjà été remis.",
+          "BOOKING_NOT_PICKED_UP": "Le matériel n'a pas encore été remis.",
+          "BOOKING_PICK_UP_TOO_EARLY": "Le matériel peut être remis au plus tôt la veille du début de la réservation.",
+          "BOOKING_PICK_UP_CHECKLIST_INCOMPLETE": "Validez d'abord les points obligatoires de la checklist de prise en charge.",
+          "BOOKING_CONTRACT_NOT_SIGNED": "Le contrat doit d'abord être signé par les deux parties : votre communauté (ou réseau, ou la personne qui prête) demande un contrat signé. Ouvrez l'onglet « Documents & prix »."
+        }
+      },
+      "checklist": {
+        "saveError": "Impossible d'enregistrer ce point de la checklist"
+      }
+    },
+    "duplicate": {
+      "success": "Matériel dupliqué !"
+    },
+    "edit": {
+      "success": "Enregistré",
+      "viewMaterial": "Voir la fiche"
+    },
+    "form": {
+      "images": {
+        "success": "Photo ajoutée",
+        "error": "L’image n’a pas pu être enregistrée",
+        "reorder": {
+          "error": "Le nouvel ordre des photos n’a pas pu être enregistré"
+        },
+        "variants": {
+          "error": "La variante de la photo n’a pas pu être enregistrée"
+        }
+      },
+      "toast": {
+        "delete": {
+          "success": "🗑️ Cet équipement a été supprimé !"
+        }
+      },
+      "attachments": {
+        "success": "Document ajouté avec succès",
+        "error": "Erreur lors de l'ajout du document",
+        "deleteSuccess": "Document supprimé",
+        "deleteError": "Erreur lors de la suppression du document"
+      },
+      "variants": {
+        "stockBelowInUse": "Impossible de descendre sous le nombre d'exemplaires déjà réservés.",
+        "stockBelowInUse_one": "Impossible de descendre sous {{count}} exemplaire déjà réservé.",
+        "stockBelowInUse_other": "Impossible de descendre sous {{count}} exemplaires déjà réservés.",
+        "tooManyAxes": "Deux axes de variante maximum.",
+        "duplicateAxisName": "Les deux axes doivent avoir des noms différents.",
+        "emptyStock": "Indiquez au moins un exemplaire dans le stock par variante : l'enregistrer vide supprimerait tous les exemplaires non réservés.",
+        "inUseByBookings": "Des réservations en cours utilisent ces variantes : impossible de retirer une valeur ou un axe, ou d'ajouter un axe.",
+        "tooManyValues": "50 valeurs maximum par axe.",
+        "stockTooLarge": "9 999 exemplaires maximum par variante.",
+        "invalidColor": "Une couleur de variante n'est pas valide.",
+        "saveError": "Les variantes n'ont pas pu être enregistrées."
+      },
+      "unitReduction": {
+        "bookingsChanged": "Des réservations ont changé depuis l'avertissement. Enregistrez à nouveau pour voir celles qui seront annulées."
+      }
+    },
+    "labels": {
+      "download": {
+        "error": "Le téléchargement de l'étiquette a échoué. Réessayez.",
+        "success": "Téléchargement — {{label}} · {{format}}"
+      }
+    },
+    "my_alerts": {
+      "index": {
+        "actions": {
+          "delete": {
+            "error": "Une erreur est survenue lors de la suppression",
+            "success": "Alerte supprimée"
+          },
+          "alert": {
+            "enabled": "Alerte activée",
+            "disabled": "Alerte désactivée",
+            "error": "L’alerte n’a pas pu être modifiée. Réessayez."
+          }
+        }
+      }
+    },
+    "my_list": {
+      "edit": {
+        "error": "Erreur durant la mise à jour de la liste 😿",
+        "success": "La liste a été mise à jour 👍️"
+      },
+      "form": {
+        "new": {
+          "success": {
+            "1": "La liste a été créée, elle est visible ici 👆️",
+            "2": "Et une nouvelle liste, une ! Continuez en y ajoutant des personnes 💪",
+            "3": "Formidable, il ne reste plus qu'à y ajouter des personnes ! 🤩"
+          }
+        },
+        "newUser": {
+          "success": "La personne à bien été ajoutée à la liste"
+        }
+      }
+    },
+    "my_materials": {
+      "actions": {
+        "delete": {
+          "success": "Annonce supprimée"
+        },
+        "pause": {
+          "success": "Annonce en pause"
+        },
+        "publish": {
+          "success": "Annonce republiée"
+        }
+      }
+    },
+    "new": {
+      "error": "Échec de l'enregistrement. Réessayez.",
+      "mainOwnershipNetworkRequired": "La communauté propriétaire principale est obligatoire en contexte réseau pour savoir qui porte le matériel.",
+      "success": "Objet ajouté"
+    },
+    "searchAlerts": {
+      "item": {
+        "gotToList": {
+          "success": "Alerte enregistrée"
+        }
+      }
+    },
+    "search": {
+      "notFound": {
+        "alert": {
+          "created": {
+            "success": "Alerte créée"
+          }
+        }
+      },
+      "v2": {
+        "where": {
+          "ignored": "Certains lieux ne font pas partie de votre accès : ils ont été retirés de la recherche."
+        },
+        "save": {
+          "success": "Recherche enregistrée",
+          "error": "La recherche n’a pas pu être enregistrée. Réessayez."
+        },
+        "share": {
+          "copied": "Lien copié",
+          "error": "Impossible de copier le lien : sélectionnez-le et copiez-le."
+        },
+        "batch": {
+          "error": "Les demandes n’ont pas pu être envoyées. Réessayez."
+        }
+      }
+    },
+    "logBook": {
+      "events": {
+        "message": {
+          "delete": {
+            "error": "Une erreur s'est produite en tentant de supprimer le message",
+            "success": "Message supprimé"
+          },
+          "edit": {
+            "error": "Erreur lors de la modification",
+            "success": "Message modifié"
+          },
+          "reply": {
+            "error": "Erreur lors de l'ajout de la réponse",
+            "success": "Réponse ajoutée"
+          }
+        }
+      },
+      "form": {
+        "update": {
+          "error": "Erreur lors de la mise à jour des informations de maintenance",
+          "success": "Informations de maintenance mises à jour"
+        }
+      },
+      "quickActions": {
+        "activated": "Matériel remis en service",
+        "deactivated": "Matériel mis hors service",
+        "cleaned": "Lavage enregistré",
+        "error": "La mise à jour n’a pas pu être enregistrée"
+      }
+    }
+  },
+  "register": {
+    "confirm": "🙏 C'est presque fini ! Il faut juste entrer ici le petit code que vous avez dû recevoir par mail (ça peut mettre 1 minute à arriver et après vérifiez vos spams au cas où)",
+    "error": {
+      "1": "😓 Punaise... Qu'est ce qui se passe ?",
+      "2": "🥴 What ? Ça ne passe pas...",
+      "3": "☝️ Hmm Est-ce que le formulaire est valide ? Il semble y avoir une erreur",
+      "4": "🤷 Qu'est-ce que c'est relou ces histoire de compte utilisateur...",
+      "5": "👮‍♀️ Nope ça ne marche pas"
+    },
+    "success": {
+      "1": "🤗 Enfin, te voici parmi nous {{user.firstname}} !",
+      "2": "Salut {{user.firstname}} et bienvenue !!",
+      "3": "😀 Ça fait du bien de te voir ici {{user.firstname}}",
+      "4": "🦄 Ça y est !! Bienvenue à la maison camarade !"
+    }
+  },
+  "global": {
+    "ok": "OK",
+    "error": "Erreur",
+    "form": {
+      "file": {
+        "rejected": "Fichier rejeté"
+      }
+    }
+  },
+  "networks": {
+    "create": {
+      "success": "Le réseau a été créé avec succès",
+      "error": "Une erreur est survenue lors de la création du réseau"
+    },
+    "communities": {
+      "seats": {
+        "error": "🚫 Limite d'abonnement atteinte ({{count}} communautés)"
+      }
+    },
+    "update": {
+      "success": "Le réseau a été modifié avec succès",
+      "error": "Une erreur est survenue lors de la modification du réseau"
+    },
+    "disable": {
+      "success": "Le réseau a été désactivé",
+      "error": "Une erreur est survenue lors de la désactivation du réseau"
+    },
+    "reactivate": {
+      "success": "Le réseau a été réactivé",
+      "error": "Une erreur est survenue lors de la réactivation du réseau"
+    },
+    "wizard": {
+      "success": "Votre réseau est prêt — bienvenue !",
+      "error": "La création du réseau n’a pas pu aboutir. Réessayez.",
+      "siretRequired": "Indiquez le SIRET complet (14 chiffres) ou le SIREN de la collectivité avant de créer le réseau."
+    },
+    "sso": {
+      "saved": "La configuration SSO a été enregistrée avec succès",
+      "deleted": "La configuration SSO a été supprimée",
+      "error": "Une erreur est survenue lors de l'enregistrement de la configuration SSO"
+    },
+    "subscription": {
+      "portal": {
+        "noSession": "Votre session a expiré : reconnectez-vous pour ouvrir le portail.",
+        "unavailable": "Aucun portail de souscription n'est configuré sur cette instance.",
+        "forbidden": "Vous n'êtes pas autorisé⋅e à gérer la licence de ce réseau.",
+        "error": "Le portail n'a pas pu être ouvert. Réessayez dans un instant."
+      },
+      "expiry": {
+        "postponed": "Suspension reportée au {{cutoffDate}}.",
+        "licence_not_in_grace": "La licence n’est pas en période de grâce : la suspension ne peut plus être reportée.",
+        "licence_no_postponement_left": "Vous avez déjà utilisé vos deux reports.",
+        "error": "Le report n’a pas pu être enregistré. Réessayez dans un instant."
+      }
+    },
+    "organizationKind": {
+      "update": {
+        "success": "Type de réseau enregistré.",
+        "error": "Le type de réseau n'a pas pu être enregistré. Réessayez dans un instant."
+      }
+    },
+    "territory": {
+      "update": {
+        "success": "Collectivité enregistrée.",
+        "error": "La collectivité n'a pas pu être enregistrée. Réessayez dans un instant."
+      }
+    },
+    "builder": {
+      "create": {
+        "success": "« {{name}} » a été ajoutée au réseau.",
+        "error": "Impossible d'ajouter cette communauté. Réessayez dans un instant.",
+        "notInNetwork": "« {{name}} » a été créée, mais n'a pas pu être rattachée au réseau. Vérifiez le nombre de communautés permis par l'abonnement du réseau."
+      },
+      "link": {
+        "success": "{{parent}} est maintenant la communauté mère de {{child}}",
+        "error": "Impossible de lier {{parent}} et {{child}}"
+      },
+      "unlink": {
+        "success": "Lien supprimé : {{child}} remonte au niveau de {{parent}}",
+        "error": "Impossible de supprimer le lien entre {{parent}} et {{child}}"
+      }
+    }
+  },
+  "admin": {
+    "communities": {
+      "edit": {
+        "success": "Communauté modifiée avec succès",
+        "error": "Erreur lors de la modification de la communauté"
+      }
+    },
+    "materials": {
+      "edit": {
+        "success": "Matériel modifié avec succès",
+        "error": "Erreur lors de la modification du matériel"
+      }
+    },
+    "plans": {
+      "edit": {
+        "success": "Plan modifié avec succès",
+        "error": "Erreur lors de la modification du plan"
+      }
+    },
+    "subscriptions": {
+      "edit": {
+        "success": "Abonnement modifié avec succès",
+        "error": "Erreur lors de la modification de l'abonnement"
+      },
+      "cutoff": {
+        "success": "Date de suspension enregistrée. Les gestionnaires du réseau ont été prévenus.",
+        "licence_not_lapsed": "Cette licence court encore : il n’y a rien à suspendre.",
+        "licence_cutoff_date_invalid": "Cette date n’est pas valide.",
+        "error": "La date n’a pas pu être enregistrée."
+      }
+    },
+    "webhook": {
+      "save": {
+        "success": "Webhook enregistré.",
+        "error": "Impossible d'enregistrer le webhook."
+      },
+      "delete": {
+        "success": "Webhook supprimé.",
+        "error": "Impossible de supprimer le webhook."
+      },
+      "test": {
+        "queued": "Envoi de test lancé. Le résultat apparaît dans le journal.",
+        "error": "L'envoi de test a échoué.",
+        "timeout": "L'envoi de test n'a pas répondu à temps. Vérifiez l'URL du destinataire."
+      }
+    },
+    "territory": {
+      "validate": {
+        "success": "Population de {{name}} validée.",
+        "error": "La population n'a pas pu être validée."
+      }
+    },
+    "operations": {
+      "applied": {
+        "user": {
+          "disable_one": "Compte de {{name}} désactivé.",
+          "disable_other": "{{count}} comptes désactivés.",
+          "enable_one": "Compte de {{name}} activé.",
+          "enable_other": "{{count}} comptes activés."
+        },
+        "material": {
+          "pause_one": "« {{name}} » mis en pause.",
+          "pause_other": "{{count}} matériels mis en pause.",
+          "publish_one": "« {{name}} » publié.",
+          "publish_other": "{{count}} matériels publiés."
+        },
+        "booking": {
+          "remind_owner_one": "Propriétaire relancé.",
+          "remind_owner_other": "{{count}} propriétaires relancés.",
+          "remind_return_one": "Retour relancé.",
+          "remind_return_other": "{{count}} retours relancés.",
+          "message_parties_one": "Message envoyé aux parties.",
+          "message_parties_other": "{{count}} messages envoyés."
+        },
+        "community": {
+          "message_admins_one": "Message envoyé aux gestionnaires.",
+          "message_admins_other": "{{count}} messages envoyés aux gestionnaires."
+        }
+      },
+      "undo": {
+        "button": "Annuler",
+        "done_one": "{{undone}} sur {{total}} annulée.",
+        "done_other": "{{undone}} sur {{total}} annulées.",
+        "error": "L’annulation n’a pas abouti."
+      },
+      "message": {
+        "sent": "Message envoyé aux parties.",
+        "error": "Le message n’a pas pu être envoyé."
+      },
+      "communityMessage": {
+        "sent": "Message envoyé aux gestionnaires.",
+        "error": "Le message n’a pas pu être envoyé."
+      }
+    }
+  },
+  "contextRestoration": {
+    "greeting": "Bonjour {{firstname}}.",
+    "welcomeBack": "Bon retour. Vous êtes actuellement connecté dans le contexte du {{type}} \"{{name}}\".",
+    "actionLink": "Cliquez ici",
+    "orUseMenu": " pour passer en mode individuel ou utilisez le menu utilisateur.",
+    "typeCircle": "cercle",
+    "typeNetwork": "réseau",
+    "switchSuccess": "Mode individuel activé"
+  },
+  "network": {
+    "webhook": {
+      "save": {
+        "success": "Endpoint enregistré",
+        "error": "Impossible d'enregistrer l'endpoint"
+      },
+      "delete": {
+        "success": "Endpoint supprimé",
+        "error": "Impossible de supprimer l'endpoint"
+      },
+      "suspend": {
+        "success": "Endpoint suspendu"
+      },
+      "resume": {
+        "success": "Endpoint réactivé"
+      },
+      "test": {
+        "queued": "Événement de test envoyé — le résultat arrive dans le journal",
+        "error": "Impossible d'envoyer le test",
+        "invalidPayload": "Le payload n'est pas un JSON valide",
+        "timeout": "Le test n'a pas répondu à temps"
+      },
+      "replay": {
+        "queued": "Livraison rejouée — le résultat arrive dans le journal",
+        "error": "Impossible de rejouer"
+      },
+      "rotateSecret": {
+        "error": "Impossible de régénérer le secret"
+      },
+      "export": {
+        "error": "Impossible d'exporter le journal"
+      }
+    }
+  },
+  "contracts": {
+    "templates": {
+      "created": "Modèle créé.",
+      "createError": "Impossible de créer le modèle.",
+      "duplicated": "Modèle dupliqué.",
+      "duplicateError": "Impossible de dupliquer le modèle.",
+      "deleted": "Modèle supprimé.",
+      "deleteError": "Impossible de supprimer le modèle.",
+      "defaultSet": "Modèle par défaut mis à jour.",
+      "defaultError": "Impossible de changer le modèle par défaut.",
+      "unpublished": "Modèle dépublié.",
+      "unpublishError": "Impossible de dépublier le modèle.",
+      "saved": "Brouillon enregistré.",
+      "saveError": "Impossible d’enregistrer le brouillon.",
+      "published": "Modèle publié.",
+      "publishError": "Impossible de publier le modèle."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+services:
+  crowdin:
+    image: crowdin/cli:latest
+    volumes:
+      - ../../:/usr/crowdin-project

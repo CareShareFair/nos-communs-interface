@@ -1,0 +1,110 @@
+#import "../../communities/adminCommunities.graphql"
+#import "../../users/AdminUsersView.graphql"
+
+# 1. Core Network Data
+query AdminNetworkDetailView_Network($id: ID!, $disabled: Boolean) {
+  admin_itemNetwork(id: $id, disabled: $disabled) {
+    id
+    _Id
+    slug
+    name
+    description
+    deletedAt
+    circles {
+      totalCount
+    }
+    networkMemberships {
+      totalCount
+    }
+    subscription {
+      id
+      status
+      seats
+      price
+      startDate
+      endDate
+      plan {
+        id
+        name
+        slug
+      }
+    }
+  }
+}
+
+# 2. Paginated & Filtered Communities for this network
+query AdminNetworkDetailView_Circles(
+  $networkId: String
+  $first: Int
+  $after: String
+  $before: String
+  $name: String
+  $slug: String
+  $description: String
+  $city: String
+  $indexable: Boolean
+  $demo: Boolean
+) {
+  adminCircles(
+    networks: $networkId
+    first: $first
+    after: $after
+    before: $before
+    name: $name
+    slug: $slug
+    description: $description
+    city: $city
+    indexable: $indexable
+    demo: $demo
+  ) {
+    totalCount
+    pageInfo {
+      endCursor
+      startCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      cursor
+      node {
+        ...AdminCommunitiesList__Circle
+      }
+    }
+  }
+}
+
+# 3. Paginated & Filtered Memberships for this network
+query AdminNetworkDetailView_Memberships(
+  $networkId: String
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+) {
+  adminNetworkMemberships(
+    network: $networkId
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      endCursor
+      startCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      cursor
+      node {
+        id
+        permission
+        status
+        user {
+          ...AdminUserTable_User
+        }
+      }
+    }
+  }
+}

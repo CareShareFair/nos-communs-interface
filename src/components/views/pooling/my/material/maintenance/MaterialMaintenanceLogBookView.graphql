@@ -1,0 +1,193 @@
+query MaterialMaintenanceLogBook($id: ID!, $first: Int, $after: String) {
+  material(id: $id) {
+    id
+    name
+    status
+    customFields
+    instanceManagementEnabled
+    stockOnlyMode
+    instances {
+      edges {
+        node {
+          id
+          serialNumber
+          status
+          preciseLocation
+          purchasePriceInCents
+          acquiredAt
+          variantValues {
+            edges {
+              node {
+                id
+                label
+                axis {
+                  id
+                  position
+                }
+              }
+            }
+          }
+          maintenance {
+            id
+            notes
+            condition
+            lastTechnicalCheck
+            nextScheduledCheck
+            lastCleaningAt
+            cleaningFrequencyDays
+            nextCleaningDueAt
+          }
+          events(first: $first, after: $after, order: { createdAt: "DESC" }) {
+            edges {
+              node {
+                id
+                type
+                createdAt
+              }
+              cursor
+            }
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+          }
+        }
+      }
+    }
+    images {
+      edges {
+        node {
+          id
+          contentUrl
+          legend
+          originalUrl
+        }
+      }
+    }
+  }
+}
+
+query MaterialMaintenanceLogBook_EventMessage($id: ID!) {
+  messageEvent(id: $id) {
+    id
+    message
+    createdAt
+    updatedAt
+    author {
+      id
+      firstname
+      lastname
+      avatar {
+        id
+        contentUrl
+      }
+    }
+    material {
+      id
+    }
+  }
+}
+
+fragment MaterialMaintenanceLogBook_EventBooking__MaterialBooking on MaterialBooking {
+  id
+  slug
+  status
+  price
+  pickedUpAt
+  pickedUpBy {
+    id
+    fullname
+  }
+  periods {
+    id
+    startDate
+    endDate
+    price
+  }
+  user {
+    fullname
+    slug
+    avatar {
+      id
+      contentUrl
+    }
+  }
+  circle {
+    id
+    name
+    slug
+    logo {
+      id
+      contentUrl
+    }
+  }
+  material {
+    id
+    images {
+      edges {
+        node {
+          id
+          contentUrl
+          legend
+          originalUrl
+        }
+      }
+    }
+  }
+}
+
+query MaterialMaintenanceLogBook_EventBooking($id: ID!) {
+  bookingEvent(id: $id) {
+    id
+    booking {
+      ...MaterialMaintenanceLogBook_EventBooking__MaterialBooking
+    }
+  }
+}
+
+fragment MaterialMaintenanceLogBook_EventStatus__StatusEvent on StatusEvent {
+  id
+  previousStatus
+  newStatus
+  createdAt
+  updatedAt
+  changedBy {
+    id
+    firstname
+    lastname
+    avatar {
+      id
+      contentUrl
+    }
+  }
+}
+
+query MaterialMaintenanceLogBook_EventStatus($id: ID!) {
+  statusEvent(id: $id) {
+    ...MaterialMaintenanceLogBook_EventStatus__StatusEvent
+  }
+}
+
+mutation MessageEvent_Delete($input: deleteMessageEventInput!) {
+  deleteMessageEvent(input: $input) {
+    messageEvent {
+      id
+    }
+  }
+}
+
+mutation StatusEvent_Delete($input: deleteStatusEventInput!) {
+  deleteStatusEvent(input: $input) {
+    statusEvent {
+      id
+    }
+  }
+}
+
+mutation BookingEvent_Delete($input: deleteBookingEventInput!) {
+  deleteBookingEvent(input: $input) {
+    bookingEvent {
+      id
+    }
+  }
+}

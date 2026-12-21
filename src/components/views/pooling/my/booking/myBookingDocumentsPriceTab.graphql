@@ -1,0 +1,119 @@
+#import "../../../../../graphql/fragments/bookingContract.graphql"
+
+query myBookingDocumentsPriceTab($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    price
+    counterProposalPreviousPriceInEuros
+    statusTransitionAvailables
+    contractSignatureStatus
+    effectiveDocumentTerm
+    documentSource
+    contractSignedUrl
+    contract {
+      ...BookingContract__Document
+    }
+    user {
+      id
+      insuranceCertificateDocument {
+        id
+        contentUrl
+        originalName
+        validatedAt
+        expiresAt
+      }
+    }
+    circle {
+      id
+      insuranceCertificateDocument {
+        id
+        contentUrl
+        originalName
+        validatedAt
+        expiresAt
+      }
+    }
+    material {
+      id
+      mainOwner {
+        id
+        insuranceCertificateDocument {
+          validatedAt
+          expiresAt
+        }
+      }
+      mainOwnershipCircle {
+        id
+        insuranceCertificateDocument {
+          id
+          validatedAt
+          expiresAt
+        }
+      }
+    }
+    availablePeriods
+    periods {
+      id
+      startDate
+      endDate
+      price
+      priceInEuros
+      periodType
+      quantity
+      unitPriceInCents
+      unitPriceInEuros
+      totalPriceInEuros
+      effectiveInstanceCount
+      status
+    }
+    bookingOptions(first: 50) {
+      edges {
+        node {
+          id
+          quantity
+          lineTotalCents
+          pricingTypeSnapshot
+          flatFeeCentsSnapshot
+          percentOfBookingBpsSnapshot
+          materialOption {
+            __typename
+            id
+            consumable
+            optional
+            ... on MaterialOptionBasic {
+              title
+            }
+            ... on MaterialOptionConsumable {
+              title
+            }
+            ... on MaterialOptionAccessory {
+              title
+              linkedMaterial {
+                name
+              }
+            }
+          }
+          accessoryBooking {
+            requestedQuantity
+            material {
+              instanceManagementEnabled
+            }
+            periods {
+              id
+              startDate
+              endDate
+              price
+              priceInEuros
+              periodType
+              quantity
+              unitPriceInCents
+              unitPriceInEuros
+              totalPriceInEuros
+              effectiveInstanceCount
+            }
+          }
+        }
+      }
+    }
+  }
+}

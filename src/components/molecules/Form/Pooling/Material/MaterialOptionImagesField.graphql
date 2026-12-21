@@ -1,0 +1,67 @@
+mutation createMaterialOptionImageItem(
+  $materialOption: String!
+  $dimensions: Iterable!
+  $imageName: String!
+  $size: Int!
+  $file: Upload!
+  $legend: String
+  $originalUrl: String
+) {
+  createMaterialOptionImage(
+    input: {
+      imageName: $imageName
+      dimensions: $dimensions
+      size: $size
+      materialOption: $materialOption
+      file: $file
+      legend: $legend
+      originalUrl: $originalUrl
+    }
+  ) {
+    materialOptionImage {
+      id
+      contentUrl
+      originalContentUrl
+      legend
+      alt
+      originalUrl
+    }
+  }
+}
+
+mutation updateMaterialOptionImageItem(
+  $id: ID!
+  $dimensions: Iterable!
+  $imageName: String!
+  $size: Int!
+  $file: Upload!
+  $legend: String
+  $originalUrl: String
+) {
+  updateMaterialOptionImage(
+    input: {
+      id: $id
+      imageName: $imageName
+      dimensions: $dimensions
+      size: $size
+      file: $file
+      legend: $legend
+      originalUrl: $originalUrl
+    }
+  ) {
+    materialOptionImage {
+      id
+      contentUrl
+      originalContentUrl
+      legend
+      alt
+      originalUrl
+    }
+  }
+}
+
+mutation deleteMaterialOptionImageItem($id: ID!) {
+  deleteMaterialOptionImage(input: { id: $id }) {
+    clientMutationId
+  }
+}

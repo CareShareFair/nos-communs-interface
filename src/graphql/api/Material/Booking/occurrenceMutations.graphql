@@ -1,0 +1,71 @@
+mutation pickUpMaterialBookingOccurrence($id: ID!) {
+  pickUpMaterialBookingOccurrence(input: { id: $id }) {
+    materialBookingOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+  }
+}
+
+mutation undoPickUpMaterialBookingOccurrence($id: ID!) {
+  undoPickUpMaterialBookingOccurrence(input: { id: $id }) {
+    materialBookingOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+  }
+}
+
+mutation returnMaterialBookingOccurrence($id: ID!, $consumablesJson: String) {
+  returnMaterialBookingOccurrence(
+    input: { id: $id, consumablesJson: $consumablesJson }
+  ) {
+    materialBookingOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+  }
+}
+
+mutation cancelMaterialBookingOccurrence($id: ID!, $reason: String) {
+  cancelMaterialBookingOccurrence(input: { id: $id, reason: $reason }) {
+    materialBookingOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+  }
+}
+
+mutation restoreMaterialBookingOccurrence($id: ID!) {
+  restoreMaterialBookingOccurrence(input: { id: $id }) {
+    materialBookingOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+  }
+}

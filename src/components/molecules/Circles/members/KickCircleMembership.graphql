@@ -1,0 +1,5 @@
+mutation KickCircleMembership($id: ID!) {
+  kickCircleMembership(input: { id: $id }) {
+    clientMutationId
+  }
+}

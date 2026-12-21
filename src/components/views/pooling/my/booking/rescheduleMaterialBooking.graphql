@@ -1,0 +1,26 @@
+mutation rescheduleMaterialBooking($input: rescheduleMaterialBookingInput!) {
+  rescheduleMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      startDate
+      endDate
+      recurrenceRule
+      price
+      periods {
+        id
+        startDate
+        endDate
+        price
+        priceInEuros
+        periodType
+        quantity
+        unitPriceInCents
+        unitPriceInEuros
+        totalPriceInEuros
+        effectiveInstanceCount
+        status
+        canceledAt
+      }
+    }
+  }
+}

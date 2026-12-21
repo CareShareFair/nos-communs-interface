@@ -1,0 +1,11 @@
+fragment NetworkLogo on Network {
+  # The square mark, not `logo`. Since the white-label work, `logo` holds a horizontal lockup
+  # composed at activation — the platform's wordmark, ten pixels, the network's own mark — and
+  # every consumer of this fragment draws a circle or a rounded square. Cropping a 4:1 lockup to
+  # a square keeps its middle and throws away the very thing that identifies the network.
+  squareIcon {
+    id
+    contentUrl
+  }
+  name
+}

@@ -1,0 +1,11 @@
+query ssoIdentityProviderForEmail($email: String!) {
+  byEmailSsoLoginOption(email: $email) {
+    idpAlias
+    kind
+    displayName
+    networkSlug
+    networkName
+    networkLogoUrl
+    dedicatedDomainUrl
+  }
+}

@@ -1,0 +1,15 @@
+mutation sendBookingContractForSignatureMaterialBooking($id: ID!) {
+  sendBookingContractForSignatureMaterialBooking(input: { id: $id }) {
+    materialBooking {
+      id
+      contract {
+        id
+        signatureProvider
+        ownerSignedAt
+        borrowerSignedAt
+        signingUrl
+        signingRole
+      }
+    }
+  }
+}

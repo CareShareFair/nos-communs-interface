@@ -1,0 +1,8 @@
+fragment ProfileUserCover on User {
+  id
+  ...UserCard__User
+  gender
+  settings {
+    preferedCommunicationMode
+  }
+}

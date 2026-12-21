@@ -1,0 +1,19 @@
+fragment ChangeMembershipStatusButtonToast on User {
+  id
+  firstname
+  email
+}
+fragment ChangeMembershipStatusMembership on CircleMembership {
+  id
+  status
+  user {
+    ...ChangeMembershipStatusButtonToast
+  }
+}
+mutation ChangeMembershipStatusButton($id: ID!, $transition: String) {
+  changeStatusCircleMembership(input: { id: $id, transition: $transition }) {
+    circleMembership {
+      ...ChangeMembershipStatusMembership
+    }
+  }
+}

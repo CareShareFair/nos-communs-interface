@@ -1,0 +1,35 @@
+query getUserCircles(
+  $id: ID!
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+  $statusList: [String]
+) {
+  user(id: $id) {
+    id
+    circleMemberships(
+      first: $nbToFetch
+      after: $afterCursor
+      before: $beforeCursor
+      status_list: $statusList
+      circle_deletedAt: null
+    ) {
+      edges {
+        node {
+          ...CircleMembershipsTable__CircleMembership
+          circle {
+            ...CommunityCard_Community
+          }
+        }
+        cursor
+      }
+      pageInfo {
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+      totalCount
+    }
+  }
+}

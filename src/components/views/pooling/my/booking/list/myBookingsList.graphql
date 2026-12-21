@@ -1,0 +1,52 @@
+# The "Mes réservations" list, one view (chip) at a time: see bookingListViews.ts.
+query myBookingsList(
+  $scope: BookingScope
+  $slug: String
+  $circleSlugs: [String]
+  $search: String
+  $materialSlug: String
+  $personSlugs: [String]
+  $circleSlug: String
+  $statuses: [String]
+  $view: String
+  $overdue: Boolean
+  $periodStart: String
+  $periodEnd: String
+  $exists: [MaterialBookingFilter_exists]
+  $startDate: [MaterialBookingFilter_startDate]
+  $endDate: [MaterialBookingFilter_endDate]
+  $order: [MaterialBookingFilter_order]
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    search: $search
+    material_slug: $materialSlug
+    user_slug_list: $personSlugs
+    circle_slug: $circleSlug
+    status_list: $statuses
+    view: $view
+    overdue: $overdue
+    periodStart: $periodStart
+    periodEnd: $periodEnd
+    exists: $exists
+    startDate: $startDate
+    endDate: $endDate
+    order: $order
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    ...BookingTable__MaterialBookingCursorConnection
+    edges {
+      node {
+        ...BookingStatusActionButton__MaterialBooking
+        createdAt
+      }
+    }
+  }
+}

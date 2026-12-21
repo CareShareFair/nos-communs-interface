@@ -1,0 +1,5 @@
+mutation deleteMessage($id: ID!) {
+  deleteMessage(input: { id: $id }) {
+    clientMutationId
+  }
+}

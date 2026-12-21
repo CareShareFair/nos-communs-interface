@@ -1,0 +1,8 @@
+fragment CircleLocationForm__Circle on Circle {
+  latitude
+  longitude
+  address
+  city
+  postalCode
+  country
+}

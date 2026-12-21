@@ -1,0 +1,412 @@
+{
+    "entity": "user",
+    "search": [
+        "firstname",
+        "lastname",
+        "email"
+    ],
+    "defaultSort": [
+        {
+            "field": "createdAt",
+            "dir": "desc"
+        }
+    ],
+    "hasDemo": true,
+    "fields": [
+        {
+            "key": "firstname",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "lastname",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "email",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "masked"
+        },
+        {
+            "key": "postalCode",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "city",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "enabled",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "confirmed",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "totpEnabled",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "createdAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "lastLoginAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "termsAcceptedAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "insurancePending",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "managedMaterialsCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "bookingsAsOwnerCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "bookingsAsBorrowerCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "community",
+            "type": "text",
+            "ops": [
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": true,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible",
+            "multiValued": true
+        },
+        {
+            "key": "network",
+            "type": "text",
+            "ops": [
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": true,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible",
+            "multiValued": true
+        },
+        {
+            "key": "membershipStatus",
+            "type": "choice",
+            "ops": [
+                "in",
+                "not_in"
+            ],
+            "nullable": false,
+            "sortable": false,
+            "facetable": false,
+            "exportable": false,
+            "choices": [
+                "pending",
+                "invited",
+                "ok",
+                "rejected",
+                "left",
+                "refused",
+                "kicked",
+                "cancelled"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "communityNames",
+            "type": "text",
+            "ops": [],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "firstCommunityName",
+            "type": "text",
+            "ops": [],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "networkNames",
+            "type": "text",
+            "ops": [],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "firstNetworkName",
+            "type": "text",
+            "ops": [],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "id",
+            "type": "text",
+            "ops": [
+                "in"
+            ],
+            "nullable": false,
+            "sortable": false,
+            "facetable": false,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible"
+        }
+    ]
+}

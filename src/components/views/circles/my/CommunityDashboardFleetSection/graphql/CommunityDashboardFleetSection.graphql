@@ -1,0 +1,17 @@
+query CommunityDashboardFleetSection(
+  $maintenanceWithinDays: Int
+  $period: String!
+  $periodStart: String
+  $periodEnd: String
+) {
+  communityFleetInsights(
+    maintenanceWithinDays: $maintenanceWithinDays
+    period: $period
+    periodStart: $periodStart
+    periodEnd: $periodEnd
+  ) {
+    id
+    optionStockAlertsJson
+    maintenanceGroupsJson
+  }
+}

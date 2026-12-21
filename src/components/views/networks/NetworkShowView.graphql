@@ -1,0 +1,52 @@
+#import "../molecules/User/Network/NetworkLogo.graphql"
+#import "../molecules/User/Circle/CircleLogo.graphql"
+#import "../circles/CommunitiesMap.graphql"
+
+query NetworkShowView_Network($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    slug
+    description
+    isDemo
+    isTemplate
+    deletedAt
+    # Where the network actually answers when it has a space of its own. Null on the shared
+    # platform, and null for a space between activation and its first certificate.
+    dedicatedSpaceUrl
+    ...NetworkLogo
+    circles(first: 200, disableIndexableFilter: true) {
+      edges {
+        node {
+          ...CommunityCard_Community
+          id
+          slug
+          name
+          type
+          customTypeLabel
+          ...CircleLogo
+          ...CommunitiesMap_Community
+          parents {
+            edges {
+              node {
+                id
+                slug
+                name
+              }
+            }
+          }
+          children {
+            edges {
+              node {
+                id
+                slug
+                name
+              }
+            }
+          }
+        }
+      }
+      totalCount
+    }
+  }
+}

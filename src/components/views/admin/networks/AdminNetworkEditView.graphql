@@ -1,0 +1,397 @@
+query AdminNetworkEditView_Network($id: ID!, $disabled: Boolean) {
+  admin_itemNetwork(id: $id, disabled: $disabled) {
+    id
+    _Id
+    slug
+    name
+    description
+    deletedAt
+    squareIcon {
+      id
+      contentUrl
+    }
+    subscription {
+      id
+      seats
+    }
+  }
+}
+
+query AdminNetworkCircles(
+  $networkId: String
+  $first: Int
+  $beforeCursor: String
+  $afterCursor: String
+  $searchTerms: String
+) {
+  adminCircles(
+    networks: $networkId
+    first: $first
+    before: $beforeCursor
+    after: $afterCursor
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        name
+        description
+        logo {
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkMemberships(
+  $networkId: String
+  $first: Int
+  $beforeCursor: String
+  $afterCursor: String
+  $searchTerms: String
+) {
+  adminNetworkMemberships(
+    network: $networkId
+    first: $first
+    before: $beforeCursor
+    after: $afterCursor
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        permission
+        permissionMarking
+        status
+        user {
+          id
+          slug
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkAvailableCircles(
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+  $excludeIds: [String]
+) {
+  adminCircles(
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+    order: { name: "ASC" }
+    excludeIds: $excludeIds
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        name
+        description
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkAvailableUsers(
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+  $excludeIds: [String]
+) {
+  adminUsers(
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+    excludeIds: $excludeIds
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        email
+        avatar {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkEditView_Circles(
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+  $excludeIds: [String]
+) {
+  adminCircles(
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+    order: { name: "ASC" }
+    excludeIds: $excludeIds
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        name
+        description
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkEditView_Users(
+  $first: Int
+  $after: String
+  $before: String
+  $searchTerms: String
+  $excludeIds: [String]
+) {
+  adminUsers(
+    first: $first
+    after: $after
+    before: $before
+    searchTerms: $searchTerms
+    excludeIds: $excludeIds
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        email
+        avatar {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkEditView_Memberships(
+  $networkId: String
+  $first: Int
+  $beforeCursor: String
+  $afterCursor: String
+  $searchTerms: String
+) {
+  adminNetworkMemberships(
+    network: $networkId
+    first: $first
+    before: $beforeCursor
+    after: $afterCursor
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        permission
+        permissionMarking
+        status
+        user {
+          id
+          slug
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkEditView_SelectedCircles(
+  $networkId: String
+  $first: Int
+  $beforeCursor: String
+  $afterCursor: String
+  $searchTerms: String
+) {
+  adminCircles(
+    networks: $networkId
+    first: $first
+    before: $beforeCursor
+    after: $afterCursor
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        slug
+        name
+        description
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query AdminNetworkEditView_SelectedMemberships(
+  $networkId: String
+  $first: Int
+  $beforeCursor: String
+  $afterCursor: String
+  $searchTerms: String
+) {
+  adminNetworkMemberships(
+    network: $networkId
+    first: $first
+    before: $beforeCursor
+    after: $afterCursor
+    searchTerms: $searchTerms
+  ) {
+    totalCount
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    edges {
+      node {
+        id
+        permission
+        permissionMarking
+        status
+        user {
+          id
+          slug
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation AdminNetworkEditView_Update($input: updateNetworkInput!) {
+  updateNetwork(input: $input) {
+    network {
+      id
+      name
+      slug
+      description
+      updatedAt
+      networkMemberships {
+        edges {
+          node {
+            id
+            user {
+              id
+              slug
+            }
+            permission
+            permissionMarking
+            status
+          }
+        }
+      }
+    }
+  }
+}

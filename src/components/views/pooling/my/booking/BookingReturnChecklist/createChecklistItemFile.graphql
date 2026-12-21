@@ -1,0 +1,12 @@
+mutation createChecklistItemFile($checklistItem: String!, $file: Upload!) {
+  createMaterialBookingChecklistItemFile(
+    input: { checklistItem: $checklistItem, file: $file }
+  ) {
+    materialBookingChecklistItemFile {
+      id
+      contentUrl
+      mime
+      originalName
+    }
+  }
+}

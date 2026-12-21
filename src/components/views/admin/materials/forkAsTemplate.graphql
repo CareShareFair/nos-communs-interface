@@ -1,0 +1,10 @@
+mutation ForkAsTemplateMaterial($id: ID!) {
+  forkAsTemplateMaterial(input: { id: $id }) {
+    clientMutationId
+    material {
+      id
+      slug
+      name
+    }
+  }
+}

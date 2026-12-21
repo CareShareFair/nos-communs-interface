@@ -1,0 +1,33 @@
+mutation createNetworkProConnectProvider(
+  $input: createNetworkProConnectProviderInput!
+) {
+  createNetworkProConnectProvider(input: $input) {
+    networkProConnectProvider {
+      id
+      enabled
+      emailDomains
+    }
+  }
+}
+
+mutation updateNetworkProConnectProvider(
+  $input: updateNetworkProConnectProviderInput!
+) {
+  updateNetworkProConnectProvider(input: $input) {
+    networkProConnectProvider {
+      id
+      enabled
+      emailDomains
+    }
+  }
+}
+
+mutation deleteNetworkProConnectProvider(
+  $input: deleteNetworkProConnectProviderInput!
+) {
+  deleteNetworkProConnectProvider(input: $input) {
+    networkProConnectProvider {
+      id
+    }
+  }
+}

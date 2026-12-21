@@ -1,0 +1,21 @@
+#import "../territory/NetworkTerritoryFragment.graphql"
+
+query NetworkOrganizationKindSection($id: ID!) {
+  network(id: $id) {
+    id
+    organizationKind
+    ...NetworkTerritory_Network
+  }
+}
+
+mutation UpdateNetworkOrganizationKind(
+  $input: updateOrganizationKindNetworkInput!
+) {
+  updateOrganizationKindNetwork(input: $input) {
+    network {
+      id
+      organizationKind
+      ...NetworkTerritory_Network
+    }
+  }
+}

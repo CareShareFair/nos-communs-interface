@@ -1,0 +1,9 @@
+fragment MyProfileLocationForm_User on User {
+  id
+  latitude
+  longitude
+  streetAddress
+  city
+  postalCode
+  country
+}

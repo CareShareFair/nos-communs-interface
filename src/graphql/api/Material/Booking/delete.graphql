@@ -1,0 +1,5 @@
+mutation deleteMaterialBooking($id: ID!) {
+  deleteMaterialBooking(input: { id: $id }) {
+    clientMutationId
+  }
+}

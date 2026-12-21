@@ -1,0 +1,86 @@
+# Sharing panel data — see back/src/Pooling/ApiResource/MaterialSharing*.php.
+# Payloads are JSON strings (repo convention for nested structures, like
+# communitiesTree / itemsJson); parsing lives in sharingTypes.ts.
+
+query SharingPanel_Scope($materialId: ID, $ownerCircleIris: [String!]) {
+  materialSharingScope(
+    materialId: $materialId
+    ownerCircleIris: $ownerCircleIris
+  ) {
+    id
+    summaryJson
+  }
+}
+
+query SharingPanel_CandidatesPage(
+  $materialId: ID
+  $ownerCircleIris: [String!]
+  $networkId: String
+  $withoutNetwork: Boolean
+  $searchTerms: String
+  $offset: Int
+  $limit: Int
+) {
+  materialSharingCandidatesPage(
+    materialId: $materialId
+    ownerCircleIris: $ownerCircleIris
+    networkId: $networkId
+    withoutNetwork: $withoutNetwork
+    searchTerms: $searchTerms
+    offset: $offset
+    limit: $limit
+  ) {
+    id
+    nodesJson
+    totalRoots
+    offset
+    hasMore
+  }
+}
+
+query SharingPanel_CandidateIris(
+  $materialId: ID
+  $ownerCircleIris: [String!]
+  $networkId: String
+  $withoutNetwork: Boolean
+  $searchTerms: String
+) {
+  materialSharingCandidateIris(
+    materialId: $materialId
+    ownerCircleIris: $ownerCircleIris
+    networkId: $networkId
+    withoutNetwork: $withoutNetwork
+    searchTerms: $searchTerms
+  ) {
+    id
+    irisJson
+    totalCount
+  }
+}
+
+# Enriches the "enabled" filter view (rendered from the client store, which
+# only holds iri/slug/name) with logos and network memberships.
+query SharingPanel_EnabledCircles($onlyIds: [String]) {
+  circles(onlyIds: $onlyIds, disableIndexableFilter: true, first: 1000) {
+    edges {
+      node {
+        id
+        slug
+        name
+        logo {
+          id
+          contentUrl
+        }
+        networks(first: 100) {
+          edges {
+            node {
+              id
+              slug
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}

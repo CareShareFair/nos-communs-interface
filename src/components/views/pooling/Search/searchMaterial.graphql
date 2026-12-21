@@ -1,0 +1,57 @@
+fragment SearchMaterial on Material {
+  ...MaterialCard__Material
+}
+
+query searchMaterials(
+  $searchTerms: String!
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+  $categoryIds: [String]
+  $startDate: String
+  $endDate: String
+) {
+  searchMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    searchTerms: $searchTerms
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+    categoryIds: $categoryIds
+    startDate: $startDate
+    endDate: $endDate
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...SearchMaterial
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+
+  materialSearchAlerts(name: $searchTerms) {
+    edges {
+      node {
+        ...SearchAlert
+      }
+    }
+  }
+}
+
+query SearchMaterialCategories {
+  materialCategories {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+}

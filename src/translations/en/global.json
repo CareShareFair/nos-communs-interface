@@ -1,0 +1,107 @@
+{
+  "phone": {
+    "countryCode": "Country calling code",
+    "number": "Phone number"
+  },
+  "add": "Add",
+  "archive": "Archive",
+  "unarchive": "Restore",
+  "back": "Back",
+  "calendar": {
+    "firstDay": 0,
+    "list": "List",
+    "month": "Month"
+  },
+  "cancel": "Cancel",
+  "caution": "Caution",
+  "close": "Close",
+  "clipboard": {
+    "copied": "Copied",
+    "copy": "Copy"
+  },
+  "collapse": "Collapse",
+  "continue": "Continue",
+  "create": "Create",
+  "credit": {
+    "author": "Photo credit [{{author}}]({{link}})",
+    "origin": "from [{{origin}}]({{link}})"
+  },
+  "dateWithTimeFormat": "P 'at' h:mm",
+  "delete": "Delete",
+  "deselectAll": "Deselect all",
+  "distance": "{{count}}{{unit}}",
+  "edit": "Edit",
+  "error": "An error occurred",
+  "errors": {
+    "404": "Page not found"
+  },
+  "filters": "Filters",
+  "finish": "Done",
+  "form": {
+    "dropzoneImage": {
+      "description": "or click to browse",
+      "label": "Drag your images here"
+    },
+    "uploadImage": "Upload an image"
+  },
+  "goToSomething": "Go to \"{{something}}\"",
+  "keyboard": {
+    "ctrl": "Ctrl",
+    "shift": "Shift",
+    "space": "Space",
+    "enter": "Enter",
+    "escape": "Esc"
+  },
+  "language": "Language",
+  "loading": "Loading",
+  "loadMore": "Load more",
+  "new": "New",
+  "next": "Next",
+  "next_step": "Next step",
+  "noResult": "No result",
+  "noItemsFound": "No items found",
+  "ok": "Ok",
+  "please": {
+    "login": "To continue, please log in or register"
+  },
+  "preview": "Preview",
+  "progress": "Progress: {{completed}} / {{total}}",
+  "previous": "Previous",
+  "previous_step": "Previous step",
+  "itemsPerPage": "Items per page",
+  "multiSelect": {
+    "collapsedMore": "+ {{count}} more",
+    "collapseTags": "Show less"
+  },
+  "save": "Save",
+  "see": "See",
+  "show_less": "Show less",
+  "show_more_count": "+ {{count}} more",
+  "select": "Select",
+  "selectAll": "Select all",
+  "selected_one": "{{count}} selected",
+  "selected_other": "{{count}} selected",
+  "send": "Send",
+  "soon": "Soon",
+  "start": "Start",
+  "startFreeTrial": "Start free trial",
+  "stepXonY": "Step {{x}} of {{y}}",
+  "table": {
+    "selectAllRows": "Select all rows",
+    "selectRow": "Select row",
+    "sort": {
+      "ascending": "Sort ascending",
+      "clear": "Clear sorting",
+      "descending": "Sort descending"
+    }
+  },
+  "typeToSearch": "Type to search",
+  "viewMode": {
+    "cards": "Cards",
+    "table": "Table",
+    "map": "Map",
+    "graph": "Graph"
+  },
+  "confirm": "Confirm",
+  "reset": "Reset"
+}

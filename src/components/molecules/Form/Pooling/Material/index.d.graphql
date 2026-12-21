@@ -1,0 +1,227 @@
+#import "./InstancesMaterialForm/variants/MaterialVariants.graphql"
+#import "./PeriodConfig/MaterialPeriodConfigForm.graphql"
+#import "./WorkflowsMaterialForm/WorkflowsMaterialForm.graphql"
+
+fragment InformationMaterialForm__Material on Material {
+  id
+  slug
+  name
+  instanceManagementEnabled
+  stockOnlyMode
+  brand
+  model
+  reference
+  description
+  category {
+    id
+  }
+  categories(first: 100) {
+    edges {
+      node {
+        id
+      }
+    }
+  }
+}
+
+fragment ImagesMaterialForm__Material on Material {
+  id
+  slug
+  ...MaterialVariants__Material
+  # Nos Communs (lot C2) : rechargé après la suppression d'une photo ; les cartes lisent la
+  # photo de couverture, à garder à jour.
+  coverImage {
+    id
+    contentUrl
+    # Nos Communs (miniatures) : petite version pour les cartes.
+    thumbnailContentUrl
+    legend
+    originalUrl
+  }
+  images {
+    edges {
+      node {
+        id
+        position
+        variantValues {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+        contentUrl
+        originalContentUrl
+        legend
+        alt
+        originalUrl
+      }
+    }
+  }
+  attachments {
+    edges {
+      node {
+        id
+        document {
+          id
+          contentUrl
+          originalName
+          mime
+          size
+        }
+      }
+    }
+  }
+}
+
+fragment InstancesMaterialForm__Material on Material {
+  id
+  slug
+  instances(first: 500) {
+    totalCount
+    edges {
+      node {
+        id
+        deletable
+        bookingUsageCount
+        status
+        address
+        city
+        postalCode
+        country
+        countryCode
+        location
+        preciseLocation
+        latitude
+        longitude
+        serialNumber
+        purchasePriceInCents
+        acquiredAt
+        variantValues {
+          edges {
+            node {
+              id
+              label
+              axis {
+                id
+                name
+              }
+            }
+          }
+        }
+        maintenance {
+          id
+          condition
+          lastTechnicalCheck
+          nextScheduledCheck
+          notes
+        }
+      }
+    }
+  }
+}
+
+fragment MaterialConditionForm__Material on Material {
+  price
+  requireValidInsurance
+  # Nos Communs : « Mettre en vitrine publique » (chantier 5 du lot 1).
+  showcase
+  # Nos Communs : « Partage », « Don » ou « Vente » (chantier 6 du lot 1).
+  listingType
+  indicativePriceInCents
+  bookingDocumentKindOverride
+  securityDepositInCents
+  # The save payload is rebuilt from this collection: a truncated page would
+  # silently delete the pricings beyond it (default page size is 30).
+  pricings(first: 1000) {
+    edges {
+      node {
+        ...MaterialPricing
+      }
+    }
+  }
+  mainOwnership {
+    id
+    ownerLabel
+    ownerIRI
+  }
+  mainOwnershipCircle {
+    id
+    slug
+    bookingDocumentMode
+  }
+  ownerships {
+    id
+    ownerIRI
+    ownerLabel
+  }
+  mainOwner {
+    ...MaterialConditionForm_CirclePriceItem__User
+  }
+  userLists(first: 1000) {
+    edges {
+      node {
+        id
+        name
+      }
+    }
+  }
+  ...MaterialPeriodConfigForm__Material
+}
+
+fragment MaterialConditionForm_CirclePriceItem__User on User {
+  settings {
+    currencySymbol
+  }
+  circleMemberships {
+    edges {
+      node {
+        id
+        circle {
+          id
+          name
+          networks(first: 1) {
+            edges {
+              node {
+                subscription {
+                  id
+                  plan {
+                    id
+                    slug
+                    name
+                    features {
+                      name
+                      description
+                    }
+                  }
+                  active
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment MaterialConditionForm_CirclePriceItem__Circle on Circle {
+  id
+  name
+  children {
+    edges {
+      node {
+        id
+        name
+        children {
+          edges {
+            node {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}

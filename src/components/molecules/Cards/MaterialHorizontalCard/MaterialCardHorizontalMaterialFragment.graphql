@@ -1,0 +1,7 @@
+fragment MaterialHorizontalCard__Material on Material {
+  ...MaterialCard__Material
+  mainOwner {
+    ...Blaze__User
+    streetAddress
+  }
+}

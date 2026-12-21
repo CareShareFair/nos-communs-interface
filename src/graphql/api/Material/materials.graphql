@@ -1,0 +1,59 @@
+query materials(
+  $searchTerms: String
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+) {
+  materials(
+    first: $nbToFetch
+    after: $afterCursor
+    before: $beforeCursor
+    name: $searchTerms
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        id
+        name
+        slug
+        model
+        brand
+        mainOwner {
+          slug
+          firstname
+          lastname
+          fullname
+          city
+          avatar {
+            id
+            contentUrl
+          }
+        }
+        reference
+        createdAt
+        updatedAt
+        images {
+          edges {
+            node {
+              id
+              imageName
+              size
+              contentUrl
+              legend
+              originalUrl
+            }
+          }
+        }
+        bestPriceForUser
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}

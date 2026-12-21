@@ -1,0 +1,42 @@
+export const DividersIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    viewBox="0 0 374 192"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <title>Dividers</title>
+    <rect width="374" height="192" fill="var(--chakra-colors-bg-muted)"></rect>
+    <line
+      x1="51"
+      y1="95.5"
+      x2="132"
+      y2="95.5"
+      stroke="var(--chakra-colors-color-palette-solid)"
+    ></line>
+    <rect
+      x="146"
+      y="82"
+      width="82"
+      height="28"
+      rx="3"
+      fill="var(--chakra-colors-bg-emphasized)"
+    ></rect>
+    <rect
+      opacity="0.3"
+      x="175"
+      y="94.2654"
+      width="24.3894"
+      height="3.46944"
+      rx="0.752511"
+      fill="var(--chakra-colors-color-palette-solid)"
+    ></rect>
+    <line
+      x1="242"
+      y1="95.5"
+      x2="323"
+      y2="95.5"
+      stroke="var(--chakra-colors-color-palette-solid)"
+    ></line>
+  </svg>
+)

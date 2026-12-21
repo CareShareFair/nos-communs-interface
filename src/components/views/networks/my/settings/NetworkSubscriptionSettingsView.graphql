@@ -1,0 +1,36 @@
+query networkSubscriptionSettingsView($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    slug
+    organizationKind
+    circles(disableIndexableFilter: true) {
+      edges {
+        node {
+          id
+        }
+      }
+    }
+    subscription {
+      id
+      price
+      seats
+      status
+      startDate
+      endDate
+      billingFrequency
+      nextBillingDate
+      nextAmountCents
+      nextAmountCurrency
+      paymentMethod
+      paymentMethodLabel
+      syncedAt
+      portalAvailable
+      plan {
+        id
+        name
+        slug
+      }
+    }
+  }
+}

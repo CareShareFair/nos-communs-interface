@@ -1,0 +1,9 @@
+<svg viewBox="0 0 374 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Header Icon</title>
+<rect width="374" height="192" fill="var(--chakra-colors-bg-muted)"></rect>
+<rect x="45" y="62" width="122" height="29" fill="var(--chakra-colors-bg-emphasized)"></rect>
+<rect x="45" y="108" width="172" height="6" rx="1" fill="var(--chakra-colors-bg-emphasized)"></rect>
+<rect x="45" y="123" width="172" height="6" rx="1" fill="var(--chakra-colors-bg-emphasized)"></rect>
+<rect x="248" y="62" width="81" height="32" rx="4" fill="var(--chakra-colors-color-palette-solid)"></rect>
+<rect x="272" y="75" width="33" height="6" rx="1" fill="var(--chakra-colors-bg-panel)"></rect>
+</svg>

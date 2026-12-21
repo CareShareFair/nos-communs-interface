@@ -1,0 +1,26 @@
+query CommunityDashboardBookingsSection(
+  $period: String!
+  $periodStart: String
+  $periodEnd: String
+  $first: Int
+  $last: Int
+  $afterCursor: String
+  $beforeCursor: String
+  $scope: BookingScope
+  $statusList: [String]
+) {
+  materialBookings(
+    period: $period
+    periodStart: $periodStart
+    periodEnd: $periodEnd
+    order: { startDate: "asc" }
+    first: $first
+    last: $last
+    after: $afterCursor
+    before: $beforeCursor
+    scope: $scope
+    status_list: $statusList
+  ) {
+    ...BookingTable__MaterialBookingCursorConnection
+  }
+}

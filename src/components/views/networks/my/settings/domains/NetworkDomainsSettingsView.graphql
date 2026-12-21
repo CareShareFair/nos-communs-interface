@@ -1,0 +1,62 @@
+query networkDomainsSettingsView($id: ID!, $networkIri: ID!) {
+  network(id: $id) {
+    id
+    slug
+    isolated
+    hasIsolatedSpaceFeature
+    # Not read on this screen: fetched so that the refetch after a domain is claimed or deleted
+    # puts the address back into the cache the mutation cleared it from.
+    dedicatedSpaceUrl
+  }
+  networkDomains(network: $networkIri) {
+    id
+    host
+    apiHost
+    status
+    errorReason
+    verificationToken
+    challengeRecordName
+    cnameTarget
+  }
+}
+
+mutation claimNetworkDomain($network: ID!, $host: String!) {
+  createNetworkDomain(input: { network: $network, host: $host }) {
+    networkDomain {
+      id
+      host
+      status
+    }
+  }
+}
+
+mutation deleteNetworkDomain($id: ID!) {
+  deleteNetworkDomain(input: { id: $id }) {
+    networkDomain {
+      id
+    }
+  }
+}
+
+mutation activateDedicatedSpace($id: ID!, $confirmation: String!) {
+  activateDedicatedSpaceNetwork(
+    input: { id: $id, confirmation: $confirmation }
+  ) {
+    network {
+      id
+      isolated
+      dedicatedSpaceUrl
+    }
+  }
+}
+
+mutation deactivateDedicatedSpace($id: ID!, $confirmation: String!) {
+  deactivateDedicatedSpaceNetwork(
+    input: { id: $id, confirmation: $confirmation }
+  ) {
+    network {
+      id
+      isolated
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Build context exclusions: what is listed here is not sent to the Docker daemon,
+# nor copied into an image by a `COPY ./ ./`. Without this file a local
+# `node_modules` (~1.6 GB) travels with every build, only to be replaced by the
+# image's own `pnpm install`.
+
+# Dependencies and build output — regenerated inside the image
+node_modules
+.next
+.pnpm-store
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# NOTE: `.env` is deliberately NOT excluded: `next build` inlines the
+# NEXT_PUBLIC_* values at build time.
+
+# History and CI
+.git
+.gitlab-ci.yml
+
+# Test and report artefacts
+coverage
+playwright-report
+test-results
+storybook-static
+e2e
+tests
+
+# Editor / OS noise
+.claude
+*.log
+.DS_Store

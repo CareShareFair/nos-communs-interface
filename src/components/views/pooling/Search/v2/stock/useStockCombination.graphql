@@ -1,0 +1,51 @@
+# How to gather the quantity looked for from one or several lenders (US-26, COM-278), for the
+# stock need banner and the combination dialog (US-27, COM-279). `combinationJson` is read by
+# `stockCombination.ts`. Same criteria as `searchMaterialsV2`, without the page and the sort.
+query SearchStockCombination(
+  $searchTerms: String
+  $circleSlugs: [String]
+  $categoryIds: [String]
+  $networkIds: [String]
+  $freeOnly: Boolean
+  $maxDailyCents: Int
+  $withoutDeposit: Boolean
+  $withPhotos: Boolean
+  $publishedSince: String
+  $excludeMine: Boolean
+  $coManagedOnly: Boolean
+  $lentToCommunities: Boolean
+  $lentToMembers: Boolean
+  $center: String
+  $aroundCircleSlug: String
+  $radiusKm: Int
+  $bbox: String
+  $quantity: Int
+  $startDate: String
+  $endDate: String
+) {
+  materialStockCombination(
+    searchTerms: $searchTerms
+    circleSlugs: $circleSlugs
+    categoryIds: $categoryIds
+    networkIds: $networkIds
+    freeOnly: $freeOnly
+    maxDailyCents: $maxDailyCents
+    withoutDeposit: $withoutDeposit
+    withPhotos: $withPhotos
+    publishedSince: $publishedSince
+    excludeMine: $excludeMine
+    coManagedOnly: $coManagedOnly
+    lentToCommunities: $lentToCommunities
+    lentToMembers: $lentToMembers
+    center: $center
+    aroundCircleSlug: $aroundCircleSlug
+    radiusKm: $radiusKm
+    bbox: $bbox
+    quantity: $quantity
+    startDate: $startDate
+    endDate: $endDate
+  ) {
+    id
+    combinationJson
+  }
+}

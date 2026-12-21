@@ -1,0 +1,85 @@
+query myBookingCalendarTab($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    startDate
+    endDate
+    recurrenceRule
+    price
+    occurrences {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+    periods {
+      id
+      startDate
+      endDate
+      price
+      priceInEuros
+      periodType
+      quantity
+      unitPriceInCents
+      unitPriceInEuros
+      totalPriceInEuros
+      effectiveInstanceCount
+      status
+      canceledAt
+      canceledReason
+      canceledBySide
+      canceledBy {
+        id
+        fullname
+      }
+    }
+    requestedQuantity
+    bookingOptions(first: 50) {
+      edges {
+        node {
+          quantity
+          materialOption {
+            id
+          }
+        }
+      }
+    }
+    material {
+      id
+      mainOwnershipCircle {
+        id
+        recurringBookingFeature
+      }
+      pricings(first: 1000) {
+        edges {
+          node {
+            defaultPeriodType
+            dayAmplitudeStartHour
+            dayAmplitudeEndHour
+            pricingConfigs {
+              edges {
+                node {
+                  periodType
+                  enabled
+                }
+              }
+            }
+          }
+        }
+      }
+      bookings(status_list: ["pending", "counter_proposal", "confirmed"]) {
+        edges {
+          node {
+            id
+            periods {
+              startDate
+              endDate
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+mutation deleteChecklistItemFile($id: ID!) {
+  deleteMaterialBookingChecklistItemFile(input: { id: $id }) {
+    clientMutationId
+  }
+}

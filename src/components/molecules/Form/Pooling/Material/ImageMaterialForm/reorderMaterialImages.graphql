@@ -1,0 +1,24 @@
+mutation reorderMaterialImages($id: ID!, $imageIds: [ID!]!) {
+  reorderImagesMaterial(input: { id: $id, imageIds: $imageIds }) {
+    material {
+      id
+      # Nos Communs (lot C2) : les cartes lisent la photo de couverture, à garder à jour.
+      coverImage {
+        id
+        contentUrl
+        # Nos Communs (miniatures) : petite version pour les cartes.
+        thumbnailContentUrl
+        legend
+        originalUrl
+      }
+      images {
+        edges {
+          node {
+            id
+            position
+          }
+        }
+      }
+    }
+  }
+}

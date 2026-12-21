@@ -1,0 +1,48 @@
+fragment MaterialTable_Material on Material {
+  ...MaterialContextualButton
+  brand
+  model
+  preciseLocation
+  mainOwnershipUser {
+    id
+    slug
+    firstname
+    lastname
+    fullname
+  }
+  mainOwnershipCircle {
+    id
+    slug
+    name
+  }
+  images {
+    edges {
+      node {
+        id
+        imageName
+        size
+        contentUrl
+        legend
+        originalUrl
+      }
+    }
+  }
+}
+
+mutation pauseMaterial($id: ID!) {
+  changeStatusMaterial(input: { id: $id, transition: "pause" }) {
+    material {
+      id
+      status
+    }
+  }
+}
+
+mutation publishMaterial($id: ID!) {
+  changeStatusMaterial(input: { id: $id, transition: "publish" }) {
+    material {
+      id
+      status
+    }
+  }
+}

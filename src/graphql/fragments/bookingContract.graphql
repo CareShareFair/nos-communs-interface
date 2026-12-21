@@ -1,0 +1,39 @@
+# Contract fields read by the booking documents tab; shared so every query
+# that refreshes the contract keeps the same cache shape.
+fragment BookingContract__Document on MaterialBookingContract {
+  id
+  generationStatus
+  generationError
+  generatedAt
+  documentSource
+  pdfDocument {
+    id
+    contentUrl
+    mime
+    originalName
+  }
+  pdfPageCount
+  signatureProvider
+  ownerSignedAt
+  borrowerSignedAt
+  ownerAlreadySigned
+  borrowerAlreadySigned
+  sentForSignature
+  isReport
+  termsChangedAt
+  signingUrl
+  signingRole
+  ownerSignatoryName
+  ownerSignatoryNames
+  documentTerm
+  borrowerSignatoryName
+  recipientSignatures
+  signatureFieldLayout
+  suggestedSignatureFieldLayout
+  signedPdfDocument {
+    id
+    contentUrl
+    mime
+    originalName
+  }
+}

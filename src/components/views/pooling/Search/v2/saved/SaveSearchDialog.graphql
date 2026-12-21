@@ -1,0 +1,19 @@
+mutation CreateSavedSearch(
+  $name: String!
+  $criteriaJson: String!
+  $contextIri: String
+  $alertEnabled: Boolean!
+) {
+  createMaterialSearchAlert(
+    input: {
+      name: $name
+      criteriaJson: $criteriaJson
+      contextIri: $contextIri
+      alertEnabled: $alertEnabled
+    }
+  ) {
+    materialSearchAlert {
+      ...SearchAlert
+    }
+  }
+}

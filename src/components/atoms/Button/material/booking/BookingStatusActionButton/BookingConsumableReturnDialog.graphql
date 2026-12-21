@@ -1,0 +1,13 @@
+mutation returnWithConsumablesMaterialBooking(
+  $id: ID!
+  $consumablesJson: String
+) {
+  returnWithConsumablesMaterialBooking(
+    input: { id: $id, consumablesJson: $consumablesJson }
+  ) {
+    materialBooking {
+      id
+      status
+    }
+  }
+}

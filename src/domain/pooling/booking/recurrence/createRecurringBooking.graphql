@@ -1,0 +1,49 @@
+mutation CreateRecurringBooking(
+  $materialId: String!
+  $startDate: String!
+  $endDate: String!
+  $quantity: Int
+  $recurrenceIntervalUnit: String!
+  $recurrenceIntervalValue: Int!
+  $recurrenceMonthlyMode: String
+  $recurrenceNthWeekdayPosition: Int
+  $recurrenceNthWeekdayDay: Int
+  $until: String
+  $occurrenceCount: Int
+  $recurrenceWeekdays: [String]
+  $occurrenceOverrides: String
+  $selectedOptionsJson: String
+  $variantLines: [RawInputObject]
+  $ownerNote: String
+) {
+  createRecurringBookingResult(
+    input: {
+      materialId: $materialId
+      startDate: $startDate
+      endDate: $endDate
+      quantity: $quantity
+      recurrenceIntervalUnit: $recurrenceIntervalUnit
+      recurrenceIntervalValue: $recurrenceIntervalValue
+      recurrenceMonthlyMode: $recurrenceMonthlyMode
+      recurrenceNthWeekdayPosition: $recurrenceNthWeekdayPosition
+      recurrenceNthWeekdayDay: $recurrenceNthWeekdayDay
+      until: $until
+      occurrenceCount: $occurrenceCount
+      recurrenceWeekdays: $recurrenceWeekdays
+      occurrenceOverrides: $occurrenceOverrides
+      selectedOptionsJson: $selectedOptionsJson
+      variantLines: $variantLines
+      ownerNote: $ownerNote
+    }
+  ) {
+    recurringBookingResult {
+      id
+      groupId
+      status
+      bookedCount
+      skippedCount
+      bookedSlots
+      skippedSlots
+    }
+  }
+}

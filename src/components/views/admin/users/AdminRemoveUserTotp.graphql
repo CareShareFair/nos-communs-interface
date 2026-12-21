@@ -1,0 +1,21 @@
+fragment AdminRemoveUserTotp_User on User {
+  id
+  totpEnabled
+  fullname
+  firstname
+  lastname
+  email
+  gender
+  avatar {
+    id
+    contentUrl
+  }
+}
+
+mutation AdminRemoveUserTotp($id: ID!) {
+  removeTotpUser(input: { id: $id }) {
+    user {
+      ...AdminRemoveUserTotp_User
+    }
+  }
+}

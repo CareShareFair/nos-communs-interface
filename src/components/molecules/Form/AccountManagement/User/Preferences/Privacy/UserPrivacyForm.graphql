@@ -1,0 +1,8 @@
+fragment UserPrivacyForm__User on User {
+  id
+  settings {
+    id
+    useAbbreviatedName
+    preferedCommunicationMode
+  }
+}

@@ -1,0 +1,18 @@
+.eslintignore
+build
+node_modules
+dist
+playwright-report
+test-results
+storybook-static
+coverage
+public
+src/graphql/api/generated.ts
+src/components/library
+# Byte-for-byte copy of a file of the back repository: see the README next to it.
+src/components/admin/list/core/__fixtures__/list-spec-v1.json
+src/components/admin/list/core/__fixtures__/list-definition-user.json
+src/components/admin/list/core/__fixtures__/list-definition-network.json
+src/components/admin/list/core/__fixtures__/list-definition-community.json
+src/components/admin/list/core/__fixtures__/list-definition-booking.json
+src/components/admin/list/core/__fixtures__/list-definition-material.json

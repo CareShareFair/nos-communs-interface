@@ -1,0 +1,9 @@
+query FeaturedCommunities($first: Int, $searchTerms: String!) {
+  circles(first: $first, searchTerms: $searchTerms, order: { name: "asc" }) {
+    edges {
+      node {
+        ...CommunityCard_Community
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+query HomeLastMaterials($first: Int!) {
+  materials(first: $first, order: [{ createdAt: "desc" }]) {
+    edges {
+      node {
+        ...MaterialCard__Material
+        description
+      }
+    }
+  }
+}

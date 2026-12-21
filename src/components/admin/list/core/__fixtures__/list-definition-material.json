@@ -1,0 +1,354 @@
+{
+    "entity": "material",
+    "search": [
+        "name",
+        "brand",
+        "model",
+        "reference"
+    ],
+    "defaultSort": [
+        {
+            "field": "createdAt",
+            "dir": "desc"
+        }
+    ],
+    "hasDemo": true,
+    "fields": [
+        {
+            "key": "name",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "slug",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "brand",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "model",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "reference",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "description",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "status",
+            "type": "choice",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "draft",
+                "published",
+                "paused"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "isTemplate",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "category",
+            "type": "text",
+            "ops": [
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": true,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible",
+            "multiValued": true
+        },
+        {
+            "key": "ownerCommunity",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "ownerName",
+            "type": "text",
+            "ops": [
+                "contains",
+                "not_contains",
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "network",
+            "type": "text",
+            "ops": [
+                "in",
+                "not_in",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": false,
+            "facetable": true,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible",
+            "multiValued": true
+        },
+        {
+            "key": "createdAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "updatedAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than",
+                "is_empty",
+                "is_not_empty"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "hasPhoto",
+            "type": "bool",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": true,
+            "exportable": true,
+            "choices": [
+                "false",
+                "true"
+            ],
+            "sensitivity": "visible"
+        },
+        {
+            "key": "bookingsCount",
+            "type": "number",
+            "ops": [
+                "in",
+                "not_in",
+                "eq",
+                "neq"
+            ],
+            "nullable": false,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "lastBookedAt",
+            "type": "date",
+            "ops": [
+                "before",
+                "after",
+                "between",
+                "last",
+                "older_than"
+            ],
+            "nullable": true,
+            "sortable": true,
+            "facetable": false,
+            "exportable": true,
+            "choices": null,
+            "sensitivity": "visible"
+        },
+        {
+            "key": "id",
+            "type": "text",
+            "ops": [
+                "in"
+            ],
+            "nullable": false,
+            "sortable": false,
+            "facetable": false,
+            "exportable": false,
+            "choices": null,
+            "sensitivity": "visible"
+        }
+    ]
+}

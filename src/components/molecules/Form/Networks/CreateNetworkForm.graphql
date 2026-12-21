@@ -1,0 +1,9 @@
+mutation CreateNetwork($input: createNetworkInput!) {
+  createNetwork(input: $input) {
+    network {
+      id
+      name
+      slug
+    }
+  }
+}

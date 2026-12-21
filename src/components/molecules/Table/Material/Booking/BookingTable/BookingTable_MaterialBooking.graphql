@@ -1,0 +1,128 @@
+fragment BookingTable__MaterialBooking on MaterialBooking {
+  id
+  price
+  slug
+  status
+  requestedQuantity
+  user {
+    id
+    slug
+    firstname
+    lastname
+    fullname
+    avatar {
+      id
+      contentUrl
+    }
+    gender
+  }
+  circle {
+    id
+    name
+    slug
+    logo {
+      id
+      contentUrl
+    }
+    insuranceCertificateDocument {
+      id
+      validatedAt
+      expiresAt
+    }
+  }
+  material {
+    id
+    name
+    slug
+    # Nos Communs : prêt, don ou vente (libellés « Clôturer le prêt / la vente / le don »).
+    listingType
+    images {
+      edges {
+        node {
+          id
+          contentUrl
+          legend
+          originalUrl
+        }
+      }
+    }
+    mainOwnership {
+      ownerIRI
+    }
+    mainOwner {
+      id
+      slug
+      firstname
+      lastname
+      fullname
+      avatar {
+        id
+        contentUrl
+      }
+      gender
+    }
+    mainOwnershipCircle {
+      id
+      slug
+      name
+      logo {
+        id
+        contentUrl
+      }
+      insuranceCertificateDocument {
+        id
+        validatedAt
+        expiresAt
+      }
+    }
+  }
+  startDate
+  endDate
+  recurrenceRule
+  currentOccurrence {
+    id
+    position
+    startDate
+    endDate
+    status
+    pickedUpAt
+    returnedAt
+  }
+  occurrences {
+    id
+    position
+    startDate
+    endDate
+    status
+    pickedUpAt
+    returnedAt
+  }
+  periods {
+    id
+    startDate
+    endDate
+    price
+  }
+}
+
+fragment BookingTable__DatePeriod on MaterialBookingDatePeriod {
+  id
+  startDate
+  endDate
+  price
+}
+
+fragment BookingTable__MaterialBookingCursorConnection on MaterialBookingCursorConnection {
+  edges {
+    node {
+      ...BookingTable__MaterialBooking
+    }
+  }
+  pageInfo {
+    startCursor
+    endCursor
+    hasNextPage
+    hasPreviousPage
+  }
+  totalCount
+}

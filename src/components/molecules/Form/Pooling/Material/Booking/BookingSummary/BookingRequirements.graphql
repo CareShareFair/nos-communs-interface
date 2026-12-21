@@ -1,0 +1,18 @@
+query BookingSummaryRequirements($id: ID!) {
+  material(id: $id) {
+    id
+    returnRequirements {
+      edges {
+        node {
+          id
+          label
+          description
+          checklistType
+          itemType
+          position
+          required
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+mutation createMaterial($input: createMaterialInput!) {
+  createMaterial(input: $input) {
+    material {
+      id
+      name
+      slug
+      brand
+      model
+    }
+  }
+}

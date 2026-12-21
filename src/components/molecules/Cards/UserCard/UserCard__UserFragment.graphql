@@ -1,0 +1,46 @@
+fragment UserCard__User on User {
+  id
+  ...ContactUserModal__User
+  averageRatingScore
+  city
+  country
+  slug
+  firstname
+  lastname
+  fullname
+  birthDate
+  roles
+  bio
+  circleMemberships {
+    totalCount
+    edges {
+      node {
+        id
+        circle {
+          name
+          slug
+          logo {
+            id
+            contentUrl
+          }
+        }
+        permission
+      }
+    }
+  }
+  ratings {
+    totalCount
+  }
+  userOwnerships {
+    totalCount
+  }
+  avatar {
+    id
+    contentUrl
+  }
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+  }
+}

@@ -1,0 +1,12 @@
+mutation submitTextValueChecklistItem($id: ID!, $textValue: String!) {
+  submitTextValueMaterialBookingReturnChecklistItem(
+    input: { id: $id, textValue: $textValue }
+  ) {
+    materialBookingReturnChecklistItem {
+      id
+      checkedByBorrower
+      validatedByOwner
+      textValue
+    }
+  }
+}

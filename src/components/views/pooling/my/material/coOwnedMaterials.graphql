@@ -1,0 +1,43 @@
+query coOwnedMaterials(
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+  $statusesList: [String]
+  $circleSlugs: Iterable
+  $categoryIds: [String]
+  $searchTerms: String
+  $name: String
+  $brand: String
+  $model: String
+  $reference: String
+) {
+  coOwnedMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+    status_list: $statusesList
+    circleSlugs: $circleSlugs
+    categoryIds: $categoryIds
+    searchTerms: $searchTerms
+    name: $name
+    brand: $brand
+    model: $model
+    reference: $reference
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...MaterialTable_Material
+        ...MaterialCard__Material_WithoutOwnership
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}

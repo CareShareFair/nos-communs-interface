@@ -1,0 +1,9 @@
+fragment MaterialContextualButton on Material {
+  id
+  status
+  slug
+  name
+  userActionAvailables
+  instanceManagementEnabled
+  stockOnlyMode
+}

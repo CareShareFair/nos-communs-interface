@@ -1,0 +1,171 @@
+fragment AdminCommunitiesList__Circle on Circle {
+  id
+  slug
+  name
+  description
+  createdAt
+  updatedAt
+  website
+  explicitLocationLabel
+  city
+  postalCode
+  latitude
+  longitude
+  indexable
+  logo {
+    id
+    contentUrl
+  }
+  cover {
+    id
+    contentUrl
+  }
+  parents {
+    edges {
+      node {
+        id
+        name
+        slug
+      }
+    }
+  }
+  memberships {
+    totalCount
+  }
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+    contentUrl
+  }
+}
+
+fragment AdminCommunitiesList_CircleCursorConnection on CircleCursorConnection {
+  totalCount
+  pageInfo {
+    endCursor
+    startCursor
+    hasNextPage
+    hasPreviousPage
+  }
+}
+
+query adminCommunities(
+  $name: String
+  $slug: String
+  $description: String
+  $city: String
+  $explicitLocationLabel: String
+  $invitations_email: String
+  $indexable: Boolean
+  $demo: Boolean
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  circles(
+    name: $name
+    slug: $slug
+    description: $description
+    city: $city
+    explicitLocationLabel: $explicitLocationLabel
+    invitations_email: $invitations_email
+    indexable: $indexable
+    demo: $demo
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    edges {
+      node {
+        ...AdminCommunitiesList__Circle
+      }
+      cursor
+    }
+    ...AdminCommunitiesList_CircleCursorConnection
+  }
+}
+
+fragment AdminCommunitiesDetail__Circle on Circle {
+  id
+  _Id
+  slug
+  name
+  description
+  createdAt
+  updatedAt
+  bookingDocumentMode
+  activeUserActions
+  website
+  explicitLocationLabel
+  address
+  city
+  postalCode
+  country
+  latitude
+  longitude
+  indexable
+  logo {
+    id
+    contentUrl
+  }
+  cover {
+    id
+    contentUrl
+  }
+  parents {
+    edges {
+      node {
+        id
+        name
+        slug
+      }
+    }
+  }
+  children {
+    edges {
+      node {
+        id
+        name
+        slug
+      }
+    }
+  }
+  memberships {
+    totalCount
+    edges {
+      node {
+        id
+        permission
+        permissionTransitionAvailables
+        user {
+          id
+          slug
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+    contentUrl
+  }
+}
+
+query adminCommunitiesDetail($slug: String, $first: Int) {
+  circles(slug: $slug, first: $first) {
+    edges {
+      node {
+        ...AdminCommunitiesDetail__Circle
+      }
+    }
+  }
+}

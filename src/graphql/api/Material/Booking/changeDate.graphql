@@ -1,0 +1,15 @@
+mutation changeDate($id: ID!, $startDate: String, $endDate: String) {
+  changeDateMaterialBooking(
+    input: { id: $id, startDate: $startDate, endDate: $endDate }
+  ) {
+    materialBooking {
+      id
+      startDate
+      endDate
+      periods {
+        startDate
+        endDate
+      }
+    }
+  }
+}

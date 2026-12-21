@@ -1,0 +1,101 @@
+query NetworkMembersActivityWidget(
+  $networkSlug: String!
+  $circleSlugs: [String]
+  $networkUpdatedAt: [NetworkMembershipFilter_updatedAt]
+  $circleUpdatedAt: [CircleMembershipFilter_updatedAt]
+  $networkFirst: Int
+  $circleFirst: Int
+) {
+  networkMemberships(
+    network_slug: $networkSlug
+    status_list: [
+      "pending"
+      "invited"
+      "ok"
+      "accepted"
+      "rejected"
+      "refused"
+      "kicked"
+      "cancelled"
+    ]
+    updatedAt: $networkUpdatedAt
+    first: $networkFirst
+    order: [{ updatedAt: "DESC" }]
+  ) {
+    totalCount
+    edges {
+      node {
+        id
+        status
+        permission
+        createdAt
+        updatedAt
+        user {
+          id
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            contentUrl
+          }
+        }
+        network {
+          id
+          name
+          slug
+          squareIcon {
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+
+  circleMemberships(
+    circle_slug_list: $circleSlugs
+    status_list: [
+      "pending"
+      "invited"
+      "ok"
+      "accepted"
+      "rejected"
+      "refused"
+      "left"
+      "kicked"
+      "cancelled"
+    ]
+    updatedAt: $circleUpdatedAt
+    first: $circleFirst
+    order: [{ updatedAt: "DESC" }]
+  ) {
+    totalCount
+    edges {
+      node {
+        id
+        status
+        permission
+        createdAt
+        updatedAt
+        user {
+          id
+          firstname
+          lastname
+          fullname
+          email
+          avatar {
+            contentUrl
+          }
+        }
+        circle {
+          id
+          name
+          slug
+          logo {
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}

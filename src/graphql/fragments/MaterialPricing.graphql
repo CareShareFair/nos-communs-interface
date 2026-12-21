@@ -1,0 +1,35 @@
+fragment MaterialPricing on MaterialPricing {
+  id
+  pricingMode
+  availabilityScope
+  defaultPeriodType
+  minDuration
+  maxDuration
+  minQuantityPerUser
+  maxQuantityPerUser
+  minBookingDelay
+  maxBookingDelay
+  dayAmplitudeStartHour
+  dayAmplitudeEndHour
+  enabled
+  pricingConfigs {
+    edges {
+      node {
+        id
+        periodType
+        enabled
+        priceInCents
+        mode
+      }
+    }
+  }
+  circle {
+    id
+    slug
+    name
+    insuranceCertificateDocument {
+      validatedAt
+      expiresAt
+    }
+  }
+}

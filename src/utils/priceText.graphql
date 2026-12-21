@@ -1,0 +1,6 @@
+fragment PriceText__User on User {
+  settings {
+    language
+    currencySymbol
+  }
+}

@@ -1,0 +1,100 @@
+query getManagedCommunities($id: ID!) {
+  user(id: $id) {
+    id
+    circleMemberships(first: 1000, status_list: ["accepted", "ok"]) {
+      edges {
+        node {
+          permission
+          circle {
+            id
+            slug
+            name
+          }
+        }
+      }
+    }
+  }
+}
+
+query searchCommunities(
+  $first: Int
+  $searchTerms: String!
+  $excludeIds: [String]
+) {
+  circles(
+    first: $first
+    searchTerms: $searchTerms
+    excludeIds: $excludeIds
+    disableIndexableFilter: true
+    order: { name: "asc" }
+  ) {
+    edges {
+      node {
+        id
+        slug
+        name
+        logo {
+          contentUrl
+        }
+      }
+    }
+  }
+}
+
+query NetworkCommunitiesManager_NetworkCirclesPage(
+  $id: ID!
+  $first: Int!
+  $after: String
+) {
+  network(id: $id) {
+    id
+    networkCircleJoinRequests(first: 100, status: "pending") {
+      edges {
+        node {
+          id
+          status
+          circle {
+            id
+            slug
+            name
+          }
+        }
+      }
+    }
+    circles(first: $first, after: $after, disableIndexableFilter: true) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      edges {
+        node {
+          id
+          slug
+          name
+        }
+      }
+    }
+  }
+}
+
+mutation NetworkCommunitiesManager_RequestCircleJoin(
+  $input: requestNetworkCircleJoinRequestInput!
+) {
+  requestNetworkCircleJoinRequest(input: $input) {
+    networkCircleJoinRequest {
+      id
+      status
+    }
+  }
+}
+
+mutation NetworkCommunitiesManager_CancelCircleJoin(
+  $input: cancelNetworkCircleJoinRequestInput!
+) {
+  cancelNetworkCircleJoinRequest(input: $input) {
+    networkCircleJoinRequest {
+      id
+      status
+    }
+  }
+}

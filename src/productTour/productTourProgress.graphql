@@ -1,0 +1,24 @@
+query ProductTourProgress($tourId: String!) {
+  progressProductTourProgressGraphQlResource(tourId: $tourId) {
+    id
+    _id
+    tourId
+    currentStepIndex
+    completedAt
+    recordExists
+  }
+}
+
+mutation SaveProductTourProgress(
+  $input: saveProgressProductTourProgressGraphQlResourceInput!
+) {
+  saveProgressProductTourProgressGraphQlResource(input: $input) {
+    productTourProgressGraphQlResource {
+      id
+      tourId
+      currentStepIndex
+      completedAt
+      recordExists
+    }
+  }
+}

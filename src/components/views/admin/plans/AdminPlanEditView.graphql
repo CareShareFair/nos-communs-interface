@@ -1,0 +1,30 @@
+fragment AdminPlanDetail__Plan on Plan {
+  id
+  name
+  slug
+  priceInCents
+  features {
+    id
+    name
+    description
+    new
+    workInProgress
+  }
+}
+
+fragment AdminPlanFeature__Feature on Feature {
+  id
+  name
+  description
+  new
+  workInProgress
+}
+
+query adminPlanDetail($id: ID!) {
+  plan(id: $id) {
+    ...AdminPlanDetail__Plan
+  }
+  features {
+    ...AdminPlanFeature__Feature
+  }
+}

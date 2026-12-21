@@ -1,0 +1,24 @@
+#import "../../../../molecules/User/Circle/CircleLogo.graphql"
+
+# Communities I asked to join that have not answered yet. The auth user only carries my active
+# memberships, so the pending ones are asked for here.
+query PendingCommunityRequests {
+  currentUser {
+    id
+    circleMemberships(first: 100, status_list: ["pending"]) {
+      edges {
+        node {
+          id
+          status
+          circle {
+            id
+            slug
+            name
+            city
+            ...CircleLogo
+          }
+        }
+      }
+    }
+  }
+}

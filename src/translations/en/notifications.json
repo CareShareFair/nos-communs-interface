@@ -1,0 +1,249 @@
+{
+  "types": {
+    "booking_request": "Booking request",
+    "recurring_booking_request": "Recurring booking request",
+    "booking_confirmed": "Booking confirmed",
+    "booking_canceled": "Booking canceled",
+    "booking_refused": "Booking refused",
+    "booking_update_quantity": "Booking updated",
+    "booking_update_instances": "Booking updated",
+    "counter_proposal": "Counter proposal",
+    "announcement": "Announcement",
+    "message": "Message",
+    "discussion": "Discussion",
+    "insurance_certificate_validated": "Insurance certificate validated",
+    "circle_insurance_certificate_validated": "Community insurance certificate validated",
+    "circle_join_request": "Join request",
+    "circle_join_request_cancelled": "Join request cancelled",
+    "circle_membership_accepted": "Membership accepted",
+    "circle_membership_kicked": "Removed from community",
+    "circle_promoted_to_admin": "Promoted to admin",
+    "circle_promoted_to_owner": "Promoted to owner",
+    "circle_demoted_from_admin": "Admin rights removed",
+    "circle_demoted_to_member": "Admin rights removed",
+    "raw": "Announcement",
+    "unknown": "Notification",
+    "material_option_low_stock": "Option stock",
+    "material_option_projected_shortage": "Consumable shortfall",
+    "material_option_restock_week_reminder": "Consumable restock",
+    "network_community_joined": "Community joined network",
+    "network_circle_join_request": "Network invitation",
+    "material_deleted_booking_canceled": "Material deleted",
+    "saved_search_match": "Saved search",
+    "booking_return_reminder_applicant": "Return reminder",
+    "booking_return_reminder_owner": "Return reminder",
+    "booking_contract_regenerated": "Contract updated",
+    "insurance_certificate_invalidated": "Insurance certificate invalidated",
+    "circle_join_rejected": "Membership declined",
+    "circle_invitation_refused": "Invitation declined",
+    "material_cleaning_due": "Cleaning due",
+    "material_listing_still_online": "Gift or sale still online"
+  },
+  "links": {
+    "material": "Material",
+    "booking": "Booking",
+    "author": "Author"
+  },
+  "actions": {
+    "menu": "Actions",
+    "viewMaterial": "View material",
+    "viewBooking": "View booking",
+    "viewProfile": "View profile",
+    "markAsUnread": "Mark as unread",
+    "view": "View"
+  },
+  "viewAll": "View all",
+  "emptyRead": "No read notifications",
+  "page": {
+    "title": "My notifications",
+    "meta": "My notifications"
+  },
+  "title": "Notifications",
+  "empty": "No notifications",
+  "markAsRead": "Mark as read",
+  "markAllAsRead": "Mark all as read",
+  "back": "Back",
+  "error": "Error loading notifications",
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterRead": "Read",
+  "booking_request": {
+    "title": "New booking request for {{materialName}}",
+    "message": "{{initiatorFullName}} has requested to book \"{{materialName}}\"."
+  },
+  "recurring_booking_request": {
+    "title": "New recurring booking request for {{materialName}}",
+    "message": "{{initiatorFullName}} has requested a recurring booking for \"{{materialName}}\"."
+  },
+  "booking_confirmed": {
+    "title": "Booking accepted for {{materialName}}",
+    "message": "{{initiatorFullName}} has accepted your booking for {{materialName}}."
+  },
+  "booking_canceled": {
+    "title": "Booking canceled for {{materialName}}",
+    "message": "{{initiatorFullName}} has canceled their booking for {{materialName}}."
+  },
+  "booking_refused": {
+    "title": "Booking refused for {{materialName}}",
+    "message": "{{initiatorFullName}} has refused your booking for {{materialName}}."
+  },
+  "booking_update_quantity": {
+    "title": "Booking updated for {{materialName}}",
+    "message": "{{initiatorFullName}} updated the requested quantity for your booking of {{materialName}}."
+  },
+  "booking_update_instances": {
+    "title": "Booking updated for {{materialName}}",
+    "message": "{{initiatorFullName}} updated the allocated units for your booking of {{materialName}}."
+  },
+  "counter_proposal": {
+    "title": "Counter proposal for {{materialName}}",
+    "message": "{{initiatorFullName}} sent you a counter proposal for {{materialName}}."
+  },
+  "message": {
+    "title": "New message",
+    "message": "{{initiatorFullName}} sent you a message about your booking for {{materialName}}."
+  },
+  "raw": {
+    "title": "{{title}}",
+    "message": "{{message}}"
+  },
+  "insurance_certificate_validated": {
+    "title": "Insurance certificate validated",
+    "message": "A member of the admin team has validated your insurance certificate."
+  },
+  "circle_insurance_certificate_validated": {
+    "title": "Insurance certificate validated for {{circleName}}",
+    "message": "The insurance certificate for community {{circleName}} has been validated by an admin."
+  },
+  "circle_join_request": {
+    "title": "New join request for {{circleName}}",
+    "message": "{{initiatorFullName}} has requested to join {{circleName}}."
+  },
+  "circle_join_request_cancelled": {
+    "title": "Join request cancelled",
+    "message": "{{initiatorFullName}} cancelled their request to join {{circleName}}."
+  },
+  "circle_membership_accepted": {
+    "title": "You have been accepted",
+    "title_male": "You have been accepted",
+    "title_female": "You have been accepted",
+    "title_nonBinary": "You have been accepted",
+    "message": "{{initiatorFullName}} has accepted your request to join {{circleName}}."
+  },
+  "circle_membership_kicked": {
+    "title": "You have been removed",
+    "title_male": "You have been removed",
+    "title_female": "You have been removed",
+    "title_nonBinary": "You have been removed",
+    "message": "{{initiatorFullName}} has removed you from {{circleName}}.",
+    "message_male": "{{initiatorFullName}} has removed you from {{circleName}}.",
+    "message_female": "{{initiatorFullName}} has removed you from {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} has removed you from {{circleName}}."
+  },
+  "circle_promoted_to_admin": {
+    "title": "You have been promoted",
+    "title_male": "You have been promoted",
+    "title_female": "You have been promoted",
+    "title_nonBinary": "You have been promoted",
+    "message": "{{initiatorFullName}} has promoted you to administrator in {{circleName}}.",
+    "message_male": "{{initiatorFullName}} promoted you to administrator in {{circleName}}.",
+    "message_female": "{{initiatorFullName}} promoted you to administrator in {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} promoted you to administrator in {{circleName}}."
+  },
+  "circle_promoted_to_owner": {
+    "title": "You have been promoted",
+    "title_male": "You have been promoted",
+    "title_female": "You have been promoted",
+    "title_nonBinary": "You have been promoted",
+    "message": "{{initiatorFullName}} has promoted you to owner in {{circleName}}.",
+    "message_male": "{{initiatorFullName}} promoted you to owner in {{circleName}}.",
+    "message_female": "{{initiatorFullName}} promoted you to owner in {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} promoted you to owner in {{circleName}}."
+  },
+  "circle_demoted_from_admin": {
+    "title": "Admin rights removed",
+    "title_male": "Admin rights removed",
+    "title_female": "Admin rights removed",
+    "title_nonBinary": "Admin rights removed",
+    "message": "{{initiatorFullName}} has removed your admin access in {{circleName}}.",
+    "message_male": "{{initiatorFullName}} removed your administration rights in {{circleName}}.",
+    "message_female": "{{initiatorFullName}} removed your administration rights in {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} removed your administration rights in {{circleName}}."
+  },
+  "circle_demoted_to_member": {
+    "title": "Admin rights removed",
+    "title_male": "Admin rights removed",
+    "title_female": "Admin rights removed",
+    "title_nonBinary": "Admin rights removed",
+    "message": "{{initiatorFullName}} has removed your admin access in {{circleName}}.",
+    "message_male": "{{initiatorFullName}} removed your administration rights in {{circleName}}.",
+    "message_female": "{{initiatorFullName}} removed your administration rights in {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} removed your administration rights in {{circleName}}."
+  },
+  "material_option_low_stock": {
+    "title": "Low stock: {{optionTitle}} ({{materialName}})",
+    "message": "Physical stock for <strong>{{optionTitle}}</strong> is <strong>{{currentStock}}</strong> (threshold: {{threshold}})."
+  },
+  "material_option_projected_shortage": {
+    "title": "Consumable option: stock shortfall ({{optionTitle}})",
+    "message": "Current stock <strong>{{currentStock}}</strong>, including <strong>{{reservedOther}}</strong> already committed by other overlapping bookings; this line requests <strong>{{lineQuantity}}</strong>. Plan a <em>restock</em> if needed."
+  },
+  "material_option_restock_week_reminder": {
+    "title": "Consumable restock planning",
+    "message": "Here’s a quick recap of consumables you’ll want to restock soon so everything keeps running smoothly:"
+  },
+  "network_community_joined": {
+    "title": "{{circleName}} joined {{networkName}}",
+    "message": "The community {{circleName}} has joined the network {{networkName}}."
+  },
+  "network_circle_join_request": {
+    "title": "Invitation to join {{networkName}}",
+    "message": "{{initiatorFullName}} invited your community {{circleName}} to join the network {{networkName}}."
+  },
+  "material_deleted_booking_canceled": {
+    "title": "Booking canceled",
+    "message": "The material \"{{materialName}}\" has been deleted, so your booking has been canceled."
+  },
+  "unknown": {
+    "title": "Notification",
+    "message": "Details unavailable."
+  },
+  "material_cleaning_due": {
+    "title_one": "{{materialName}} is due for cleaning",
+    "title_other": "{{count}} materials are due for cleaning",
+    "message_one": "According to the log book, {{materialName}} is due for cleaning.",
+    "message_other": "According to the log book, {{count}} materials are due for cleaning."
+  },
+  "saved_search_match": {
+    "title": "New material for “{{alertName}}”",
+    "message": "“{{materialName}}” was just published and matches your saved search. Open the search to see it."
+  },
+  "booking_return_reminder_applicant": {
+    "title": "Remember to return {{materialName}}",
+    "message": "Your booking of “{{materialName}}” is ending: remember to return the item if you haven’t already."
+  },
+  "booking_return_reminder_owner": {
+    "title": "Have you got {{materialName}} back?",
+    "message": "{{initiatorFullName}} was due to return “{{materialName}}”. Remember to confirm the return."
+  },
+  "booking_contract_regenerated": {
+    "title": "Contract updated for {{materialName}}",
+    "message": "The rental contract for “{{materialName}}” has been updated. Your previous signature was cancelled: please sign the new version."
+  },
+  "insurance_certificate_invalidated": {
+    "title": "Insurance certificate invalidated",
+    "message": "An admin invalidated your insurance certificate. Upload an up-to-date certificate from your profile."
+  },
+  "circle_join_rejected": {
+    "title": "Request declined",
+    "message": "{{initiatorFullName}} declined your request to join {{circleName}}."
+  },
+  "circle_invitation_refused": {
+    "title": "Invitation declined",
+    "message": "{{initiatorFullName}} declined your invitation to join {{circleName}}."
+  },
+  "material_listing_still_online": {
+    "title": "{{materialName}}: your listing has been online for 30 days",
+    "message": "If the item was given away or sold, mark it so on its page: the listing will be taken down. Otherwise, there is nothing to do."
+  }
+}

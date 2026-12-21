@@ -1,0 +1,31 @@
+mutation CancelMaterialBookingPeriod($id: ID!, $reason: String) {
+  cancelMaterialBookingDatePeriod(input: { id: $id, reason: $reason }) {
+    materialBookingDatePeriod {
+      id
+      status
+      canceledAt
+      canceledReason
+      canceledBySide
+      canceledBy {
+        id
+        fullname
+      }
+    }
+  }
+}
+
+mutation RestoreMaterialBookingPeriod($id: ID!) {
+  restoreMaterialBookingDatePeriod(input: { id: $id }) {
+    materialBookingDatePeriod {
+      id
+      status
+      canceledAt
+      canceledReason
+      canceledBySide
+      canceledBy {
+        id
+        fullname
+      }
+    }
+  }
+}

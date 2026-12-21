@@ -1,0 +1,16 @@
+query CommunityDashboardStats {
+  usersStatistic {
+    totalCount
+    timelineJson
+  }
+  materialBookingsStatistic {
+    totalCount
+    pendingCount
+    timelineJson
+  }
+  materialsStatistic(withChildren: true) {
+    totalCount
+    ownedByCircleCount
+    timelineJson
+  }
+}

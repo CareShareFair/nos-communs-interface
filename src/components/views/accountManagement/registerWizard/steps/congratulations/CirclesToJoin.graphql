@@ -1,0 +1,31 @@
+query CirclesToJoinForEmail($email: String) {
+  circles(invitations_email: $email) {
+    edges {
+      node {
+        id
+        name
+        slug
+        invitations(email: $email) {
+          edges {
+            node {
+              id
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation HandleCommunityInvitation($id: ID!, $decision: String!) {
+  handleInvitation(input: { id: $id, decision: $decision }) {
+    invitation {
+      email
+      circle {
+        id
+        name
+        slug
+      }
+    }
+  }
+}

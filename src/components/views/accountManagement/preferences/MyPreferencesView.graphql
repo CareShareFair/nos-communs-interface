@@ -1,0 +1,11 @@
+fragment UserPreferences__User on User {
+  id
+  ...UserPrivacyForm__User
+  ...UserAppearenceForm__User
+}
+
+query userPreferences($id: ID!) {
+  user(id: $id) {
+    ...UserPreferences__User
+  }
+}

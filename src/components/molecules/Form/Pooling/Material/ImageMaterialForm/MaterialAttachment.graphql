@@ -1,0 +1,15 @@
+mutation CreateMaterialAttachment($material: String!, $file: Upload!) {
+  createMaterialAttachment(input: { material: $material, file: $file }) {
+    materialAttachment {
+      id
+    }
+  }
+}
+
+mutation DeleteMaterialAttachment($id: ID!) {
+  deleteMaterialAttachment(input: { id: $id }) {
+    materialAttachment {
+      id
+    }
+  }
+}

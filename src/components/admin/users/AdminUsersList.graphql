@@ -1,0 +1,20 @@
+# The users list: the server reads the ListSpec itself
+# (`back/src/Admin/List/README.md`). `spec` is always a variable, never `order` beside it.
+query AdminUsersList($spec: RawInputObject, $first: Int, $after: String) {
+  adminUsers(spec: $spec, first: $first, after: $after) {
+    totalCount
+    edges {
+      node {
+        ...AdminUsersList_User
+      }
+    }
+  }
+}
+
+# A row of the users list: the former table's fields, and the names of the user's communities
+# and networks as the list engine reads them (admin only, batched per page by the server).
+fragment AdminUsersList_User on User {
+  ...AdminUserTable_User
+  communityNames
+  networkNames
+}

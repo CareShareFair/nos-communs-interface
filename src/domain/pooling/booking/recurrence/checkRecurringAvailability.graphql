@@ -1,0 +1,80 @@
+mutation CheckRecurringAvailability(
+  $materialId: String!
+  $startDate: String!
+  $endDate: String!
+  $quantity: Int
+  $recurrenceIntervalUnit: String!
+  $recurrenceIntervalValue: Int!
+  $recurrenceMonthlyMode: String
+  $recurrenceNthWeekdayPosition: Int
+  $recurrenceNthWeekdayDay: Int
+  $until: String
+  $occurrenceCount: Int
+  $recurrenceWeekdays: [String]
+  $selectedOptionsJson: String
+  $variantLines: [RawInputObject]
+  $bookingId: String
+) {
+  checkRecurringAvailabilityMaterialBooking(
+    input: {
+      materialId: $materialId
+      startDate: $startDate
+      endDate: $endDate
+      quantity: $quantity
+      recurrenceIntervalUnit: $recurrenceIntervalUnit
+      recurrenceIntervalValue: $recurrenceIntervalValue
+      recurrenceMonthlyMode: $recurrenceMonthlyMode
+      recurrenceNthWeekdayPosition: $recurrenceNthWeekdayPosition
+      recurrenceNthWeekdayDay: $recurrenceNthWeekdayDay
+      until: $until
+      occurrenceCount: $occurrenceCount
+      recurrenceWeekdays: $recurrenceWeekdays
+      selectedOptionsJson: $selectedOptionsJson
+      variantLines: $variantLines
+      bookingId: $bookingId
+    }
+  ) {
+    materialBooking {
+      id
+      price
+      startDate
+      endDate
+      requestedQuantity
+      periods {
+        id
+        startDate
+        endDate
+        effectiveInstanceCount
+        unitPriceInCents
+        unitPriceInEuros
+        priceInEuros
+        periodType
+        quantity
+      }
+      bookingOptions(first: 50) {
+        edges {
+          node {
+            id
+            quantity
+            lineTotalCents
+            materialOption {
+              id
+              __typename
+              ... on MaterialOptionBasic {
+                title
+              }
+              ... on MaterialOptionConsumable {
+                title
+              }
+              ... on MaterialOptionAccessory {
+                linkedMaterial {
+                  name
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

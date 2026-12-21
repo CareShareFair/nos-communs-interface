@@ -1,0 +1,19 @@
+query NetworkActivityTimelineWidget(
+  $period: String
+  $periodStart: String
+  $periodEnd: String
+  $limit: Int
+  $offset: Int
+) {
+  networkActivityTimeline(
+    period: $period
+    periodStart: $periodStart
+    periodEnd: $periodEnd
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    totalCount
+    itemsJson
+  }
+}

@@ -1,0 +1,15 @@
+mutation NetworkBuilder_LinkCircles($input: linkNetworkCircleInput!) {
+  linkNetworkCircle(input: $input) {
+    circle {
+      id
+    }
+  }
+}
+
+mutation NetworkBuilder_UnlinkCircles($input: unlinkNetworkCircleInput!) {
+  unlinkNetworkCircle(input: $input) {
+    circle {
+      id
+    }
+  }
+}

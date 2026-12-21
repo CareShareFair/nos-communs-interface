@@ -1,0 +1,568 @@
+# Communo's acceptance referential, read by Ronde
+# (https://gitlab.com/minga-oss/ronde/ronde). Keys are English, content is
+# French, as the product. The format is summarised in recette/README.md.
+#
+# - `paths` are minimatch globs relative to this repository's root: Ronde
+#   compares them with the files a merge request touches. Square brackets
+#   are a character class in minimatch, so Next's dynamic segments are
+#   escaped (`\[slug\]`); route groups in parentheses need no escaping.
+# - Personas are accounts of the back's Alice fixtures
+#   (back/fixtures/ORM/**). Their password is never written here: it is
+#   entered in Ronde, which seals it.
+version: 1
+
+dimensions:
+  - key: role
+    name: Rôle
+    icon: user
+    values:
+      - { key: visitor, label: Visiteur (non connecté), persona: visiteur }
+      - { key: member, label: Membre, persona: marion, default: true }
+      - {
+          key: community-manager,
+          label: Gestionnaire de communauté,
+          persona: cyril,
+        }
+      - {
+          key: network-manager,
+          label: Gestionnaire de réseau,
+          persona: alexandre,
+        }
+      - { key: platform-admin, label: Admin plateforme, persona: leny }
+      - {
+          key: staff-impersonation,
+          label: Staff (impersonation),
+          persona: leny,
+        }
+  - key: context
+    name: Contexte
+    icon: globe
+    values:
+      - { key: personal, label: Espace personnel }
+      - { key: community, label: Communauté, default: true }
+      - { key: network, label: Réseau }
+      - { key: dedicated-space, label: Espace dédié (marque blanche) }
+  - key: device
+    name: Appareil
+    icon: phone
+    values:
+      - { key: desktop, label: Desktop, default: true }
+      - { key: mobile, label: Mobile }
+  - key: language
+    name: Langue
+    icon: translate
+    values:
+      - { key: fr, label: FR, default: true }
+      - { key: en, label: EN }
+  - key: flag
+    name: Flag PostHog
+    icon: flag
+    values:
+      - { key: flags-off, label: Flags inactifs, default: true }
+      - { key: white-label-on, label: white-label actif, flag: white-label }
+      - {
+          key: state-sso-on,
+          label: sso-proconnect-franceconnect actif,
+          flag: sso-proconnect-franceconnect,
+        }
+      - {
+          key: microsoft-sso-on,
+          label: sso-microsoft actif,
+          flag: sso-microsoft,
+        }
+      - { key: new-search-on, label: new-search actif, flag: new-search }
+      - {
+          key: contract-templates-on,
+          label: contract-templates actif,
+          flag: contract-templates,
+        }
+      - {
+          key: subscription-portal-on,
+          label: subscription-portal actif,
+          flag: subscription-portal,
+        }
+
+modules:
+  - key: search
+    name: Recherche
+    paths:
+      - app/(main)/pooling/page.tsx
+      - app/(main)/my/alerts/**
+      - src/components/views/pooling/Search/**
+      - src/components/views/pooling/my/alerts/**
+      - src/components/views/circles/CommunityMaterialsList.tsx
+      - src/components/molecules/Search/**
+      - src/components/molecules/Map/seats/**
+      - src/components/molecules/Map/mapPopup.ts
+      - src/components/molecules/Map/markerButtons.ts
+      - src/components/molecules/Material/PaginatedMaterialList.tsx
+      - src/components/views/HomeView/**
+      - src/components/molecules/Material/MaterialList/**
+      - src/components/molecules/Cards/SearchAlertCard/**
+      - src/hooks/featureFlags/useNewSearchFeature.ts
+      - src/nosCommuns/essaiNouvelleRecherche*.ts
+      - src/contexts/Circles/SearchContext.tsx
+    features:
+      - { key: keyword, name: Recherche par mot-clé }
+      - { key: community-scope, name: Recherche dans une communauté }
+      - { key: network-results, name: Résultats issus des réseaux }
+      - { key: alerts, name: Alertes de recherche }
+      - { key: entry-states, name: Visiteur et personne sans communauté }
+      - { key: facets, name: Filtres de la recherche }
+      - { key: preview, name: Aperçu d'un résultat }
+
+  - key: booking
+    name: Réservation
+    paths:
+      - app/(main)/my/bookings/**
+      - app/(main)/c/\[slug\]/(workspace)/bookings/**
+      - app/(main)/n/\[slug\]/(workspace)/bookings/**
+      - src/components/molecules/Booking/**
+      - src/components/molecules/Cards/BookingCard/**
+      - src/components/molecules/Form/Pooling/Material/Booking/**
+      - src/components/views/pooling/my/booking/**
+      - src/components/views/pooling/show/variants/**
+      - src/domain/booking/**
+      - src/domain/pooling/booking/**
+      - src/hooks/Material/Booking/**
+      - src/productTour/recurringBooking/**
+      - src/stores/booking/**
+      - src/utils/booking/**
+      - src/components/atoms/Button/material/booking/**
+      - src/components/molecules/Calendar/**
+      - src/utils/recurrence.ts
+      - src/utils/formatRecurrenceRule.ts
+      - src/utils/refetchMaterialBookingQueries.ts
+      - src/utils/myBookingsNavigationPreference.ts
+      - src/components/views/HomeView/AuthenticatedContent/UserBookings*
+      - src/nosCommuns/DemandeEnvoyeeDialog.tsx
+      - src/nosCommuns/statutsFicheObjet.ts
+      - src/nosCommuns/ConfirmationEtapeDialog.tsx
+      - src/nosCommuns/OuRecupererObjet*.ts*
+    features:
+      - { key: daily, name: À la journée }
+      - { key: hourly, name: À l'heure }
+      - { key: recurring, name: Récurrente avec résolution des conflits }
+      - { key: variants, name: Choix de variantes }
+      - { key: options, name: Options et accessoires }
+      - { key: pricing, name: Prix selon la communauté }
+      - {
+          key: owner-decision,
+          name: 'Acceptation, refus et contre-proposition',
+        }
+      - { key: cancellation, name: Annulation }
+      - { key: reschedule, name: Modification des dates }
+      - { key: return, name: Retour et checklists }
+      - { key: lists, name: Listes de réservations }
+
+  - key: inventory
+    name: Inventaire
+    paths:
+      - app/(main)/pooling/new/**
+      - app/(main)/pooling/\[slug\]/**
+      - app/(main)/my/materials/**
+      - app/(main)/c/\[slug\]/(workspace)/materials/**
+      - app/(main)/n/\[slug\]/(workspace)/materials/**
+      - src/components/views/pooling/MaterialNewView.tsx
+      - src/components/views/pooling/edit/**
+      - src/components/views/pooling/show/**
+      - src/components/views/pooling/my/material/**
+      - src/stores/myMaterialsStore.ts
+      - src/nosCommuns/liste/**
+      - src/stores/listViewConfigs.ts
+      - src/stores/listViewStore.ts
+      - src/stores/myAlertsStore.ts
+      - src/components/molecules/Form/Pooling/**
+      - src/components/molecules/Material/**
+      - src/components/molecules/Cards/MaterialCard/**
+      - src/components/molecules/Cards/MaterialHorizontalCard/**
+      - src/domain/labels/**
+      - src/domain/pooling/**
+      - src/hooks/Material/**
+      - src/stores/pooling/**
+      - src/graphql/api/Material/**
+      - src/components/molecules/MaterialCatalogSplitPicker/**
+      - src/utils/materialOption*.ts
+      - src/nosCommuns/Showcase*.tsx
+      - src/nosCommuns/MaterialShowcaseView.tsx
+      - src/nosCommuns/Listing*.tsx
+      - src/nosCommuns/listingType.ts
+      - src/nosCommuns/markHandedOver.graphql
+      - src/nosCommuns/QuitterSansEnregistrer.tsx
+      - src/nosCommuns/brouillonEtapes.ts
+      - src/nosCommuns/usePrixModifies.ts
+      - src/nosCommuns/partage.tsx
+      - src/nosCommuns/useClavierOuvert.ts
+      - src/components/molecules/Menu/MobileBottomNav.tsx
+    features:
+      - { key: create, name: Création de matériel }
+      - { key: templates, name: Ajout depuis des modèles }
+      - { key: stock, name: Stock et unités }
+      - { key: variants, name: Variantes et stock par combinaison }
+      - { key: options, name: 'Options, consommables et accessoires' }
+      - { key: maintenance, name: Carnet de suivi et maintenance }
+      - { key: planning, name: Planning et indisponibilités }
+      - { key: media, name: Photos et documents }
+      - { key: custom-fields, name: Champs personnalisés }
+      - { key: labels, name: Étiquettes QR }
+      - { key: workflows, name: Processus et checklists }
+      - { key: visibility, name: Qui voit un objet }
+      - { key: showcase, name: Vitrine publique }
+      - { key: gift-sale, name: Don et vente }
+      - { key: list-display, name: Affichage en liste }
+
+  - key: sharing
+    name: Partage et tarifs
+    paths:
+      - src/components/molecules/Form/Pooling/Material/ConditionsMaterialForm/**
+      - src/components/molecules/Form/Pooling/Material/PeriodConfig/**
+      - src/components/molecules/Booking/PriceGrid/**
+      - app/(main)/my/lists/**
+      - src/components/views/pooling/my/lists/**
+      - src/utils/periodConfig.ts
+      - src/utils/materialOwnerCircleIris.ts
+    features:
+      - { key: default-conditions, name: Conditions de prêt par défaut }
+      - { key: community-pricing, name: Tarifs par communauté }
+      - { key: sharing-panel, name: Partage par communautés }
+      - { key: limits, name: Limites d'emprunt }
+      - { key: co-ownership, name: Co-gestion entre communautés }
+      - { key: lists, name: Listes de communautés }
+
+  - key: networks
+    name: Réseaux
+    paths:
+      - app/(main)/networks/**
+      - app/(main)/my/networks/**
+      - app/(main)/c/\[slug\]/(workspace)/networks/**
+      - app/(main)/n/\[slug\]/(network)/page.tsx
+      - app/(main)/n/\[slug\]/(network)/communities/**
+      - app/(main)/n/\[slug\]/(network)/members/**
+      - app/(main)/n/\[slug\]/(network)/settings/page.tsx
+      - app/(main)/n/\[slug\]/(network)/settings/webhooks/**
+      - src/components/views/networks/**
+      - src/components/molecules/Networks/**
+      - src/components/molecules/Form/Networks/**
+      - src/components/molecules/Graph/**
+      - src/components/molecules/Cards/NetworkCard/**
+      - src/productTour/networkDashboardWelcome/**
+      - src/productTour/networkMembersWelcome/**
+      - src/utils/webhooks/**
+      - app/(main)/n/\[slug\]/layout.tsx
+      - app/(main)/n/\[slug\]/(network)/layout.tsx
+    features:
+      - { key: create, name: Création d'un réseau }
+      - { key: graph, name: Vue graphique }
+      - { key: composition, name: Adhésion des communautés }
+      - { key: members, name: Administrateurs du réseau }
+      - { key: dashboard, name: Tableau de bord du réseau }
+      - { key: settings, name: Paramètres et partage par défaut }
+      - { key: webhooks, name: Webhooks réseau }
+
+  - key: white-label
+    name: Marque blanche
+    paths:
+      - app/(main)/n/\[slug\]/(network)/settings/white-label/**
+      - src/components/views/networks/my/settings/NetworkWhiteLabelSettingsView.tsx
+      - src/components/views/networks/my/settings/whiteLabel/**
+      - src/components/views/networks/my/settings/domains/**
+      - src/hooks/featureFlags/useWhiteLabelFeature.ts
+      - app/_lib/networkBranding.ts
+    features:
+      - { key: dedicated-space, name: Espace dédié }
+      - { key: domains, name: Domaine propre }
+      - { key: identity, name: Logo et couleurs }
+      - { key: emails, name: E-mails à la marque du réseau }
+
+  - key: contracts
+    name: Contrats et signature
+    paths:
+      - app/(main)/c/\[slug\]/(community)/settings/booking-documents/**
+      - app/(main)/c/\[slug\]/(community)/settings/insurance/**
+      - app/(main)/n/\[slug\]/(network)/settings/documents/**
+      - src/components/views/networks/my/settings/documents/**
+      - src/components/views/contracts/**
+      - src/components/molecules/Form/Circles/BookingDocuments/**
+      - src/domain/contracts/**
+      - src/hooks/featureFlags/useContractTemplatesFeature.ts
+      - src/components/views/pooling/my/booking/document/**
+      - src/components/views/pooling/my/booking/BookingDocumentsSection.tsx
+      - src/components/views/pooling/my/booking/tabs/BookingShowDocumentsPriceTab.tsx
+      - src/components/views/circles/my/settings/CommunityBookingDocumentsSettingsView.tsx
+      - src/components/views/circles/my/settings/CommunityInsuranceSettingsView.tsx
+      - src/components/atoms/InsuranceCertificateBadge/**
+      - src/components/molecules/Material/InsuranceCertificateBanner/**
+      - src/utils/activeBorrowerInsurance*.ts
+      - src/utils/bookingInsuranceGraphqlError.ts
+      - src/components/atoms/Button/material/booking/BookingStatusActionButton/**
+      - src/nosCommuns/documents/**
+      - src/components/views/accountManagement/preferences/MyPreferencesView.tsx
+      - src/graphql/fragments/bookingContract.graphql
+      - app/pdf.worker.mjs/**
+      - app/pdfjs/**
+      - app/_lib/pdfjsAssets.ts
+    features:
+      - { key: generation, name: Génération du document de réservation }
+      - { key: signature, name: Signature électronique }
+      - { key: templates, name: Modèles de contrat }
+      - { key: signatories, name: Signataires de la communauté }
+      - { key: insurance, name: Attestation d'assurance }
+      - { key: external, name: Document externe déposé par la communauté }
+      - { key: requirements, name: Contrat ou récapitulatif obligatoire (réseau, communauté, membre) }
+
+  - key: account
+    name: Compte et SSO
+    paths:
+      - app/(main)/login/**
+      - app/(main)/logout/**
+      - app/(main)/register/**
+      - app/(main)/forgot-password/**
+      - app/(main)/auth/**
+      - app/(main)/request-invite/**
+      - app/(main)/my/(hub)/**
+      - app/(main)/user/**
+      - app/(main)/n/\[slug\]/(network)/settings/sso/**
+      - app/ronde/**
+      - app/_lib/rondeLoginAs.ts
+      - src/auth/**
+      - src/apollo/main/auth/**
+      - src/components/views/accountManagement/**
+      - src/components/views/resetPassword/**
+      - src/components/views/user/**
+      - src/components/views/networks/my/settings/NetworkSso*
+      - src/components/molecules/Form/AccountManagement/**
+      - src/nosCommuns/OptionalLabel.tsx
+      - src/components/atoms/Form/AddressSearch/**
+      - src/hooks/geocode/**
+      - src/nosCommuns/retourApresInscription*.ts
+      - app/(main)/aide/**
+      - src/nosCommuns/aide/**
+      - src/nosCommuns/bienDemarrer/**
+      - src/components/molecules/Menu/UserMenuContent/**
+      - src/components/blocks/org-switcher/**
+      - src/hooks/featureFlags/useStateSsoFeature.ts
+      - src/hooks/featureFlags/useMicrosoftSsoFeature.ts
+      - src/components/templates/AccountManagement/**
+      - src/graphql/api/User/**
+      - src/utils/contextSwitch*.ts
+      - src/utils/contextChangedEvent.ts
+      - src/components/navigation/**
+      - src/components/molecules/User/Profile/**
+      - src/components/molecules/Menu/UserMenu.tsx
+      - src/stores/sidebarStore.ts
+    features:
+      - { key: login, name: Connexion par mot de passe }
+      - { key: sso, name: 'SSO (Google, réseau, ProConnect)' }
+      - { key: two-factor, name: Double authentification }
+      - { key: register, name: Inscription et parcours d'accueil }
+      - { key: password-reset, name: Mot de passe oublié }
+      - { key: impersonation, name: Impersonation staff }
+      - { key: profile, name: Profil et préférences }
+      - { key: context, name: Changement de contexte }
+      - { key: sidebar, name: Barre latérale repliée et aperçu }
+      - { key: help, name: Aide « Par où commencer ? » et questions fréquentes }
+
+  - key: chat
+    name: Chat
+    paths:
+      - src/components/views/pooling/my/booking/BookingChatColumn.tsx
+      - src/components/views/pooling/my/booking/BookingShowChatFab.tsx
+      - src/components/views/pooling/my/booking/tabs/BookingShowDiscussionTab.tsx
+      - src/components/views/pooling/my/booking/tabs/BookingShowChatDrawer.tsx
+      - src/components/molecules/Message/**
+      - src/graphql/api/Discussion/**
+    features:
+      - { key: booking-discussion, name: Discussion d'une réservation }
+      - { key: automatic-messages, name: Messages automatiques }
+
+  - key: notifications
+    name: Notifications
+    paths:
+      - app/(main)/notifications/**
+      - src/components/views/notifications/**
+      - src/components/molecules/Notifications/**
+      - src/graphql/api/Notification/**
+      - src/utils/notification*.ts
+      - src/translations/*/notifications.json
+    features:
+      - { key: center, name: Centre de notifications }
+      - { key: booking-events, name: Notifications de réservation }
+      - { key: membership-events, name: Notifications d'adhésion }
+      - { key: stock-alerts, name: Alertes de stock et de lavage }
+
+  - key: subscription
+    name: Abonnement
+    paths:
+      - app/(main)/n/\[slug\]/(network)/settings/subscription/**
+      - src/components/views/networks/my/settings/NetworkSubscriptionSettingsView.tsx
+      - src/components/views/networks/my/settings/NetworkSsoUpsellCard.tsx
+      - src/components/views/networks/my/settings/webhooks/NetworkWebhooksUpsellCard.tsx
+      - src/components/molecules/Subscription/**
+      - src/domain/subscription/**
+      - src/domain/territory/**
+      - src/components/views/networks/my/settings/territory/**
+      - src/components/views/networks/my/settings/organizationKind/**
+      - src/domain/network/**
+      - src/licensing/**
+      - src/components/views/networks/my/NetworkLicenceExpiryBanner.tsx
+      - src/components/views/pooling/Search/v2/states/NetworkSharingSuspendedNotice.tsx
+    features:
+      - { key: overview, name: 'Plan, places et facturation' }
+      - { key: gating, name: Fonctionnalités selon le plan }
+      - { key: portal, name: Accès au portail de souscription }
+      - { key: territory, name: Collectivité et population facturée }
+      - { key: organization-kind, name: Type de réseau et tarif }
+      - { key: expiry, name: 'Fin de licence, période de grâce et suspension' }
+
+  - key: admin
+    name: Administration
+    paths:
+      - app/admin/**
+      - src/components/views/admin/**
+      - src/components/admin/**
+      - src/components/molecules/Admin/**
+      - src/components/organisms/admin/**
+      - src/hooks/Admin/**
+      - src/components/molecules/Table/**
+      - src/hooks/useKeyboardShortcut*.ts
+      - src/services/KeyboardShortcutsStore.ts
+      - src/services/commands/**
+    features:
+      - { key: users, name: Utilisateurs }
+      - { key: communities, name: Communautés }
+      - { key: networks, name: Réseaux et abonnements }
+      - { key: materials, name: Matériels et catégories }
+      - { key: bookings, name: Réservations }
+      - { key: announcements, name: Annonces }
+      - { key: tech, name: Outils techniques }
+      - { key: shortcuts, name: Raccourcis clavier }
+      - { key: palette, name: Palette de commandes }
+      - { key: assistant, name: Assistant }
+      - { key: journal, name: Journal et annulation }
+      - { key: views, name: Vues enregistrées et vues d'équipe }
+      - { key: today, name: Aujourd'hui }
+      - { key: filters, name: Filtres avancés }
+
+  - key: communities
+    name: Communautés
+    paths:
+      - app/(main)/communities/**
+      - app/(main)/my/communities/**
+      - app/(main)/c/\[slug\]/(community)/**
+      - src/components/views/circles/**
+      - src/components/views/members/**
+      - src/components/molecules/Table/Circles/**
+      - src/components/molecules/Circles/**
+      - src/components/molecules/Form/Circles/**
+      - src/components/molecules/Cards/CommunityCard/**
+      - src/components/templates/Circles/**
+      - src/components/templates/Hub/**
+      - src/contexts/Circles/**
+      - src/productTour/communityDashboardWelcome/**
+      - app/(main)/c/\[slug\]/layout.tsx
+      - src/components/atoms/Button/circle/**
+      - src/components/molecules/Map/**
+      - src/graphql/api/Circle/**
+      - src/utils/refetchCommunityShowViewQuery.ts
+    features:
+      - { key: discover, name: Découverte et carte }
+      - { key: join, name: Adhésion }
+      - { key: create, name: Création d'une communauté }
+      - { key: members, name: Gestion des membres }
+      - { key: settings, name: Hub de configuration }
+      - { key: dashboard, name: Tableau de bord }
+      - { key: visibility, name: Communauté invisible aux non-membres }
+
+personas:
+  - key: leny
+    name: Leny Bernard
+    role: Admin plateforme et propriétaire de Gétigné Collectif
+    contexts: [Gétigné Collectif, Le Cadran, VEGA]
+    traits:
+      - Rôles ROLE_ADMIN et ROLE_MODERATOR
+      - Propriétaire de Gétigné Collectif et du Groupe Vallée de Clisson
+      - Propriétaire des réseaux Le Cadran et VEGA (plan Signature)
+    login: leny@communo.app
+    auth: password
+    dimensions: { role: platform-admin }
+  - key: marion
+    name: Marion Bernard
+    role: Membre de Gétigné Collectif
+    contexts: [Gétigné Collectif, Le Bois de la roche]
+    traits:
+      - Membre simple de Gétigné Collectif
+      - Administratrice du Bois de la roche
+    login: marion@bernard.host
+    auth: password
+    dimensions: { role: member }
+  - key: cyril
+    name: Cyril Allain
+    role: Administrateur de Gétigné Collectif
+    contexts: [Gétigné Collectif, Le Cadran, VEGA]
+    traits:
+      - Administrateur de Gétigné Collectif
+      - Administrateur des réseaux Le Cadran et VEGA
+    login: cyril.allain@getigne-collectif.fr
+    auth: password
+    dimensions: { role: community-manager }
+  - key: alexandre
+    name: Alexandre Lemoine
+    role: Propriétaire du réseau Bretagne Porte de Loire Communauté
+    contexts:
+      [Bretagne Porte de Loire Communauté, BPLC Sport, BPLC Évenementiel]
+    traits:
+      - Réseau au plan Signature, ProConnect activé sur bplc.bzh
+      - Connecteur OIDC personnalisé (Mégalis Bretagne)
+    login: a.lemoine@bplc.bzh
+    auth: password
+    dimensions: { role: network-manager }
+  - key: tanguy
+    name: Tanguy Dufour
+    role: Propriétaire du réseau Scouts et Guides de France
+    contexts: [Scouts et Guides de France]
+    traits:
+      - Réseau au plan Signature, éligible à l'espace dédié
+    login: tanguy@dufour.es
+    auth: password
+  - key: sylvain
+    name: Sylvain Rigaud
+    role: Propriétaire du réseau RNMA
+    contexts: [Réseau National des Maisons des Associations]
+    traits:
+      - Réseau au plan Réseau (sans SSO ni espace dédié)
+    login: sylvain.rigaud@rnma.fr
+    auth: password
+  - key: jean
+    name: Jean Dubois
+    role: Sans communauté, demande d'adhésion en attente
+    contexts: [Gétigné Collectif (en attente)]
+    traits:
+      - Aucune adhésion active
+      - Demande d'adhésion en attente auprès de Gétigné Collectif
+    login: jean@zx892bca.es
+    auth: password
+  - key: jane
+    name: Jane Boisselier
+    role: Invitée à rejoindre Gétigné Collectif
+    contexts: [Gétigné Collectif (invitée)]
+    traits:
+      - Invitation en attente de réponse
+    login: jane@zx892bca.es
+    auth: password
+  - key: yann
+    name: Yann Le Corre
+    role: Administrateur de BPLC Sport
+    contexts: [Bretagne Porte de Loire Communauté, BPLC Sport]
+    traits:
+      - Membre de la communauté mère du réseau BPLC
+      - Pas membre de BPLC Culture ni de BPLC Évenementiel
+    login: y.lecorre@bplc.bzh
+    auth: password
+  - key: visiteur
+    name: Visiteur anonyme
+    role: Personne non connectée
+    traits:
+      - Navigateur sans session, sans historique de connexion
+    login: aucun compte
+    auth: none
+    dimensions: { role: visitor }

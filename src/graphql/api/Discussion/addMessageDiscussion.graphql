@@ -1,0 +1,36 @@
+mutation addMessageDiscussion($id: ID!, $message: String) {
+  addMessageDiscussion(input: { id: $id, message: $message }) {
+    discussion {
+      id
+      messages {
+        edges {
+          node {
+            id
+            content
+            author {
+              id
+              slug
+              firstname
+              lastname
+              fullname
+              avatar {
+                id
+                contentUrl
+              }
+            }
+            sentByCircle {
+              id
+              name
+              logo {
+                id
+                contentUrl
+              }
+            }
+            createdAt
+            updatedAt
+          }
+        }
+      }
+    }
+  }
+}

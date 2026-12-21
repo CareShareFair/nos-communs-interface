@@ -1,0 +1,26 @@
+query myBookingInstances(
+  $id: ID!
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+) {
+  materialBooking(id: $id) {
+    id
+    instances(first: $first, after: $after, before: $before, last: $last) {
+      totalCount
+      edges {
+        node {
+          id
+          serialNumber
+        }
+      }
+      pageInfo {
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+  }
+}

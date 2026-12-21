@@ -1,0 +1,46 @@
+mutation RegisterWizardHomeView($input: createUserInput!) {
+  createUser(input: $input) {
+    user {
+      id
+      firstname
+      lastname
+      confirmed
+      confirmationToken
+      ...AuthUser__User
+    }
+  }
+}
+
+query RegisterWizardHomeView_findUserByEmail($email: String) {
+  users(email: $email) {
+    totalCount
+  }
+}
+
+query RegisterWizardHomeView_Invitation($id: ID!) {
+  invitation(id: $id) {
+    id
+    email
+    firstname
+    lastname
+    circle {
+      slug
+      name
+      logo {
+        contentUrl
+      }
+    }
+    network {
+      slug
+      name
+      squareIcon {
+        contentUrl
+      }
+    }
+    invitedBy {
+      settings {
+        language
+      }
+    }
+  }
+}

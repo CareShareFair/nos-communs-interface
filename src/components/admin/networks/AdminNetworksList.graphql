@@ -1,0 +1,57 @@
+# The networks list: the server reads the ListSpec itself (`back/src/Admin/List/README.md`).
+# Only what operations and support need: no plan, no price, no billing field.
+query AdminNetworksList($spec: RawInputObject, $first: Int, $after: String) {
+  adminNetworks(spec: $spec, first: $first, after: $after) {
+    totalCount
+    edges {
+      node {
+        ...AdminNetworksList_Network
+      }
+    }
+  }
+}
+
+fragment AdminNetworksList_Network on Network {
+  id
+  slug
+  name
+  description
+  organizationKind
+  isTemplate
+  isDemo
+  isolated
+  deletedAt
+  createdAt
+  squareIcon {
+    id
+    contentUrl
+  }
+  clonedFromTemplate {
+    id
+    slug
+    name
+  }
+  # Admin-only values of the list, hydrated per page by the server (null for anyone else).
+  access
+  communitiesCount
+  membersCount
+  disabled
+}
+
+# The preview of a network that is not on the page (a link, the palette).
+query AdminNetworkPeek($id: ID!) {
+  network(id: $id, disabled: true) {
+    ...AdminNetworksList_Network
+  }
+}
+
+# « Marquer comme modèle » / « Retirer le statut modèle ».
+mutation AdminNetworksList_SetTemplate($input: updateNetworkInput!) {
+  updateNetwork(input: $input) {
+    network {
+      id
+      isTemplate
+      updatedAt
+    }
+  }
+}

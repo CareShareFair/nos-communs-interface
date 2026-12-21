@@ -1,0 +1,30 @@
+mutation CreateAlertEmptySearch($name: String!) {
+  createMaterialSearchAlert(input: { name: $name }) {
+    materialSearchAlert {
+      ...SearchAlert
+    }
+  }
+}
+
+fragment SearchAlert on MaterialSearchAlert {
+  _id
+  id
+  name
+  # Saved search (COM-257/COM-260): canonical criteria, "for whom", alert switch.
+  criteriaJson
+  contextIri
+  alertEnabled
+  lastNotifiedAt
+  searchUrlQuery
+  createdAt
+}
+
+query AlertEmptySearchs($name: String!) {
+  materialSearchAlerts(name: $name) {
+    edges {
+      node {
+        ...SearchAlert
+      }
+    }
+  }
+}

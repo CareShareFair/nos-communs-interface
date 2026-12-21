@@ -1,0 +1,5 @@
+mutation deleteMaterialImage($id: ID!) {
+  deleteMaterialImage(input: { id: $id }) {
+    clientMutationId
+  }
+}

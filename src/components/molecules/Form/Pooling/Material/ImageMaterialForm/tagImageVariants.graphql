@@ -1,0 +1,16 @@
+mutation tagImageVariants($id: ID!, $variantValueIds: [String!]!) {
+  tagVariantsMaterialImage(
+    input: { id: $id, variantValueIds: $variantValueIds }
+  ) {
+    materialImage {
+      id
+      variantValues {
+        edges {
+          node {
+            id
+          }
+        }
+      }
+    }
+  }
+}

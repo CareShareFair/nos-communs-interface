@@ -1,0 +1,23 @@
+fragment CommunitiesMap_Community on Circle {
+  id
+  name
+  description
+  slug
+  logo {
+    id
+    contentUrl
+  }
+  cover {
+    contentUrl
+  }
+  location
+  latitude
+  longitude
+  city
+  address
+  country
+  postalCode
+  distance
+  activeUserActions
+  indexable
+}

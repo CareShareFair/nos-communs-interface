@@ -1,0 +1,33 @@
+# What a result row (and the pins of the results map) reads of a material. Not the shared
+# `MaterialCard__Material`: API Platform resolves its `images` and `instances` connections with
+# one query per card, where `coverImage` comes from a batch query and `instanceCount` from the
+# search document (COM-283). The back's SearchPageQueryBudgetTest runs this very selection to pin
+# the SQL budget of a page: change both together.
+fragment SearchResultRow__Material on Material {
+  id
+  slug
+  status
+  userActionAvailables
+  name
+  instanceManagementEnabled
+  stockOnlyMode
+  distance
+  bestPriceForUser
+  coverImage {
+    id
+    contentUrl
+    # Nos Communs (miniatures) : petite version pour les cartes.
+    thumbnailContentUrl
+    legend
+    originalUrl
+  }
+  # Bookable units, from the search document; null in the Postgres fallback.
+  instanceCount
+  ...MaterialCard__Material_Ownership
+  ...MaterialCard__Material_SearchHit
+  # Badge of the result row: the kind of community that owns it.
+  mainOwnershipCircle {
+    type
+    customTypeLabel
+  }
+}

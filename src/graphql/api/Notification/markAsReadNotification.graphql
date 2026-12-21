@@ -1,0 +1,15 @@
+# The payload used to expose `notification { id readAt }`. `readAt` is no longer part of the
+# payload wrapper, so that selection had become invalid and the mutation errored at runtime.
+# The wrapper still nests under `notification`; what it now exposes is `_id` and a
+# `notifications` connection.
+#
+# Neither call site in useNotifications.ts reads the result (both await it and then refetch),
+# so `_id` alone is enough: it restores the mutation without changing any behaviour. Selecting
+# the connection would be the move if a caller ever needs the updated rows back.
+mutation MarkAsReadNotification($ids: [ID!]!, $read: Boolean) {
+  markAsReadNotification(input: { ids: $ids, read: $read }) {
+    notification {
+      _id
+    }
+  }
+}

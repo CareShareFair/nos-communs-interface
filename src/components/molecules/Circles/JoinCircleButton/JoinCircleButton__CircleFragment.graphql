@@ -1,0 +1,3 @@
+fragment JoinCircleButton__Circle on Circle {
+  id
+}

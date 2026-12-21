@@ -1,0 +1,50 @@
+query InformationMaterialForm_circlesOptions {
+  myCircles(disabled: false) {
+    edges {
+      node {
+        ...InformationMaterialForm_circlesOption
+      }
+    }
+  }
+}
+
+query InformationMaterialForm_networkCirclesOptions {
+  networks(disabled: false) {
+    edges {
+      node {
+        id
+        circles(disableIndexableFilter: true) {
+          edges {
+            node {
+              ...InformationMaterialForm_circlesOption
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment InformationMaterialForm_circlesOption on Circle {
+  id
+  name
+  networks(first: 1) {
+    edges {
+      node {
+        subscription {
+          id
+          plan {
+            id
+            slug
+            name
+            features {
+              name
+              description
+            }
+          }
+          active
+        }
+      }
+    }
+  }
+}

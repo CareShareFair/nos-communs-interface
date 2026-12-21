@@ -1,0 +1,14 @@
+services:
+  storybook:
+    build: .
+    image: communo_storybook:latest
+    volumes:
+      - ../../:/usr/src/app/
+    env_file:
+      - ../../.env.local
+    environment:
+      - STORYBOOK_OPEN=false
+    ports:
+      - ${STORYBOOK_PORT:-6006}:6006
+    restart: unless-stopped
+    command: pnpm storybook

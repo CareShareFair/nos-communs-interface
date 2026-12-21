@@ -1,0 +1,81 @@
+# "New near you" of the connected home (US-25): the newest materials published since a day,
+# within a radius of my position or of the seat of a community. Context-dependent (prices,
+# scope): run `no-cache` with the context header, like the search. Only what the compact card
+# reads, with `coverImage` (one batch query) instead of the `images` connection.
+query SearchHomeNewNearby(
+  $center: String
+  $aroundCircleSlug: String
+  $radiusKm: Int
+  $publishedSince: String
+  $excludeMine: Boolean
+  $sort: String
+  $first: Int
+) {
+  searchMaterials(
+    searchTerms: ""
+    center: $center
+    aroundCircleSlug: $aroundCircleSlug
+    radiusKm: $radiusKm
+    publishedSince: $publishedSince
+    excludeMine: $excludeMine
+    sort: $sort
+    first: $first
+  ) {
+    edges {
+      node {
+        id
+        slug
+        name
+        distance
+        bestPriceForUser
+        coverImage {
+          id
+          contentUrl
+          # Nos Communs (miniatures) : petite version pour les cartes.
+          thumbnailContentUrl
+        }
+        mainOwnershipUser {
+          slug
+          fullname
+        }
+        mainOwnershipCircle {
+          slug
+          name
+        }
+      }
+    }
+  }
+}
+
+# "New in your communities" (the fallback of the above when no origin is known, or nothing is new
+# near it): the latest materials of the plain `materials` collection, newest first. Only what
+# the compact card reads, with `coverImage` (one batch query) instead of the `images` connection.
+# The back's HomeLatestMaterialsQueryBudgetTest runs this very selection to pin the SQL budget of
+# the list: change both together.
+query SearchHomeLatestMaterials($first: Int!) {
+  materials(first: $first, order: [{ createdAt: "desc" }]) {
+    edges {
+      node {
+        id
+        slug
+        name
+        distance
+        bestPriceForUser
+        coverImage {
+          id
+          contentUrl
+          # Nos Communs (miniatures) : petite version pour les cartes.
+          thumbnailContentUrl
+        }
+        mainOwnershipUser {
+          slug
+          fullname
+        }
+        mainOwnershipCircle {
+          slug
+          name
+        }
+      }
+    }
+  }
+}

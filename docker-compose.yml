@@ -1,0 +1,51 @@
+services:
+  node:
+    build:
+      context: .
+      target: dev
+      args:
+        UID: ${UID:-1000}
+    restart: unless-stopped
+    volumes:
+      - ./:/usr/src/app
+      # Keeps the pnpm store across `make` runs (each one is a throwaway container).
+      - pnpm-store:/home/user/.local/share/pnpm/store
+    env_file:
+      - .env
+      # Local overrides (secrets, tokens). Loaded after .env so it wins.
+      # Without this, empty values in .env are promoted to real env vars and
+      # shadow .env.local at runtime (Next never overrides an existing var).
+      - path: .env.local
+        required: false
+    environment:
+      - DOCKER_CONTAINER=true
+      # NODE_ENV is intentionally NOT pinned here: Next sets it per command
+      # (`next dev` → development, `next build` → production). Hardcoding
+      # `development` poisoned `next build`, which then loaded React's dev build
+      # in the production export worker → null dispatcher (`useContext`/`useState`
+      # of null) when prerendering `/_global-error`, failing the build.
+    ports:
+      - '3000:3000'
+    extra_hosts:
+      # A dedicated space opened locally is served from a `.local` name that only the developer's
+      # machine resolves. Next renders its server side *inside this container*, where that name
+      # means nothing — so the branding fetch fails, quietly, and the space renders in Communo's
+      # colours while everything else about it works. Pointing the two names at the host gateway
+      # makes this container see the same API the browser sees, on the same published port.
+      #
+      # Set LOCAL_TENANT_HOST to open a different network's space by its custom domain, and
+      # LOCAL_TENANT_SLUG for its conventional address under the back's APP_TENANT_BASE_DOMAIN.
+      - '${LOCAL_TENANT_HOST:-vega.local}:host-gateway'
+      - 'api.${LOCAL_TENANT_HOST:-vega.local}:host-gateway'
+      - '${LOCAL_TENANT_SLUG:-vega}.espaces.local:host-gateway'
+      - 'api.${LOCAL_TENANT_SLUG:-vega}.espaces.local:host-gateway'
+    networks:
+      - communo
+
+volumes:
+  pnpm-store:
+
+networks:
+  communo:
+    external: true
+    driver: bridge

@@ -1,0 +1,40 @@
+# The records the admin command palette finds as the admin types (`recordsSearch.ts`): three
+# existing admin collections, queried in parallel, five rows each.
+query AdminPaletteSearchUsers($searchTerms: String!, $first: Int!) {
+  adminUsers(searchTerms: $searchTerms, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        firstname
+        lastname
+        email
+      }
+    }
+  }
+}
+
+query AdminPaletteSearchCircles($searchTerms: String!, $first: Int!) {
+  adminCircles(searchTerms: $searchTerms, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+        city
+      }
+    }
+  }
+}
+
+query AdminPaletteSearchNetworks($name: String!, $first: Int!) {
+  adminNetworks(name: $name, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+      }
+    }
+  }
+}

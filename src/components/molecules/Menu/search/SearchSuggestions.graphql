@@ -1,0 +1,22 @@
+# Mixed suggestions of the nav search field while one types (US-16). `id` hashes the viewer,
+# the context, the scope, the text, the limit and `excludeMine`, so every answer is a distinct
+# cache entry. `excludeMine` follows the new search page, which hides my materials by default.
+query NavSearchSuggestions($q: String!, $limit: Int, $excludeMine: Boolean) {
+  materialSearchSuggestions(q: $q, limit: $limit, excludeMine: $excludeMine) {
+    id
+    groupsJson
+  }
+}
+
+# Saved searches proposed by the empty field; `searchUrlQuery` reopens one as saved.
+query NavSavedSearches($first: Int) {
+  materialSearchAlerts(first: $first) {
+    edges {
+      node {
+        id
+        name
+        searchUrlQuery
+      }
+    }
+  }
+}

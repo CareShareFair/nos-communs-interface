@@ -1,0 +1,9 @@
+fragment ConfirmModal__User on User {
+  firstname
+  phoneNumber
+  avatar {
+    id
+    contentUrl
+  }
+  gender
+}

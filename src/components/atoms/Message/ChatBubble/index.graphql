@@ -1,0 +1,24 @@
+fragment ChatBubble__Message on Message {
+  id
+  content
+  parameters
+  author {
+    id
+    slug
+    fullname
+    avatar {
+      id
+      contentUrl
+    }
+  }
+  sentByCircle {
+    id
+    name
+    logo {
+      id
+      contentUrl
+    }
+  }
+  createdAt
+  updatedAt
+}

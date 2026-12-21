@@ -1,0 +1,8 @@
+mutation ResendCircleInvitation($input: resendCircleInvitationInput!) {
+  resendCircleInvitation(input: $input) {
+    invitation {
+      id
+      updatedAt
+    }
+  }
+}

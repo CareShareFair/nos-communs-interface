@@ -1,0 +1,55 @@
+fragment UserProfile__User on User {
+  id
+  slug
+  firstname
+  lastname
+  fullname
+  email
+  phoneNumber
+  latitude
+  bio
+  longitude
+  settings {
+    language
+    currencySymbol
+  }
+  avatar {
+    id
+    contentUrl
+  }
+  streetAddress
+  city
+  country
+  roles
+  gender
+  circleMemberships {
+    edges {
+      node {
+        permission
+        circle {
+          slug
+          id
+          id
+          name
+          description
+          logo {
+            imageName
+            size
+          }
+          city
+        }
+      }
+    }
+  }
+  averageRatingScore
+  ratings {
+    totalCount
+  }
+  ...UserForm__User
+  ...InsuranceCertificateForm__User
+}
+query userProfile($id: ID!) {
+  user(id: $id) {
+    ...UserProfile__User
+  }
+}

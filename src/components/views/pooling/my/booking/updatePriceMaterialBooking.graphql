@@ -1,0 +1,12 @@
+mutation updatePriceMaterialBooking($input: updatePriceMaterialBookingInput!) {
+  updatePriceMaterialBooking(input: $input) {
+    materialBooking {
+      id
+      slug
+      price
+      priceInEuros
+      counterProposalPreviousPriceInEuros
+      status
+    }
+  }
+}

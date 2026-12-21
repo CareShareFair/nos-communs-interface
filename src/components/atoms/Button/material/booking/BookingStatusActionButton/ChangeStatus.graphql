@@ -1,0 +1,10 @@
+mutation changeStatus($id: ID!, $transition: String, $message: String) {
+  changeStatusMaterialBooking(
+    input: { id: $id, transition: $transition, message: $message }
+  ) {
+    materialBooking {
+      id
+      status
+    }
+  }
+}

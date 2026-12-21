@@ -1,0 +1,163 @@
+# Search categories via search engine (results shown below search input, selection rebuilds view)
+query AdminSearchMaterialCategories($q: String) {
+  searchMaterialCategories(searchTerms: $q) {
+    totalCount
+    edges {
+      node {
+        id
+        slug
+        name
+        parent {
+          id
+          slug
+          name
+        }
+      }
+    }
+  }
+}
+
+# Fetch one category with parent chain (to build path to root and rebuild columns)
+query AdminGetMaterialCategoryPath($id: ID!) {
+  materialCategory(id: $id) {
+    id
+    slug
+    name
+    parent {
+      id
+      slug
+      name
+      parent {
+        id
+        slug
+        name
+        parent {
+          id
+          slug
+          name
+        }
+      }
+    }
+  }
+}
+
+# Root categories with cursor-based pagination (no client-side filter)
+query AdminCategoriesRoot(
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+) {
+  materialCategories(
+    first: $first
+    after: $after
+    before: $before
+    last: $last
+  ) {
+    totalCount
+    edges {
+      cursor
+      node {
+        ...AdminCategories_Category
+      }
+    }
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}
+
+# Children of a category (for column view)
+query AdminCategoryChildren(
+  $id: ID!
+  $first: Int
+  $after: String
+  $before: String
+  $last: Int
+) {
+  materialCategory(id: $id) {
+    id
+    name
+    slug
+    children(first: $first, after: $after, before: $before, last: $last) {
+      totalCount
+      edges {
+        cursor
+        node {
+          ...AdminCategories_Category
+        }
+      }
+      pageInfo {
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+  }
+}
+
+mutation AdminCreateMaterialCategory($input: createMaterialCategoryInput!) {
+  createMaterialCategory(input: $input) {
+    materialCategory {
+      ...AdminCategories_Category
+    }
+  }
+}
+
+mutation AdminUpdateMaterialCategory($input: updateMaterialCategoryInput!) {
+  updateMaterialCategory(input: $input) {
+    materialCategory {
+      ...AdminCategories_Category
+    }
+  }
+}
+
+mutation AdminDeleteMaterialCategory($input: deleteMaterialCategoryInput!) {
+  deleteMaterialCategory(input: $input) {
+    materialCategory {
+      id
+    }
+  }
+}
+
+# Creates or replaces the category image (the backend reuses the existing image entity)
+mutation AdminCreateMaterialCategoryImage($file: Upload!, $category: ID!) {
+  createMaterialCategoryImage(
+    input: { imageFile: $file, category: $category }
+  ) {
+    materialCategoryImage {
+      id
+      contentUrl
+    }
+  }
+}
+
+mutation AdminDeleteMaterialCategoryImage($id: ID!) {
+  deleteMaterialCategoryImage(input: { id: $id }) {
+    materialCategoryImage {
+      id
+    }
+  }
+}
+
+fragment AdminCategories_Category on MaterialCategory {
+  id
+  slug
+  name
+  nameFr
+  nameEn
+  parent {
+    id
+  }
+  materials {
+    totalCount
+  }
+  image {
+    id
+    contentUrl
+  }
+}

@@ -1,0 +1,39 @@
+fragment CommunityCard_Community on Circle {
+  id
+  slug
+  name
+  activeUserActions
+  logo {
+    id
+    contentUrl
+  }
+  distance
+  memberships(first: 3, status_list: ["ok", "accepted"]) {
+    edges {
+      node {
+        id
+        user {
+          id
+          avatar {
+            id
+            contentUrl
+          }
+          roles
+          fullname
+        }
+      }
+    }
+    totalCount
+  }
+  cover {
+    id
+    contentUrl
+  }
+  name
+  city
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+  }
+}

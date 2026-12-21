@@ -1,0 +1,17 @@
+fragment CircleForm__Circle on Circle {
+  id
+  slug
+  bookingDocumentMode
+  ...CircleInformationForm__Circle
+  ...CircleLocationForm__Circle
+  ...CircleMediaForm__Circle
+  ...InsuranceCertificateForm__Circle
+  activeUserActions
+  indexable
+}
+
+query editFormCircle($id: ID!) {
+  circle(id: $id) {
+    ...CircleForm__Circle
+  }
+}

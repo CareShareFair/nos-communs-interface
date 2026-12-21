@@ -1,0 +1,77 @@
+fragment InvitationFormDialog_Circle on Circle {
+  id
+  name
+  slug
+  invitationLinks {
+    _id
+    enabled
+    numberOfUses
+  }
+}
+
+fragment InvitationFormDialog_Network on Network {
+  id
+  name
+  slug
+}
+
+fragment InvitationFormDialog_ExistingUser on User {
+  id
+  slug
+  email
+  firstname
+  lastname
+  gender
+  avatar {
+    id
+    contentUrl
+  }
+  city
+  country
+}
+
+query findExistingUserForEmail($email: String!) {
+  byExactEmailUsers(email: $email) {
+    ...InvitationFormDialog_ExistingUser
+  }
+}
+
+# Même filtre que la liste des membres (membershipList) : ne pas se fier aux
+# circleMemberships imbriqués sur byExactEmailUsers (souvent non filtrés).
+query InvitationFormDialog_ActiveMembershipCheck(
+  $circleSlug: String!
+  $userSlug: String!
+) {
+  circleMemberships(
+    first: 1
+    circle_slug: $circleSlug
+    user_slug: $userSlug
+    status_list: ["ok", "accepted"]
+  ) {
+    totalCount
+  }
+}
+
+query InvitationFormDialog_ActiveNetworkMembershipCheck(
+  $networkSlug: String!
+  $userSlug: String!
+) {
+  networkMemberships(
+    first: 1
+    network_slug: $networkSlug
+    user_slug: $userSlug
+    status_list: ["ok", "accepted"]
+  ) {
+    totalCount
+  }
+}
+
+mutation SendCommunityInvitation($input: sendCircleInvitationInput!) {
+  sendCircleInvitation(input: $input) {
+    invitation {
+      id
+      permission
+      communityRole
+    }
+  }
+}

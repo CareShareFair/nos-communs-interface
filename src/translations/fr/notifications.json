@@ -1,0 +1,249 @@
+{
+  "types": {
+    "booking_request": "Demande de réservation",
+    "recurring_booking_request": "Demande de réservation récurrente",
+    "booking_confirmed": "Réservation confirmée",
+    "booking_canceled": "Réservation annulée",
+    "booking_refused": "Réservation refusée",
+    "booking_update_quantity": "Mise à jour de la réservation",
+    "booking_update_instances": "Mise à jour de la réservation",
+    "counter_proposal": "Contre‑proposition",
+    "announcement": "Annonce",
+    "message": "Message",
+    "discussion": "Discussion",
+    "insurance_certificate_validated": "Attestation d'assurance validée",
+    "circle_insurance_certificate_validated": "Certificat d'assurance de communauté validé",
+    "circle_join_request": "Demande d'adhésion",
+    "circle_join_request_cancelled": "Demande annulée",
+    "circle_membership_accepted": "Adhésion acceptée",
+    "circle_membership_kicked": "Exclusion de la communauté",
+    "circle_promoted_to_admin": "Promotion admin",
+    "circle_promoted_to_owner": "Promotion propriétaire",
+    "circle_demoted_from_admin": "Rôle admin retiré",
+    "circle_demoted_to_member": "Rôle admin retiré",
+    "raw": "Annonce",
+    "unknown": "Notification",
+    "material_option_low_stock": "Stock option",
+    "material_option_projected_shortage": "Stock insuffisant (consommable)",
+    "material_option_restock_week_reminder": "Réassort consommables",
+    "network_community_joined": "Communauté rejoint le réseau",
+    "network_circle_join_request": "Invitation réseau",
+    "material_deleted_booking_canceled": "Matériel supprimé",
+    "saved_search_match": "Recherche enregistrée",
+    "booking_return_reminder_applicant": "Rappel de retour",
+    "booking_return_reminder_owner": "Rappel de retour",
+    "booking_contract_regenerated": "Contrat mis à jour",
+    "insurance_certificate_invalidated": "Attestation d'assurance invalidée",
+    "circle_join_rejected": "Adhésion refusée",
+    "circle_invitation_refused": "Invitation refusée",
+    "material_cleaning_due": "Lavage à prévoir",
+    "material_listing_still_online": "Don ou vente toujours en ligne"
+  },
+  "links": {
+    "material": "Matériel",
+    "booking": "Réservation",
+    "author": "Auteur"
+  },
+  "actions": {
+    "menu": "Actions",
+    "viewMaterial": "Voir le matériel",
+    "viewBooking": "Voir la réservation",
+    "viewProfile": "Voir le profil",
+    "markAsUnread": "Marquer comme non-lu",
+    "view": "Voir"
+  },
+  "viewAll": "Tout voir",
+  "emptyRead": "Aucune notification lue",
+  "page": {
+    "title": "Mes notifications",
+    "meta": "Mes notifications"
+  },
+  "title": "Notifications",
+  "empty": "Aucune notification",
+  "markAsRead": "Marquer comme lu",
+  "markAllAsRead": "Tout marquer comme lu",
+  "back": "Retour",
+  "error": "Erreur lors du chargement des notifications",
+  "filterAll": "Toutes",
+  "filterUnread": "Non lues",
+  "filterRead": "Lues",
+  "booking_request": {
+    "title": "Nouvelle demande de réservation pour {{materialName}}",
+    "message": "{{initiatorFullName}} a demandé à réserver « {{materialName}} »."
+  },
+  "recurring_booking_request": {
+    "title": "Nouvelle demande de réservation récurrente pour {{materialName}}",
+    "message": "{{initiatorFullName}} a demandé à réserver « {{materialName}} » de façon récurrente."
+  },
+  "booking_confirmed": {
+    "title": "Réservation acceptée pour {{materialName}}",
+    "message": "{{initiatorFullName}} a accepté votre réservation pour {{materialName}}."
+  },
+  "booking_canceled": {
+    "title": "Réservation annulée pour {{materialName}}",
+    "message": "{{initiatorFullName}} a annulé sa réservation pour {{materialName}}."
+  },
+  "booking_refused": {
+    "title": "Réservation refusée pour {{materialName}}",
+    "message": "{{initiatorFullName}} a refusé votre réservation pour {{materialName}}."
+  },
+  "booking_update_quantity": {
+    "title": "Réservation mise à jour pour {{materialName}}",
+    "message": "{{initiatorFullName}} a mis à jour la quantité demandée pour votre réservation de {{materialName}}."
+  },
+  "booking_update_instances": {
+    "title": "Réservation mise à jour pour {{materialName}}",
+    "message": "{{initiatorFullName}} a mis à jour les unités allouées pour votre réservation de {{materialName}}."
+  },
+  "counter_proposal": {
+    "title": "Contre‑proposition pour {{materialName}}",
+    "message": "{{initiatorFullName}} vous a envoyé une contre‑proposition pour {{materialName}}."
+  },
+  "message": {
+    "title": "Nouveau message",
+    "message": "{{initiatorFullName}} vous a envoyé un message concernant votre réservation pour {{materialName}}."
+  },
+  "raw": {
+    "title": "{{title}}",
+    "message": "{{message}}"
+  },
+  "insurance_certificate_validated": {
+    "title": "Attestation d'assurance validée",
+    "message": "Un·e admin a validé votre attestation d'assurance."
+  },
+  "circle_insurance_certificate_validated": {
+    "title": "Certificat d'assurance validé pour {{circleName}}",
+    "message": "Le certificat d'assurance de la communauté {{circleName}} a été validé par un·e admin."
+  },
+  "circle_join_request": {
+    "title": "Nouvelle demande",
+    "message": "{{initiatorFullName}} a demandé à rejoindre {{circleName}}."
+  },
+  "circle_join_request_cancelled": {
+    "title": "Demande annulée",
+    "message": "{{initiatorFullName}} a annulé sa demande de rejoindre {{circleName}}."
+  },
+  "circle_membership_accepted": {
+    "title": "Vous avez été accepté",
+    "title_male": "Vous avez été accepté",
+    "title_female": "Vous avez été acceptée",
+    "title_nonBinary": "Vous avez été accepté·e",
+    "message": "{{initiatorFullName}} a accepté votre demande dans {{circleName}}."
+  },
+  "circle_membership_kicked": {
+    "title": "Vous avez été exclu",
+    "title_male": "Vous avez été exclu",
+    "title_female": "Vous avez été exclue",
+    "title_nonBinary": "Vous avez été exclu·e",
+    "message": "{{initiatorFullName}} vous a exclu de {{circleName}}.",
+    "message_male": "{{initiatorFullName}} vous a exclu de {{circleName}}.",
+    "message_female": "{{initiatorFullName}} vous a exclue de {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} vous a exclu·e de {{circleName}}."
+  },
+  "circle_promoted_to_admin": {
+    "title": "Vous avez été promu",
+    "title_male": "Vous avez été promu",
+    "title_female": "Vous avez été promue",
+    "title_nonBinary": "Vous avez été promu·e",
+    "message": "{{initiatorFullName}} vous a promu·e admin dans {{circleName}}.",
+    "message_male": "{{initiatorFullName}} vous a promu administrateur dans {{circleName}}.",
+    "message_female": "{{initiatorFullName}} vous a promue administratrice dans {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} vous a promu·e administrateur·rice dans {{circleName}}."
+  },
+  "circle_promoted_to_owner": {
+    "title": "Vous avez été promu",
+    "title_male": "Vous avez été promu",
+    "title_female": "Vous avez été promue",
+    "title_nonBinary": "Vous avez été promu·e",
+    "message": "{{initiatorFullName}} vous a promu propriétaire dans {{circleName}}.",
+    "message_male": "{{initiatorFullName}} vous a promu propriétaire dans {{circleName}}.",
+    "message_female": "{{initiatorFullName}} vous a promue propriétaire dans {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} vous a promu·e propriétaire dans {{circleName}}."
+  },
+  "circle_demoted_from_admin": {
+    "title": "Rôle admin retiré",
+    "title_male": "Rôle admin retiré",
+    "title_female": "Rôle admin retiré",
+    "title_nonBinary": "Rôle admin retiré",
+    "message": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_male": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_female": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}."
+  },
+  "material_option_low_stock": {
+    "title": "Stock bas : {{optionTitle}} ({{materialName}})",
+    "message": "Le stock physique de l’option <strong>{{optionTitle}}</strong> est de <strong>{{currentStock}}</strong> (seuil : {{threshold}})."
+  },
+  "material_option_projected_shortage": {
+    "title": "Option consommable : stock insuffisant ({{optionTitle}})",
+    "message": "Stock actuel <strong>{{currentStock}}</strong>, dont <strong>{{reservedOther}}</strong> déjà pris par d’autres réservations sur la période ; cette ligne demande <strong>{{lineQuantity}}</strong> unités. Prévoyez un <em>réassort</em> si besoin."
+  },
+  "material_option_restock_week_reminder": {
+    "title": "Réassort consommables à prévoir",
+    "message": "Voici un récapitulatif des consommables à réapprovisionner à court terme, afin que tout se passe au mieux :"
+  },
+  "circle_demoted_to_member": {
+    "title": "Rôle admin retiré",
+    "title_male": "Rôle admin retiré",
+    "title_female": "Rôle admin retiré",
+    "title_nonBinary": "Rôle admin retiré",
+    "message": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_male": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_female": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}.",
+    "message_nonBinary": "{{initiatorFullName}} vous a retiré les droits d’administration dans {{circleName}}."
+  },
+  "network_community_joined": {
+    "title": "{{circleName}} a rejoint {{networkName}}",
+    "message": "La communauté {{circleName}} a rejoint le réseau {{networkName}}."
+  },
+  "network_circle_join_request": {
+    "title": "Invitation à rejoindre {{networkName}}",
+    "message": "{{initiatorFullName}} a invité votre communauté {{circleName}} à rejoindre le réseau {{networkName}}."
+  },
+  "material_deleted_booking_canceled": {
+    "title": "Réservation annulée",
+    "message": "Le matériel « {{materialName}} » a été supprimé, votre réservation a donc été annulée."
+  },
+  "unknown": {
+    "title": "Notification",
+    "message": "Détail indisponible."
+  },
+  "material_cleaning_due": {
+    "title_one": "{{materialName}} est à laver",
+    "title_other": "{{count}} matériels sont à laver",
+    "message_one": "D’après le carnet de suivi, le lavage de {{materialName}} est arrivé à échéance.",
+    "message_other": "D’après le carnet de suivi, le lavage de {{count}} matériels est arrivé à échéance."
+  },
+  "saved_search_match": {
+    "title": "Nouveau matériel pour « {{alertName}} »",
+    "message": "« {{materialName}} » vient d’être publié et correspond à votre recherche enregistrée. Ouvrez la recherche pour le voir."
+  },
+  "booking_return_reminder_applicant": {
+    "title": "Pensez à rendre {{materialName}}",
+    "message": "Votre réservation de « {{materialName}} » arrive à son terme : pensez à rendre le matériel, si ce n'est pas déjà fait."
+  },
+  "booking_return_reminder_owner": {
+    "title": "Avez-vous récupéré {{materialName}} ?",
+    "message": "{{initiatorFullName}} devait vous rendre « {{materialName}} ». Pensez à confirmer le retour du matériel."
+  },
+  "booking_contract_regenerated": {
+    "title": "Contrat mis à jour pour {{materialName}}",
+    "message": "Le contrat de location de « {{materialName}} » a été mis à jour. Votre signature précédente a été annulée : merci de signer la nouvelle version."
+  },
+  "insurance_certificate_invalidated": {
+    "title": "Attestation d'assurance invalidée",
+    "message": "Un·e admin a invalidé votre attestation d'assurance. Déposez une attestation à jour depuis votre profil."
+  },
+  "circle_join_rejected": {
+    "title": "Demande refusée",
+    "message": "{{initiatorFullName}} a refusé votre demande d'adhésion à {{circleName}}."
+  },
+  "circle_invitation_refused": {
+    "title": "Invitation refusée",
+    "message": "{{initiatorFullName}} a refusé votre invitation à rejoindre {{circleName}}."
+  },
+  "material_listing_still_online": {
+    "title": "{{materialName}} : votre annonce est en ligne depuis 30 jours",
+    "message": "Si l'objet a été donné ou vendu, marquez-le comme tel sur sa fiche : l'annonce sera retirée. Sinon, vous n'avez rien à faire."
+  }
+}

@@ -1,0 +1,42 @@
+# The communities list: the server reads the ListSpec itself (`back/src/Admin/List/README.md`).
+query AdminCommunitiesList($spec: RawInputObject, $first: Int, $after: String) {
+  adminCircles(spec: $spec, first: $first, after: $after) {
+    totalCount
+    edges {
+      node {
+        ...AdminCommunitiesList_Circle
+      }
+    }
+  }
+}
+
+fragment AdminCommunitiesList_Circle on Circle {
+  id
+  slug
+  name
+  city
+  postalCode
+  type
+  indexable
+  isDemo
+  createdAt
+  networkNames
+  logo {
+    id
+    contentUrl
+  }
+  # Admin-only values of the list, hydrated per page by the server (null for anyone else).
+  vitality
+  membersCount
+  pendingMembershipRequestsCount
+  materialsCount
+  disabled
+}
+
+# The preview of a community that is not on the page (a link, the palette).
+query AdminCommunityPeek($id: ID!) {
+  circle(id: $id) {
+    ...AdminCommunitiesList_Circle
+    description
+  }
+}

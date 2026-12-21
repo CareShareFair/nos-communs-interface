@@ -1,0 +1,9 @@
+mutation NewUserListModal($input: createUserListInput!) {
+  createUserList(input: $input) {
+    userList {
+      id
+      name
+      slug
+    }
+  }
+}

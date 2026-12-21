@@ -1,0 +1,29 @@
+fragment Register__Invitation on Invitation {
+  id
+  email
+  postalCode
+  invited
+  circle {
+    id
+    name
+  }
+  network {
+    id
+    name
+    description
+    squareIcon {
+      id
+      contentUrl
+    }
+  }
+  invitedBy {
+    id
+    fullname
+  }
+}
+
+query invitation($id: ID!) {
+  invitation(id: $id) {
+    ...Register__Invitation
+  }
+}

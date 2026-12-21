@@ -1,0 +1,9 @@
+fragment InsuranceCertificateForm__Circle on Circle {
+  id
+  insuranceCertificateDocument {
+    validatedAt
+    expiresAt
+    id
+    contentUrl
+  }
+}

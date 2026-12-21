@@ -1,0 +1,24 @@
+# Counts of an admin list for other specs than the one shown, by the same compiler as its rows.
+
+# One total per spec, in the order sent (at most 8): the tiles.
+query AdminListCounts($specs: [RawInputObject!]!) {
+  adminListCounts(specs: $specs) {
+    id
+    countsJson
+  }
+}
+
+# The values of fields with their counts; a field's facet ignores the clauses on that field.
+# `search` narrows the values of text and multi-valued fields (case and accents ignored) before
+# the server's 50-value cap: a community beyond the 50 most frequent is found with its count.
+query AdminListFacets(
+  $spec: RawInputObject!
+  $fields: [String!]
+  $search: String
+) {
+  adminListFacets(spec: $spec, fields: $fields, search: $search) {
+    id
+    total
+    facetsJson
+  }
+}

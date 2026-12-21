@@ -1,0 +1,23 @@
+#import "./AdminTerritory.graphql"
+
+query AdminNetworkTerritoryPanel($id: ID!) {
+  admin_itemNetwork(id: $id, disabled: true) {
+    id
+    territorySiret
+    territoryName
+    territoryPopulation
+    territoryPopulationSource
+    territoryPopulationValidated
+    communitiesPopulation
+    billablePopulation
+    billablePopulationFromCommunities
+    billablePopulationStatus
+    circles(first: 500, disableIndexableFilter: true) {
+      edges {
+        node {
+          ...AdminTerritory_Circle
+        }
+      }
+    }
+  }
+}

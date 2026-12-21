@@ -1,0 +1,47 @@
+fragment CircleList__Circle on Circle {
+  id
+  name
+  createdAt
+  updatedAt
+  website
+  explicitLocationLabel
+  logo {
+    id
+    contentUrl
+  }
+  indexable
+}
+
+fragment CircleList_CircleCursorConnection on CircleCursorConnection {
+  totalCount
+  pageInfo {
+    endCursor
+    startCursor
+    hasNextPage
+    hasPreviousPage
+  }
+}
+
+query circles(
+  $name: String
+  $indexable: Boolean
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  circles(
+    name: $name
+    indexable: $indexable
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    edges {
+      node {
+        ...CircleList__Circle
+      }
+      cursor
+    }
+    ...CircleList_CircleCursorConnection
+  }
+}

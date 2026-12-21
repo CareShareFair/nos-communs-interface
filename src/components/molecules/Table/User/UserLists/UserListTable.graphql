@@ -1,0 +1,36 @@
+fragment UserListTable_UserList on UserList {
+  id
+  name
+  slug
+  users(first: 10) {
+    ...UserList_UsersConnex
+  }
+}
+
+fragment UserList_UsersConnex on UserCursorConnection {
+  totalCount
+  pageInfo {
+    endCursor
+    startCursor
+    hasNextPage
+    hasPreviousPage
+  }
+  edges {
+    cursor
+    node {
+      ...UserList_User
+    }
+  }
+}
+
+fragment UserList_User on User {
+  id
+  slug
+  fullname
+  avatar {
+    id
+    contentUrl
+  }
+  gender
+  roles
+}

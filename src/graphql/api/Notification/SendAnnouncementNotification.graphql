@@ -1,0 +1,10 @@
+mutation SendAnnouncementNotification($title: String!, $message: String!) {
+  sendAnnouncementNotification(input: { title: $title, message: $message }) {
+    notification {
+      id
+      type
+      params
+      createdAt
+    }
+  }
+}

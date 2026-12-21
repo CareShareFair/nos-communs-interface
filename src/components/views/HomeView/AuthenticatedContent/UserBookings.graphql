@@ -1,0 +1,13 @@
+query UserBookings(
+  $first: Int
+  $statuses: [String]
+  $scope: BookingScope = both
+) {
+  materialBookings(first: $first, status_list: $statuses, scope: $scope) {
+    edges {
+      node {
+        ...BookingTable__MaterialBooking
+      }
+    }
+  }
+}

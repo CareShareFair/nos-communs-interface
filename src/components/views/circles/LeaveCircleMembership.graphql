@@ -1,0 +1,5 @@
+mutation LeaveCircleMembership($id: ID!) {
+  leaveCircleMembership(input: { id: $id }) {
+    clientMutationId
+  }
+}

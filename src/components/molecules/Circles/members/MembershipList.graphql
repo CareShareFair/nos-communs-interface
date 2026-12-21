@@ -1,0 +1,45 @@
+fragment MembershipList__Membership on CircleMembership {
+  id
+  status
+  statusTransitionAvailables
+  permissionTransitionAvailables
+  permission
+  communityRole
+  ...ChangeMembershipStatusMembership
+  user {
+    ...UserCard__User
+  }
+}
+
+query membershipList(
+  $slug: String!
+  $statuses: [String]
+  $searchTerms: String
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+  $order: [CircleMembershipFilter_order]
+) {
+  circleMemberships(
+    circle_slug: $slug
+    status_list: $statuses
+    searchTerms: $searchTerms
+    order: $order
+    first: $nbToFetch
+    after: $afterCursor
+    before: $beforeCursor
+  ) {
+    pageInfo {
+      startCursor
+      endCursor
+      hasNextPage
+      hasPreviousPage
+    }
+    totalCount
+    edges {
+      node {
+        ...MembershipList__Membership
+      }
+    }
+  }
+}

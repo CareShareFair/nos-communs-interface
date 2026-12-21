@@ -1,0 +1,28 @@
+#import "../../molecules/User/Network/NetworkLogo.graphql"
+
+query NetworkCircleJoinInvitationDialog_Item($id: ID!) {
+  networkCircleJoinRequest(id: $id) {
+    id
+    status
+    networkName
+    circleName
+    network {
+      id
+      slug
+      name
+      description
+      ...NetworkLogo
+    }
+  }
+}
+
+mutation NetworkCircleJoinInvitationDialog_Respond(
+  $input: respondNetworkCircleJoinRequestInput!
+) {
+  respondNetworkCircleJoinRequest(input: $input) {
+    networkCircleJoinRequest {
+      id
+      status
+    }
+  }
+}

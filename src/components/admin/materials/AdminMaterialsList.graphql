@@ -1,0 +1,60 @@
+# The materials list: the server reads the ListSpec itself (`back/src/Admin/List/README.md`,
+# "Materials"). A row carries only the admin allowlist (`material:admin_row`): any other field of
+# the Material type is null or an error there.
+query AdminMaterialsList($spec: RawInputObject!, $first: Int, $after: String) {
+  adminMaterials(spec: $spec, first: $first, after: $after) {
+    totalCount
+    edges {
+      node {
+        ...AdminMaterialsList_Material
+      }
+    }
+  }
+}
+
+fragment AdminMaterialsList_Material on Material {
+  id
+  slug
+  name
+  brand
+  model
+  reference
+  status
+  template
+  createdAt
+  updatedAt
+  # Admin-only list values, filled on the rows of `adminMaterials` (null elsewhere).
+  hasPhoto
+  bookingsCount
+  lastBookedAt
+  mainOwnershipCircle {
+    id
+    name
+    slug
+    networkNames
+  }
+  mainOwnershipUser {
+    id
+    firstname
+    lastname
+    fullname
+  }
+  category {
+    id
+    slug
+    name
+  }
+}
+
+# The names of the networks a clause of the materials list holds (by slug).
+query AdminMaterialsNetworkValues($spec: RawInputObject!, $first: Int!) {
+  adminNetworks(spec: $spec, first: $first) {
+    edges {
+      node {
+        id
+        slug
+        name
+      }
+    }
+  }
+}

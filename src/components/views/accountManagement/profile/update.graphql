@@ -1,0 +1,7 @@
+mutation updateUser($input: updateUserInput!) {
+  updateUser(input: $input) {
+    user {
+      ...AuthUser__User
+    }
+  }
+}

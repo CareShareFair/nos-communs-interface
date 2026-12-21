@@ -1,0 +1,15 @@
+fragment MyBooking__VariantLines on MaterialBooking {
+  variantLines {
+    edges {
+      node {
+        id
+        quantity
+        label
+        selection
+        combinationKey
+        availableForPeriod
+        conflicts
+      }
+    }
+  }
+}

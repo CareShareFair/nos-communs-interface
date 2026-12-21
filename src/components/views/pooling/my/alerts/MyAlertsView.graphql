@@ -1,0 +1,35 @@
+query MyAlerts($afterCursor: String, $beforeCursor: String, $first: Int) {
+  materialSearchAlerts(
+    after: $afterCursor
+    before: $beforeCursor
+    first: $first
+  ) {
+    pageInfo {
+      startCursor
+      hasNextPage
+      endCursor
+      hasPreviousPage
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ...SearchAlert
+      }
+    }
+  }
+}
+
+mutation DeleteAlert($id: ID!) {
+  deleteMaterialSearchAlert(input: { id: $id }) {
+    __typename
+  }
+}
+
+mutation UpdateSavedSearchAlert($id: ID!, $alertEnabled: Boolean!) {
+  updateMaterialSearchAlert(input: { id: $id, alertEnabled: $alertEnabled }) {
+    materialSearchAlert {
+      ...SearchAlert
+    }
+  }
+}

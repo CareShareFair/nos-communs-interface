@@ -1,0 +1,19 @@
+query statistics {
+  usersStatistic(global: true, excludeFakeUsers: true) {
+    totalCount
+    timelineJson
+  }
+  circlesStatistic(global: true) {
+    totalCount
+    timelineJson
+  }
+  materialsStatistic(global: true, excludeFakeUsers: true) {
+    totalCount
+    timelineJson
+  }
+  materialBookingsStatistic(global: true) {
+    totalCount
+    timelineJson
+    pendingCount
+  }
+}

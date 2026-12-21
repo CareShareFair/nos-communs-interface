@@ -1,0 +1,38 @@
+# Networks of each community I am an active member of: places my communities under their
+# network in "where"; their seats are landmarks of the results map. Not context-dependent
+# (current user only), so it may be cached.
+query SearchContextBar_CircleNetworks {
+  currentUser {
+    id
+    circleMemberships(first: 1000, status_list: ["ok"]) {
+      edges {
+        node {
+          id
+          circle {
+            id
+            slug
+            name
+            latitude
+            longitude
+            logo {
+              id
+              contentUrl
+            }
+            networks(first: 100) {
+              edges {
+                node {
+                  id
+                  slug
+                  name
+                  # False once the network's licence is cut off: its communities no longer
+                  # share with one another (NetworkSharingSuspendedNotice).
+                  sharingActive
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

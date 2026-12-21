@@ -1,0 +1,32 @@
+#import "../../User/Network/NetworkLogo.graphql"
+
+fragment NetworkCard_Network on Network {
+  id
+  slug
+  name
+  description
+  deletedAt
+  ...NetworkLogo
+  circles(first: 3, order: { name: "asc" }) {
+    edges {
+      node {
+        id
+        slug
+        name
+        logo {
+          id
+          contentUrl
+        }
+      }
+    }
+    totalCount
+  }
+  subscription {
+    plan {
+      id
+      name
+      slug
+    }
+    active
+  }
+}

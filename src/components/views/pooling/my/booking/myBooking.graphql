@@ -1,0 +1,309 @@
+#import "../../../../../graphql/fragments/bookingContract.graphql"
+
+query myBooking($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    slug
+    startDate
+    endDate
+    recurrenceRule
+    status
+    statusTransitionAvailables
+    contractSignatureStatus
+    effectiveDocumentTerm
+    documentSource
+    contractSignedUrl
+    contract {
+      ...BookingContract__Document
+      signingRecipientKey
+      templateLabel
+    }
+    price
+    counterProposalPreviousPriceInEuros
+    requestedQuantity
+    maxRequestedQuantityForPeriod
+    discussion {
+      id
+    }
+    user {
+      id
+      slug
+      firstname
+      lastname
+      fullname
+      email
+      phoneNumber
+      avatar {
+        id
+        contentUrl
+      }
+      city
+      roles
+      gender
+      averageRatingScore
+      ratings {
+        totalCount
+      }
+      insuranceCertificateDocument {
+        id
+        contentUrl
+        originalName
+        validatedAt
+        expiresAt
+      }
+    }
+    circle {
+      id
+      name
+      slug
+      logo {
+        id
+        contentUrl
+      }
+      insuranceCertificateDocument {
+        id
+        contentUrl
+        originalName
+        validatedAt
+        expiresAt
+      }
+    }
+    material {
+      id
+      slug
+      name
+      instanceManagementEnabled
+      stockOnlyMode
+      mainOwnership {
+        ownerIRI
+      }
+      model
+      brand
+      reference
+      createdAt
+      updatedAt
+      images {
+        edges {
+          node {
+            id
+            imageName
+            size
+            contentUrl
+          }
+        }
+      }
+      bookings(status_list: ["pending", "counter_proposal", "confirmed"]) {
+        edges {
+          node {
+            id
+            periods {
+              startDate
+              endDate
+            }
+          }
+        }
+      }
+      mainOwner {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        email
+        phoneNumber
+        avatar {
+          id
+          contentUrl
+        }
+        streetAddress
+        city
+        roles
+        gender
+        averageRatingScore
+        ratings {
+          totalCount
+        }
+        insuranceCertificateDocument {
+          validatedAt
+          expiresAt
+        }
+      }
+      mainOwnershipUser {
+        id
+        city
+        slug
+        firstname
+        lastname
+        fullname
+        avatar {
+          id
+          contentUrl
+        }
+        insuranceCertificateDocument {
+          validatedAt
+          expiresAt
+        }
+      }
+      instances {
+        edges {
+          node {
+            id
+            serialNumber
+            status
+          }
+        }
+      }
+      mainOwnershipCircle {
+        id
+        city
+        slug
+        name
+        recurringBookingFeature
+        logo {
+          id
+          contentUrl
+        }
+        insuranceCertificateDocument {
+          id
+          validatedAt
+          expiresAt
+        }
+      }
+    }
+    periods {
+      id
+      startDate
+      endDate
+      price
+      priceInEuros
+      periodType
+      quantity
+      unitPriceInCents
+      unitPriceInEuros
+      totalPriceInEuros
+      effectiveInstanceCount
+    }
+    bookingOptions(first: 50) {
+      edges {
+        node {
+          id
+          quantity
+          quantityConsumed
+          lineTotalCents
+          pricingTypeSnapshot
+          flatFeeCentsSnapshot
+          percentOfBookingBpsSnapshot
+          consumableOverlappingReservationsReservedQuantity
+          consumableProjectedStockShortage
+          consumableRecommendedRestockQuantity
+          materialOption {
+            __typename
+            id
+            consumable
+            optional
+            hasStockManagement
+            minQuantityPerBooking
+            maxQuantityPerBooking
+            stockQuantity
+            stockAlertThreshold
+            ... on MaterialOptionBasic {
+              title
+              description
+              images(first: 1) {
+                edges {
+                  node {
+                    id
+                    contentUrl
+                    originalContentUrl
+                    legend
+                    originalUrl
+                  }
+                }
+              }
+            }
+            ... on MaterialOptionConsumable {
+              allowBookingBeyondProjectedStock
+              title
+              description
+              images(first: 1) {
+                edges {
+                  node {
+                    id
+                    contentUrl
+                    originalContentUrl
+                    legend
+                    originalUrl
+                  }
+                }
+              }
+            }
+            ... on MaterialOptionAccessory {
+              title
+              linkedMaterial {
+                name
+                slug
+                description
+                images(first: 1) {
+                  edges {
+                    node {
+                      id
+                      contentUrl
+                      originalContentUrl
+                      legend
+                      originalUrl
+                    }
+                  }
+                }
+              }
+            }
+          }
+          accessoryBooking {
+            requestedQuantity
+            material {
+              instanceManagementEnabled
+            }
+            periods {
+              id
+              startDate
+              endDate
+              price
+              priceInEuros
+              periodType
+              quantity
+              unitPriceInCents
+              unitPriceInEuros
+              totalPriceInEuros
+              effectiveInstanceCount
+            }
+          }
+        }
+      }
+    }
+    returnChecklistItems {
+      edges {
+        node {
+          id
+          label
+          description
+          position
+          checkedByBorrower
+          validatedByOwner
+          checklistType
+          itemType
+          required
+          textValue
+          files {
+            edges {
+              node {
+                id
+                contentUrl
+                mime
+                originalName
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

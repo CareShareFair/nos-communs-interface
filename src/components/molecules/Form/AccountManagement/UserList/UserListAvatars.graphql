@@ -1,0 +1,37 @@
+query UserListAvatars(
+  $id: ID!
+  $afterCursor: String
+  $beforeCursor: String
+  $first: Int
+) {
+  userList(id: $id) {
+    users(first: $first, after: $afterCursor, before: $beforeCursor) {
+      pageInfo {
+        hasNextPage
+        endCursor
+        hasPreviousPage
+        startCursor
+      }
+      totalCount
+      edges {
+        ...UserListAvatars_User
+      }
+    }
+  }
+}
+
+fragment UserListAvatars_User on UserEdge {
+  cursor
+  node {
+    id
+    fullname
+    firstname
+    lastname
+    email
+    phoneNumber
+    avatar {
+      id
+      contentUrl
+    }
+  }
+}

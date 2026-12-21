@@ -1,0 +1,30 @@
+query materialInstancesTimelinePage(
+  $id: ID!
+  $first: Int!
+  $after: String
+  $serialNumber: String
+) {
+  material(id: $id) {
+    id
+    instances(
+      status_list: ["active", "available"]
+      first: $first
+      after: $after
+      serialNumber: $serialNumber
+    ) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      edges {
+        cursor
+        node {
+          id
+          status
+          serialNumber
+        }
+      }
+    }
+  }
+}

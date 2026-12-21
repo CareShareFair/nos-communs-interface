@@ -1,0 +1,36 @@
+fragment UserForm__UserAvatar on Avatar {
+  id
+  contentUrl
+}
+fragment UserForm__User on User {
+  id
+  firstname
+  lastname
+  streetAddress
+  email
+  gender
+  bio
+  birthDate
+  city
+  country
+  settings {
+    language
+  }
+  avatar {
+    ...UserForm__UserAvatar
+  }
+  phoneNumber
+}
+
+fragment CreateAvatarReturn on Avatar {
+  id
+  contentUrl
+}
+
+mutation createAvatar($input: createAvatarInput!) {
+  createAvatar(input: $input) {
+    avatar {
+      ...CreateAvatarReturn
+    }
+  }
+}

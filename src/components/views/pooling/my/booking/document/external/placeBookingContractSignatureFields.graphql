@@ -1,0 +1,18 @@
+#import "../../../../../../../graphql/fragments/bookingContract.graphql"
+
+# Same payload rule as uploadBookingContractDocument: no booking-level status.
+mutation placeBookingContractSignatureFields(
+  $id: ID!
+  $layout: RawInputObject!
+) {
+  placeBookingContractSignatureFieldsMaterialBooking(
+    input: { id: $id, layout: $layout }
+  ) {
+    materialBooking {
+      id
+      contract {
+        ...BookingContract__Document
+      }
+    }
+  }
+}

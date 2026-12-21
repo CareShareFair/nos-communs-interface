@@ -1,0 +1,94 @@
+query networkBrandingSettings($id: ID!) {
+  network(id: $id) {
+    id
+    slug
+    name
+    isolated
+    hasIsolatedSpaceFeature
+    dedicatedSpaceUrl
+    primaryColor
+    primaryTextColor
+    backgroundColorLight
+    backgroundColorDark
+    emailSenderName
+    emailReplyTo
+    emailWelcomeMessage
+    emailSignature
+    hidePoweredBy
+    logo {
+      id
+      contentUrl
+    }
+    squareIcon {
+      id
+      contentUrl
+    }
+    emailLogo {
+      id
+      contentUrl
+    }
+    cover {
+      id
+      contentUrl
+    }
+    emailFooterLogo {
+      id
+      contentUrl
+    }
+    favicon {
+      id
+      contentUrl
+    }
+    customCss
+  }
+}
+
+mutation updateNetworkBranding($input: updateNetworkInput!) {
+  updateNetwork(input: $input) {
+    network {
+      id
+      primaryColor
+      primaryTextColor
+      backgroundColorLight
+      backgroundColorDark
+      emailSenderName
+      emailReplyTo
+      emailWelcomeMessage
+      emailSignature
+      hidePoweredBy
+      logo {
+        id
+        contentUrl
+      }
+      squareIcon {
+        id
+        contentUrl
+      }
+      emailLogo {
+        id
+        contentUrl
+      }
+      cover {
+        id
+        contentUrl
+      }
+      emailFooterLogo {
+        id
+        contentUrl
+      }
+      favicon {
+        id
+        contentUrl
+      }
+      customCss
+    }
+  }
+}
+
+mutation sendBrandingTestEmail($input: sendBrandingTestEmailNetworkInput!) {
+  sendBrandingTestEmailNetwork(input: $input) {
+    network {
+      id
+    }
+  }
+}

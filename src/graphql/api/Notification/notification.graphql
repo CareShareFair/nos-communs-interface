@@ -1,0 +1,18 @@
+query Notification($id: ID!) {
+  notification(id: $id) {
+    id
+    type
+    context
+    params
+    createdAt
+    updatedAt
+    readAt
+    readByUsers(first: 50) {
+      edges {
+        node {
+          id
+        }
+      }
+    }
+  }
+}

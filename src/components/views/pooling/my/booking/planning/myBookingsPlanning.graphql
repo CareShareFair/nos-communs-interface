@@ -1,0 +1,71 @@
+# The bookings of a planning window: rows per material, bars per booking (see planningLayout.ts).
+query myBookingsPlanning(
+  $scope: BookingScope
+  $slug: String
+  $circleSlugs: [String]
+  $statuses: [String]
+  $windowStart: String
+  $windowEnd: String
+) {
+  materialBookings(
+    scope: $scope
+    user_slug: $slug
+    circleSlugs: $circleSlugs
+    status_list: $statuses
+    startDate: [{ strictly_before: $windowEnd }]
+    endDate: [{ after: $windowStart }]
+    order: [{ startDate: "ASC" }, { createdAt: "DESC" }]
+    first: 300
+  ) {
+    totalCount
+    edges {
+      node {
+        id
+        status
+        startDate
+        endDate
+        pickedUpAt
+        occurrences {
+          id
+          position
+          startDate
+          endDate
+          status
+          pickedUpAt
+          returnedAt
+        }
+        requestedQuantity
+        hasAvailabilityConflict
+        material {
+          id
+          slug
+          name
+          images(first: 1) {
+            edges {
+              node {
+                id
+                contentUrl
+              }
+            }
+          }
+        }
+        user {
+          id
+          fullname
+          avatar {
+            id
+            contentUrl
+          }
+        }
+        circle {
+          id
+          name
+          logo {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}

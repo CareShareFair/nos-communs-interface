@@ -1,0 +1,209 @@
+#import "./myBookingVariantLines.graphql"
+
+query myBookingBase($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    slug
+    status
+    statusTransitionAvailables
+    createdAt
+    pickedUpAt
+    pickedUpBy {
+      id
+      fullname
+    }
+    startDate
+    endDate
+    currentOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+    occurrences {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+    price
+    counterProposalPreviousPriceInEuros
+    requestedQuantity
+    ...MyBooking__VariantLines
+    maxRequestedQuantityForPeriod
+    recurrenceRule
+    discussion {
+      id
+    }
+    user {
+      id
+      slug
+      firstname
+      lastname
+      fullname
+      phoneNumber
+      city
+      gender
+      bio
+      email
+      settings {
+        preferedCommunicationMode
+      }
+      avatar {
+        id
+        contentUrl
+      }
+    }
+    circle {
+      id
+      name
+      slug
+      city
+      description
+      website
+      logo {
+        id
+        contentUrl
+      }
+      cover {
+        id
+        contentUrl
+      }
+      memberships(
+        status_list: ["ok"]
+        first: 20
+        order: [{ permission: "ASC" }]
+      ) {
+        edges {
+          node {
+            id
+            permission
+            user {
+              id
+              firstname
+              fullname
+              email
+              phoneNumber
+              avatar {
+                id
+                contentUrl
+              }
+              settings {
+                preferedCommunicationMode
+              }
+            }
+          }
+        }
+      }
+    }
+    material {
+      id
+      slug
+      name
+      brand
+      model
+      instanceManagementEnabled
+      stockOnlyMode
+      # Nos Communs (chantier 6) : demande d'un don ou d'une vente.
+      listingType
+      mainOwnership {
+        ownerIRI
+      }
+      images(first: 1) {
+        edges {
+          node {
+            id
+            contentUrl
+          }
+        }
+      }
+      mainOwner {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        city
+        phoneNumber
+        bio
+        email
+        gender
+        settings {
+          preferedCommunicationMode
+        }
+        avatar {
+          id
+          contentUrl
+        }
+      }
+      mainOwnershipUser {
+        id
+        slug
+        firstname
+        lastname
+        fullname
+        city
+        phoneNumber
+        bio
+        email
+        gender
+        settings {
+          preferedCommunicationMode
+        }
+        avatar {
+          id
+          contentUrl
+        }
+      }
+      mainOwnershipCircle {
+        id
+        name
+        slug
+        city
+        description
+        website
+        recurringBookingFeature
+        logo {
+          id
+          contentUrl
+        }
+        cover {
+          id
+          contentUrl
+        }
+        memberships(
+          status_list: ["ok"]
+          first: 20
+          order: [{ permission: "ASC" }]
+        ) {
+          edges {
+            node {
+              id
+              permission
+              user {
+                id
+                firstname
+                fullname
+                email
+                phoneNumber
+                avatar {
+                  id
+                  contentUrl
+                }
+                settings {
+                  preferedCommunicationMode
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

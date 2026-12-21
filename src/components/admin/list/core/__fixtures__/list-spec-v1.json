@@ -1,0 +1,430 @@
+{
+  "about": "Shared fixtures of the ListSpec v1 contract (back/src/Admin/List/README.md). Run by Pest (back/tests/Unit/Admin/List/ListSpecParserTest.php) and by the front's Vitest suite: a change here is a change of contract. valid[]: parsing `input` gives a spec whose canonical form, compared as compact JSON key order included, is `canonical`. invalid[]: strict parsing refuses `input` with exactly these violations (order is not significant, `allowed` is not compared); `tolerant` is null when nothing can be kept, otherwise the canonical form of what is kept and the paths of what was dropped (order not significant).",
+  "contract": {
+    "version": 1,
+    "entities": ["user", "material", "booking", "network", "community"],
+    "keys": ["v", "entity", "search", "includeDemo", "filters", "where", "sort", "groupBy", "columns"],
+    "defaults": {"search": "", "includeDemo": false, "filters": [], "where": null, "sort": [], "groupBy": null, "columns": null},
+    "identifierPattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+    "directions": ["asc", "desc"],
+    "groupOperators": ["and", "or"],
+    "operators": {
+      "in": {"min": 1, "max": 50, "syntax": "any", "set": true, "matchesNull": false},
+      "not_in": {"min": 1, "max": 50, "syntax": "any", "set": true, "matchesNull": true},
+      "contains": {"min": 1, "max": 1, "syntax": "any", "set": false, "matchesNull": false},
+      "not_contains": {"min": 1, "max": 1, "syntax": "any", "set": false, "matchesNull": true},
+      "eq": {"min": 1, "max": 1, "syntax": "any", "set": false, "matchesNull": false},
+      "neq": {"min": 1, "max": 1, "syntax": "any", "set": false, "matchesNull": true},
+      "before": {"min": 1, "max": 1, "syntax": "date", "set": false, "matchesNull": false},
+      "after": {"min": 1, "max": 1, "syntax": "date", "set": false, "matchesNull": false},
+      "between": {"min": 2, "max": 2, "syntax": "date", "set": false, "matchesNull": false},
+      "last": {"min": 1, "max": 1, "syntax": "duration", "set": false, "matchesNull": false},
+      "older_than": {"min": 1, "max": 1, "syntax": "duration", "set": false, "matchesNull": false},
+      "is_empty": {"min": 0, "max": 0, "syntax": "none", "set": false, "matchesNull": true},
+      "is_not_empty": {"min": 0, "max": 0, "syntax": "none", "set": false, "matchesNull": false}
+    },
+    "bounds": {"maxFilters": 30, "maxValues": 50, "maxValueLength": 200, "maxSearchLength": 200, "maxSorts": 3, "maxColumns": 50, "maxIdentifierLength": 64, "maxViolations": 50, "maxWhereDepth": 2, "maxWhereClauses": 30, "maxWhereNodes": 30},
+    "violationCodes": ["bad_type", "missing", "unknown_key", "bad_version", "unknown_entity", "bad_identifier", "unknown_op", "bad_arity", "too_many", "too_long", "empty_value", "bad_value", "bad_range", "bad_dir", "duplicate", "group_not_supported", "too_deep"]
+  },
+  "valid": [
+    {
+      "name": "empty spec",
+      "input": {"v": 1, "entity": "user"},
+      "canonical": {"v": 1, "entity": "user"}
+    },
+    {
+      "name": "full form: every default spelled out is left out of the canonical form",
+      "input": {"v": 1, "entity": "material", "search": "", "includeDemo": false, "filters": [], "sort": [], "groupBy": null, "columns": null},
+      "canonical": {"v": 1, "entity": "material"}
+    },
+    {
+      "name": "the version may be written 1.0",
+      "note": "JSON has a single number type.",
+      "input": {"v": 1.0, "entity": "network"},
+      "canonical": {"v": 1, "entity": "network"}
+    },
+    {
+      "name": "the example of the plan: clauses are ordered by field",
+      "input": {"v": 1, "entity": "user", "search": "", "includeDemo": false, "filters": [{"field": "enabled", "op": "in", "values": ["false"]}, {"field": "createdAt", "op": "last", "values": ["30d"]}], "sort": [{"field": "createdAt", "dir": "desc"}], "groupBy": null, "columns": null},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "createdAt", "op": "last", "values": ["30d"]}, {"field": "enabled", "op": "in", "values": ["false"]}], "sort": [{"field": "createdAt", "dir": "desc"}]}
+    },
+    {
+      "name": "in: duplicates removed, values sorted",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "status", "op": "in", "values": ["rejected", "canceled", "rejected", "accepted"]}]},
+      "canonical": {"v": 1, "entity": "booking", "filters": [{"field": "status", "op": "in", "values": ["accepted", "canceled", "rejected"]}]}
+    },
+    {
+      "name": "not_in: values sort as text by code point (digits, then uppercase, then lowercase)",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "status", "op": "not_in", "values": ["b", "B", "a", "10", "9"]}]},
+      "canonical": {"v": 1, "entity": "booking", "filters": [{"field": "status", "op": "not_in", "values": ["10", "9", "B", "a", "b"]}]}
+    },
+    {
+      "name": "contains and not_contains on the same field: ordered by operator name",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "lastname", "op": "not_contains", "values": ["pont"]}, {"field": "lastname", "op": "contains", "values": ["du"]}]},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "lastname", "op": "contains", "values": ["du"]}, {"field": "lastname", "op": "not_contains", "values": ["pont"]}]}
+    },
+    {
+      "name": "eq and neq; booleans travel as the strings true and false",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "confirmed", "op": "eq", "values": ["true"]}, {"field": "city", "op": "neq", "values": ["Lille"]}, {"field": "enabled", "op": "eq", "values": ["false"]}]},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "city", "op": "neq", "values": ["Lille"]}, {"field": "confirmed", "op": "eq", "values": ["true"]}, {"field": "enabled", "op": "eq", "values": ["false"]}]}
+    },
+    {
+      "name": "before and after on the same field",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "startDate", "op": "before", "values": ["2026-07-01"]}, {"field": "startDate", "op": "after", "values": ["2026-01-01"]}]},
+      "canonical": {"v": 1, "entity": "booking", "filters": [{"field": "startDate", "op": "after", "values": ["2026-01-01"]}, {"field": "startDate", "op": "before", "values": ["2026-07-01"]}]}
+    },
+    {
+      "name": "between keeps its two bounds as given; a one-day range and a leap day are valid",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "startDate", "op": "between", "values": ["2024-02-29", "2024-02-29"]}, {"field": "endDate", "op": "between", "values": ["2026-11-01", "2026-11-30"]}]},
+      "canonical": {"v": 1, "entity": "booking", "filters": [{"field": "endDate", "op": "between", "values": ["2026-11-01", "2026-11-30"]}, {"field": "startDate", "op": "between", "values": ["2024-02-29", "2024-02-29"]}]}
+    },
+    {
+      "name": "last and older_than: every unit, kept relative and never converted",
+      "note": "7d is not rewritten as 1w, nor 24h as 1d: they are different strings, hence different specs.",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "updatedAt", "op": "older_than", "values": ["2y"]}, {"field": "lastLoginAt", "op": "older_than", "values": ["6m"]}, {"field": "createdAt", "op": "last", "values": ["30d"]}, {"field": "createdAt", "op": "last", "values": ["12h"]}, {"field": "updatedAt", "op": "last", "values": ["1w"]}, {"field": "lastLoginAt", "op": "last", "values": ["999d"]}]},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "createdAt", "op": "last", "values": ["12h"]}, {"field": "createdAt", "op": "last", "values": ["30d"]}, {"field": "lastLoginAt", "op": "last", "values": ["999d"]}, {"field": "lastLoginAt", "op": "older_than", "values": ["6m"]}, {"field": "updatedAt", "op": "last", "values": ["1w"]}, {"field": "updatedAt", "op": "older_than", "values": ["2y"]}]}
+    },
+    {
+      "name": "is_empty and is_not_empty take no value; values may be left out and is written [] in the canonical form",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "phone", "op": "is_empty"}, {"field": "avatar", "op": "is_not_empty", "values": []}]},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "avatar", "op": "is_not_empty", "values": []}, {"field": "phone", "op": "is_empty", "values": []}]}
+    },
+    {
+      "name": "multi-sort: order kept, dir defaults to asc and is always written",
+      "input": {"v": 1, "entity": "user", "sort": [{"field": "lastname"}, {"field": "createdAt", "dir": "desc"}, {"field": "firstname", "dir": "asc"}]},
+      "canonical": {"v": 1, "entity": "user", "sort": [{"field": "lastname", "dir": "asc"}, {"field": "createdAt", "dir": "desc"}, {"field": "firstname", "dir": "asc"}]}
+    },
+    {
+      "name": "every key set; keys are written in the contract's order whatever the input order; columns keep their order",
+      "input": {"columns": ["name", "membersCount", "createdAt"], "groupBy": "status", "sort": [{"dir": "desc", "field": "status"}], "filters": [{"values": ["true"], "op": "eq", "field": "demo"}], "includeDemo": true, "search": "jardin partagé", "entity": "community", "v": 1},
+      "canonical": {"v": 1, "entity": "community", "search": "jardin partagé", "includeDemo": true, "filters": [{"field": "demo", "op": "eq", "values": ["true"]}], "sort": [{"field": "status", "dir": "desc"}], "groupBy": "status", "columns": ["name", "membersCount", "createdAt"]}
+    },
+    {
+      "name": "same field and operator twice: ordered by values, a prefix first; the two clauses are not merged",
+      "input": {"v": 1, "entity": "material", "filters": [{"field": "status", "op": "in", "values": ["b"]}, {"field": "status", "op": "in", "values": ["c", "a"]}, {"field": "status", "op": "in", "values": ["a"]}, {"field": "category", "op": "contains", "values": ["z"]}, {"field": "category", "op": "contains", "values": ["a"]}]},
+      "canonical": {"v": 1, "entity": "material", "filters": [{"field": "category", "op": "contains", "values": ["a"]}, {"field": "category", "op": "contains", "values": ["z"]}, {"field": "status", "op": "in", "values": ["a"]}, {"field": "status", "op": "in", "values": ["a", "c"]}, {"field": "status", "op": "in", "values": ["b"]}]}
+    },
+    {
+      "name": "a clause repeated word for word is kept once (compared after its values are normalised)",
+      "input": {"v": 1, "entity": "material", "filters": [{"field": "status", "op": "in", "values": ["b", "a"]}, {"field": "name", "op": "contains", "values": ["x"]}, {"field": "status", "op": "in", "values": ["a", "b", "a"]}, {"field": "name", "op": "contains", "values": ["x"]}]},
+      "canonical": {"v": 1, "entity": "material", "filters": [{"field": "name", "op": "contains", "values": ["x"]}, {"field": "status", "op": "in", "values": ["a", "b"]}]}
+    },
+    {
+      "name": "values are ordered by Unicode code point, not by UTF-16 code unit",
+      "note": "U+007A z < U+00E9 e-acute < U+FF21 fullwidth A < U+1F600 grinning face. A default JavaScript sort puts U+1F600 (surrogate D83D) before U+FF21.",
+      "input": {"v": 1, "entity": "network", "filters": [{"field": "name", "op": "in", "values": ["😀", "Ａ", "é", "z"]}]},
+      "canonical": {"v": 1, "entity": "network", "filters": [{"field": "name", "op": "in", "values": ["z", "é", "Ａ", "😀"]}]}
+    },
+    {
+      "name": "lengths are counted in code points: 200 astral characters and 200 accented letters fit",
+      "note": "Each astral character is 2 UTF-16 units and 4 UTF-8 bytes; each e-acute is 2 UTF-8 bytes.",
+      "input": {"v": 1, "entity": "user", "search": "𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜", "filters": [{"field": "lastname", "op": "contains", "values": ["😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]}, {"field": "firstname", "op": "contains", "values": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"]}]},
+      "canonical": {"v": 1, "entity": "user", "search": "𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜𝒜", "filters": [{"field": "firstname", "op": "contains", "values": ["éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"]}, {"field": "lastname", "op": "contains", "values": ["😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]}]}
+    },
+    {
+      "name": "strings are kept verbatim: no trimming, no case folding, no escaping",
+      "input": {"v": 1, "entity": "user", "search": "  Dupont ", "filters": [{"field": "email", "op": "eq", "values": ["Marie.Curie@Example.org"]}, {"field": "email", "op": "contains", "values": [" a.b,c%_\\ "]}]},
+      "canonical": {"v": 1, "entity": "user", "search": "  Dupont ", "filters": [{"field": "email", "op": "contains", "values": [" a.b,c%_\\ "]}, {"field": "email", "op": "eq", "values": ["Marie.Curie@Example.org"]}]}
+    },
+    {
+      "name": "identifiers: one letter, an uppercase first letter, digits after the first character, 64 characters",
+      "input": {"v": 1, "entity": "network", "filters": [{"field": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "op": "is_empty"}, {"field": "materialName2", "op": "contains", "values": ["x"]}, {"field": "a", "op": "eq", "values": ["1"]}, {"field": "Zeta", "op": "is_empty"}], "groupBy": "A"},
+      "canonical": {"v": 1, "entity": "network", "filters": [{"field": "Zeta", "op": "is_empty", "values": []}, {"field": "a", "op": "eq", "values": ["1"]}, {"field": "materialName2", "op": "contains", "values": ["x"]}, {"field": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "op": "is_empty", "values": []}], "groupBy": "A"}
+    },
+    {
+      "name": "id may be sorted on explicitly; the id the server appends as last sort key is never written in a spec",
+      "input": {"v": 1, "entity": "booking", "sort": [{"field": "id", "dir": "desc"}]},
+      "canonical": {"v": 1, "entity": "booking", "sort": [{"field": "id", "dir": "desc"}]}
+    },
+    {
+      "name": "at the bounds: 30 clauses, 50 values, 3 sort keys, 50 columns",
+      "input": {"v": 1, "entity": "material", "filters": [{"field": "f29", "op": "contains", "values": ["v"]}, {"field": "f28", "op": "contains", "values": ["v"]}, {"field": "f27", "op": "contains", "values": ["v"]}, {"field": "f26", "op": "contains", "values": ["v"]}, {"field": "f25", "op": "contains", "values": ["v"]}, {"field": "f24", "op": "contains", "values": ["v"]}, {"field": "f23", "op": "contains", "values": ["v"]}, {"field": "f22", "op": "contains", "values": ["v"]}, {"field": "f21", "op": "contains", "values": ["v"]}, {"field": "f20", "op": "contains", "values": ["v"]}, {"field": "f19", "op": "contains", "values": ["v"]}, {"field": "f18", "op": "contains", "values": ["v"]}, {"field": "f17", "op": "contains", "values": ["v"]}, {"field": "f16", "op": "contains", "values": ["v"]}, {"field": "f15", "op": "contains", "values": ["v"]}, {"field": "f14", "op": "contains", "values": ["v"]}, {"field": "f13", "op": "contains", "values": ["v"]}, {"field": "f12", "op": "contains", "values": ["v"]}, {"field": "f11", "op": "contains", "values": ["v"]}, {"field": "f10", "op": "contains", "values": ["v"]}, {"field": "f09", "op": "contains", "values": ["v"]}, {"field": "f08", "op": "contains", "values": ["v"]}, {"field": "f07", "op": "contains", "values": ["v"]}, {"field": "f06", "op": "contains", "values": ["v"]}, {"field": "f05", "op": "contains", "values": ["v"]}, {"field": "f04", "op": "contains", "values": ["v"]}, {"field": "f03", "op": "contains", "values": ["v"]}, {"field": "f02", "op": "contains", "values": ["v"]}, {"field": "f01", "op": "contains", "values": ["v"]}, {"field": "f00", "op": "in", "values": ["v49", "v48", "v47", "v46", "v45", "v44", "v43", "v42", "v41", "v40", "v39", "v38", "v37", "v36", "v35", "v34", "v33", "v32", "v31", "v30", "v29", "v28", "v27", "v26", "v25", "v24", "v23", "v22", "v21", "v20", "v19", "v18", "v17", "v16", "v15", "v14", "v13", "v12", "v11", "v10", "v09", "v08", "v07", "v06", "v05", "v04", "v03", "v02", "v01", "v00"]}], "sort": [{"field": "f02", "dir": "desc"}, {"field": "f01", "dir": "asc"}, {"field": "f00", "dir": "desc"}], "columns": ["c49", "c48", "c47", "c46", "c45", "c44", "c43", "c42", "c41", "c40", "c39", "c38", "c37", "c36", "c35", "c34", "c33", "c32", "c31", "c30", "c29", "c28", "c27", "c26", "c25", "c24", "c23", "c22", "c21", "c20", "c19", "c18", "c17", "c16", "c15", "c14", "c13", "c12", "c11", "c10", "c09", "c08", "c07", "c06", "c05", "c04", "c03", "c02", "c01", "c00"]},
+      "canonical": {"v": 1, "entity": "material", "filters": [{"field": "f00", "op": "in", "values": ["v00", "v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49"]}, {"field": "f01", "op": "contains", "values": ["v"]}, {"field": "f02", "op": "contains", "values": ["v"]}, {"field": "f03", "op": "contains", "values": ["v"]}, {"field": "f04", "op": "contains", "values": ["v"]}, {"field": "f05", "op": "contains", "values": ["v"]}, {"field": "f06", "op": "contains", "values": ["v"]}, {"field": "f07", "op": "contains", "values": ["v"]}, {"field": "f08", "op": "contains", "values": ["v"]}, {"field": "f09", "op": "contains", "values": ["v"]}, {"field": "f10", "op": "contains", "values": ["v"]}, {"field": "f11", "op": "contains", "values": ["v"]}, {"field": "f12", "op": "contains", "values": ["v"]}, {"field": "f13", "op": "contains", "values": ["v"]}, {"field": "f14", "op": "contains", "values": ["v"]}, {"field": "f15", "op": "contains", "values": ["v"]}, {"field": "f16", "op": "contains", "values": ["v"]}, {"field": "f17", "op": "contains", "values": ["v"]}, {"field": "f18", "op": "contains", "values": ["v"]}, {"field": "f19", "op": "contains", "values": ["v"]}, {"field": "f20", "op": "contains", "values": ["v"]}, {"field": "f21", "op": "contains", "values": ["v"]}, {"field": "f22", "op": "contains", "values": ["v"]}, {"field": "f23", "op": "contains", "values": ["v"]}, {"field": "f24", "op": "contains", "values": ["v"]}, {"field": "f25", "op": "contains", "values": ["v"]}, {"field": "f26", "op": "contains", "values": ["v"]}, {"field": "f27", "op": "contains", "values": ["v"]}, {"field": "f28", "op": "contains", "values": ["v"]}, {"field": "f29", "op": "contains", "values": ["v"]}], "sort": [{"field": "f02", "dir": "desc"}, {"field": "f01", "dir": "asc"}, {"field": "f00", "dir": "desc"}], "columns": ["c49", "c48", "c47", "c46", "c45", "c44", "c43", "c42", "c41", "c40", "c39", "c38", "c37", "c36", "c35", "c34", "c33", "c32", "c31", "c30", "c29", "c28", "c27", "c26", "c25", "c24", "c23", "c22", "c21", "c20", "c19", "c18", "c17", "c16", "c15", "c14", "c13", "c12", "c11", "c10", "c09", "c08", "c07", "c06", "c05", "c04", "c03", "c02", "c01", "c00"]}
+    },
+    {
+      "name": "where: an OR group of two clauses, ANDed with the flat filters; clauses of a group are ordered like filters",
+      "input": {"v": 1, "entity": "user", "where": {"or": [{"field": "city", "op": "eq", "values": ["Roubaix"]}, {"field": "city", "op": "eq", "values": ["Lille"]}]}, "filters": [{"field": "enabled", "op": "in", "values": ["false"]}]},
+      "canonical": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}], "where": {"or": [{"field": "city", "op": "eq", "values": ["Lille"]}, {"field": "city", "op": "eq", "values": ["Roubaix"]}]}}
+    },
+    {
+      "name": "where: clauses before groups, groups ordered by their canonical JSON, a node repeated word for word kept once, a group of one node kept",
+      "input": {"v": 1, "entity": "booking", "where": {"and": [{"or": [{"field": "status", "op": "in", "values": ["pending"]}, {"field": "overdue", "op": "eq", "values": ["true"]}]}, {"field": "createdAt", "op": "last", "values": ["30d"]}, {"or": [{"field": "overdue", "op": "eq", "values": ["true"]}, {"field": "status", "op": "in", "values": ["pending"]}]}, {"and": [{"field": "pickedUp", "op": "eq", "values": ["false"]}]}]}},
+      "canonical": {"v": 1, "entity": "booking", "where": {"and": [{"field": "createdAt", "op": "last", "values": ["30d"]}, {"and": [{"field": "pickedUp", "op": "eq", "values": ["false"]}]}, {"or": [{"field": "overdue", "op": "eq", "values": ["true"]}, {"field": "status", "op": "in", "values": ["pending"]}]}]}}
+    },
+    {
+      "name": "where: null is no tree, like groupBy and columns",
+      "input": {"v": 1, "entity": "community", "where": null},
+      "canonical": {"v": 1, "entity": "community"}
+    }
+  ],
+  "invalid": [
+    {
+      "name": "not an object: a string",
+      "input": "user",
+      "violations": [{"path": "", "code": "bad_type"}],
+      "tolerant": null
+    },
+    {
+      "name": "not an object: a list",
+      "input": [{"v": 1, "entity": "user"}],
+      "violations": [{"path": "", "code": "bad_type"}],
+      "tolerant": null
+    },
+    {
+      "name": "missing version",
+      "input": {"entity": "user"},
+      "violations": [{"path": "v", "code": "missing"}],
+      "tolerant": null
+    },
+    {
+      "name": "unsupported version",
+      "input": {"v": 2, "entity": "user"},
+      "violations": [{"path": "v", "code": "bad_version"}],
+      "tolerant": null
+    },
+    {
+      "name": "version as a string",
+      "input": {"v": "1", "entity": "user"},
+      "violations": [{"path": "v", "code": "bad_type"}],
+      "tolerant": null
+    },
+    {
+      "name": "missing entity",
+      "input": {"v": 1},
+      "violations": [{"path": "entity", "code": "missing"}],
+      "tolerant": null
+    },
+    {
+      "name": "unknown entity",
+      "note": "The code says Circle, the contract says community.",
+      "input": {"v": 1, "entity": "circle"},
+      "violations": [{"path": "entity", "code": "unknown_entity"}],
+      "tolerant": null
+    },
+    {
+      "name": "entity keys are case-sensitive",
+      "input": {"v": 1, "entity": "User"},
+      "violations": [{"path": "entity", "code": "unknown_entity"}],
+      "tolerant": null
+    },
+    {
+      "name": "fatal and ordinary violations are reported together",
+      "input": {"v": 3, "entity": "user", "filters": [{"field": "a.b", "op": "in", "values": ["x"]}]},
+      "violations": [{"path": "v", "code": "bad_version"}, {"path": "filters[0].field", "code": "bad_identifier"}],
+      "tolerant": null
+    },
+    {
+      "name": "unknown top-level key: page is URL state, not part of the spec",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}], "page": 2},
+      "violations": [{"path": "page", "code": "unknown_key"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}]}, "dropped": ["page"]}
+    },
+    {
+      "name": "wrong types at the top level; null is not a default for search, includeDemo, filters or sort",
+      "input": {"v": 1, "entity": "user", "search": null, "includeDemo": "true", "filters": null, "sort": "-createdAt", "groupBy": 3, "columns": "name"},
+      "violations": [{"path": "search", "code": "bad_type"}, {"path": "includeDemo", "code": "bad_type"}, {"path": "filters", "code": "bad_type"}, {"path": "sort", "code": "bad_type"}, {"path": "groupBy", "code": "bad_type"}, {"path": "columns", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["search", "includeDemo", "filters", "sort", "groupBy", "columns"]}
+    },
+    {
+      "name": "unknown operator: interface labels, retired names and other spellings are not operators",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "is", "values": ["false"]}, {"field": "createdAt", "op": "within_last", "values": ["30d"]}, {"field": "enabled", "op": "IN", "values": ["false"]}, {"field": "enabled", "op": "not-in", "values": ["false"]}]},
+      "violations": [{"path": "filters[0].op", "code": "unknown_op"}, {"path": "filters[1].op", "code": "unknown_op"}, {"path": "filters[2].op", "code": "unknown_op"}, {"path": "filters[3].op", "code": "unknown_op"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]", "filters[2]", "filters[3]"]}
+    },
+    {
+      "name": "dotted field: the clause is dropped, its neighbour is kept",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "material.name", "op": "contains", "values": ["barnum"]}, {"field": "status", "op": "in", "values": ["pending"]}]},
+      "violations": [{"path": "filters[0].field", "code": "bad_identifier"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "booking", "filters": [{"field": "status", "op": "in", "values": ["pending"]}]}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "identifiers: leading digit, underscore, hyphen, empty, trailing newline, accented letter",
+      "note": "The trailing newline catches a pattern anchored with $ where it must be anchored at the very end.",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "2fa", "op": "eq", "values": ["true"]}, {"field": "created_at", "op": "last", "values": ["30d"]}, {"field": "created-at", "op": "last", "values": ["30d"]}, {"field": "", "op": "eq", "values": ["x"]}, {"field": "name\n", "op": "eq", "values": ["x"]}, {"field": "prénom", "op": "eq", "values": ["x"]}]},
+      "violations": [{"path": "filters[0].field", "code": "bad_identifier"}, {"path": "filters[1].field", "code": "bad_identifier"}, {"path": "filters[2].field", "code": "bad_identifier"}, {"path": "filters[3].field", "code": "bad_identifier"}, {"path": "filters[4].field", "code": "bad_identifier"}, {"path": "filters[5].field", "code": "bad_identifier"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]", "filters[2]", "filters[3]", "filters[4]", "filters[5]"]}
+    },
+    {
+      "name": "identifier longer than 64 characters",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "op": "eq", "values": ["x"]}]},
+      "violations": [{"path": "filters[0].field", "code": "too_long"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "wrong arity, operator by operator",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "status", "op": "in", "values": []}, {"field": "city", "op": "eq", "values": ["Lille", "Roubaix"]}, {"field": "createdAt", "op": "between", "values": ["2026-01-01"]}, {"field": "phone", "op": "is_empty", "values": ["x"]}, {"field": "lastname", "op": "contains"}, {"field": "createdAt", "op": "last", "values": ["7d", "30d"]}, {"field": "createdAt", "op": "between", "values": ["2026-01-01", "2026-02-01", "2026-03-01"]}]},
+      "violations": [{"path": "filters[0].values", "code": "bad_arity"}, {"path": "filters[1].values", "code": "bad_arity"}, {"path": "filters[2].values", "code": "bad_arity"}, {"path": "filters[3].values", "code": "bad_arity"}, {"path": "filters[4].values", "code": "bad_arity"}, {"path": "filters[5].values", "code": "bad_arity"}, {"path": "filters[6].values", "code": "bad_arity"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]", "filters[2]", "filters[3]", "filters[4]", "filters[5]", "filters[6]"]}
+    },
+    {
+      "name": "too many clauses: 31; the whole list is dropped, the rest of the spec is kept",
+      "input": {"v": 1, "entity": "user", "search": "dupont", "filters": [{"field": "f00", "op": "contains", "values": ["v"]}, {"field": "f01", "op": "contains", "values": ["v"]}, {"field": "f02", "op": "contains", "values": ["v"]}, {"field": "f03", "op": "contains", "values": ["v"]}, {"field": "f04", "op": "contains", "values": ["v"]}, {"field": "f05", "op": "contains", "values": ["v"]}, {"field": "f06", "op": "contains", "values": ["v"]}, {"field": "f07", "op": "contains", "values": ["v"]}, {"field": "f08", "op": "contains", "values": ["v"]}, {"field": "f09", "op": "contains", "values": ["v"]}, {"field": "f10", "op": "contains", "values": ["v"]}, {"field": "f11", "op": "contains", "values": ["v"]}, {"field": "f12", "op": "contains", "values": ["v"]}, {"field": "f13", "op": "contains", "values": ["v"]}, {"field": "f14", "op": "contains", "values": ["v"]}, {"field": "f15", "op": "contains", "values": ["v"]}, {"field": "f16", "op": "contains", "values": ["v"]}, {"field": "f17", "op": "contains", "values": ["v"]}, {"field": "f18", "op": "contains", "values": ["v"]}, {"field": "f19", "op": "contains", "values": ["v"]}, {"field": "f20", "op": "contains", "values": ["v"]}, {"field": "f21", "op": "contains", "values": ["v"]}, {"field": "f22", "op": "contains", "values": ["v"]}, {"field": "f23", "op": "contains", "values": ["v"]}, {"field": "f24", "op": "contains", "values": ["v"]}, {"field": "f25", "op": "contains", "values": ["v"]}, {"field": "f26", "op": "contains", "values": ["v"]}, {"field": "f27", "op": "contains", "values": ["v"]}, {"field": "f28", "op": "contains", "values": ["v"]}, {"field": "f29", "op": "contains", "values": ["v"]}, {"field": "f30", "op": "contains", "values": ["v"]}], "sort": [{"field": "createdAt", "dir": "desc"}]},
+      "violations": [{"path": "filters", "code": "too_many"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "search": "dupont", "sort": [{"field": "createdAt", "dir": "desc"}]}, "dropped": ["filters"]}
+    },
+    {
+      "name": "too many values in a clause: 51",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "status", "op": "in", "values": ["v00", "v01", "v02", "v03", "v04", "v05", "v06", "v07", "v08", "v09", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50"]}]},
+      "violations": [{"path": "filters[0].values", "code": "too_many"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "value too long: 201 characters",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "lastname", "op": "contains", "values": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}]},
+      "violations": [{"path": "filters[0].values[0]", "code": "too_long"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "empty value: emptiness is asked with is_empty, not with an empty string",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "lastname", "op": "contains", "values": [""]}, {"field": "status", "op": "in", "values": ["a", ""]}]},
+      "violations": [{"path": "filters[0].values[0]", "code": "empty_value"}, {"path": "filters[1].values[1]", "code": "empty_value"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]"]}
+    },
+    {
+      "name": "values are strings: never a boolean, a number or null",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": [false]}, {"field": "bookingsCount", "op": "eq", "values": [3]}, {"field": "status", "op": "in", "values": ["a", null]}]},
+      "violations": [{"path": "filters[0].values[0]", "code": "bad_type"}, {"path": "filters[1].values[0]", "code": "bad_type"}, {"path": "filters[2].values[1]", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]", "filters[2]"]}
+    },
+    {
+      "name": "values must be a list, even for a single value",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "eq", "values": "false"}]},
+      "violations": [{"path": "filters[0].values", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "a clause is an object: neither its URL form nor a tuple",
+      "input": {"v": 1, "entity": "user", "filters": ["enabled.in.false", ["enabled", "in", "false"]]},
+      "violations": [{"path": "filters[0]", "code": "bad_type"}, {"path": "filters[1]", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]"]}
+    },
+    {
+      "name": "a clause needs a field and an operator",
+      "input": {"v": 1, "entity": "user", "filters": [{"op": "in", "values": ["a"]}, {"field": "enabled", "values": ["a"]}]},
+      "violations": [{"path": "filters[0].field", "code": "missing"}, {"path": "filters[1].op", "code": "missing"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]"]}
+    },
+    {
+      "name": "unknown key in a clause: value instead of values",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "city", "op": "eq", "value": "Lille"}]},
+      "violations": [{"path": "filters[0].value", "code": "unknown_key"}, {"path": "filters[0].values", "code": "bad_arity"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "groups are refused in the flat filters: any/all (the names first reserved) and and/or belong in where",
+      "note": "The tolerant result shows more rows than the sender meant: it is displayable, never exportable.",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}, {"any": [{"field": "city", "op": "eq", "values": ["Lille"]}, {"field": "city", "op": "eq", "values": ["Roubaix"]}]}, {"all": [{"field": "confirmed", "op": "eq", "values": ["true"]}]}, {"or": [{"field": "city", "op": "eq", "values": ["Lille"]}]}]},
+      "violations": [{"path": "filters[1]", "code": "group_not_supported"}, {"path": "filters[2]", "code": "group_not_supported"}, {"path": "filters[3]", "code": "group_not_supported"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}]}, "dropped": ["filters[1]", "filters[2]", "filters[3]"]}
+    },
+    {
+      "name": "bad sort direction",
+      "input": {"v": 1, "entity": "user", "sort": [{"field": "createdAt", "dir": "DESC"}, {"field": "lastname", "dir": "descending"}]},
+      "violations": [{"path": "sort[0].dir", "code": "bad_dir"}, {"path": "sort[1].dir", "code": "bad_dir"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["sort[0]", "sort[1]"]}
+    },
+    {
+      "name": "too many sort keys: 4",
+      "input": {"v": 1, "entity": "user", "sort": [{"field": "a", "dir": "asc"}, {"field": "b", "dir": "asc"}, {"field": "c", "dir": "asc"}, {"field": "d", "dir": "asc"}]},
+      "violations": [{"path": "sort", "code": "too_many"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["sort"]}
+    },
+    {
+      "name": "the same field sorted twice: the first key is kept",
+      "input": {"v": 1, "entity": "user", "sort": [{"field": "createdAt", "dir": "desc"}, {"field": "createdAt", "dir": "asc"}]},
+      "violations": [{"path": "sort[1].field", "code": "duplicate"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "sort": [{"field": "createdAt", "dir": "desc"}]}, "dropped": ["sort[1]"]}
+    },
+    {
+      "name": "a sort key is an object with a field",
+      "input": {"v": 1, "entity": "user", "sort": ["-createdAt", {"dir": "asc"}, {"field": "lastname", "direction": "asc"}]},
+      "violations": [{"path": "sort[0]", "code": "bad_type"}, {"path": "sort[1].field", "code": "missing"}, {"path": "sort[2].direction", "code": "unknown_key"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["sort[0]", "sort[1]", "sort[2]"]}
+    },
+    {
+      "name": "bad relative duration",
+      "note": "A positive whole number from 1 to 999 without a leading zero, then one of h d w m y in lowercase.",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "createdAt", "op": "last", "values": ["30"]}, {"field": "createdAt", "op": "older_than", "values": ["0d"]}, {"field": "createdAt", "op": "last", "values": ["30D"]}, {"field": "createdAt", "op": "older_than", "values": ["1.5d"]}, {"field": "createdAt", "op": "last", "values": ["30 d"]}, {"field": "createdAt", "op": "older_than", "values": ["1000d"]}, {"field": "createdAt", "op": "last", "values": ["30min"]}, {"field": "createdAt", "op": "older_than", "values": ["d"]}, {"field": "createdAt", "op": "last", "values": ["-7d"]}, {"field": "createdAt", "op": "older_than", "values": ["07d"]}, {"field": "createdAt", "op": "last", "values": ["P30D"]}]},
+      "violations": [{"path": "filters[0].values[0]", "code": "bad_value"}, {"path": "filters[1].values[0]", "code": "bad_value"}, {"path": "filters[2].values[0]", "code": "bad_value"}, {"path": "filters[3].values[0]", "code": "bad_value"}, {"path": "filters[4].values[0]", "code": "bad_value"}, {"path": "filters[5].values[0]", "code": "bad_value"}, {"path": "filters[6].values[0]", "code": "bad_value"}, {"path": "filters[7].values[0]", "code": "bad_value"}, {"path": "filters[8].values[0]", "code": "bad_value"}, {"path": "filters[9].values[0]", "code": "bad_value"}, {"path": "filters[10].values[0]", "code": "bad_value"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["filters[0]", "filters[1]", "filters[2]", "filters[3]", "filters[4]", "filters[5]", "filters[6]", "filters[7]", "filters[8]", "filters[9]", "filters[10]"]}
+    },
+    {
+      "name": "bad date: only real calendar dates written YYYY-MM-DD",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "startDate", "op": "before", "values": ["2026-02-30"]}, {"field": "startDate", "op": "after", "values": ["2025-02-29"]}, {"field": "startDate", "op": "before", "values": ["01/11/2026"]}, {"field": "startDate", "op": "after", "values": ["2026-11-01T10:00:00Z"]}, {"field": "startDate", "op": "before", "values": ["2026-1-1"]}, {"field": "startDate", "op": "after", "values": ["0000-01-01"]}, {"field": "startDate", "op": "before", "values": ["2026-13-01"]}, {"field": "startDate", "op": "after", "values": ["today"]}, {"field": "endDate", "op": "between", "values": ["2026-11-01", "2026-11-31"]}]},
+      "violations": [{"path": "filters[0].values[0]", "code": "bad_value"}, {"path": "filters[1].values[0]", "code": "bad_value"}, {"path": "filters[2].values[0]", "code": "bad_value"}, {"path": "filters[3].values[0]", "code": "bad_value"}, {"path": "filters[4].values[0]", "code": "bad_value"}, {"path": "filters[5].values[0]", "code": "bad_value"}, {"path": "filters[6].values[0]", "code": "bad_value"}, {"path": "filters[7].values[0]", "code": "bad_value"}, {"path": "filters[8].values[1]", "code": "bad_value"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "booking"}, "dropped": ["filters[0]", "filters[1]", "filters[2]", "filters[3]", "filters[4]", "filters[5]", "filters[6]", "filters[7]", "filters[8]"]}
+    },
+    {
+      "name": "between: the first bound must not be after the second",
+      "input": {"v": 1, "entity": "booking", "filters": [{"field": "endDate", "op": "between", "values": ["2026-11-30", "2026-11-01"]}]},
+      "violations": [{"path": "filters[0].values", "code": "bad_range"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "booking"}, "dropped": ["filters[0]"]}
+    },
+    {
+      "name": "search too long: 201 characters",
+      "input": {"v": 1, "entity": "user", "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}]},
+      "violations": [{"path": "search", "code": "too_long"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}]}, "dropped": ["search"]}
+    },
+    {
+      "name": "groupBy is a bare identifier",
+      "input": {"v": 1, "entity": "booking", "groupBy": "owner.name"},
+      "violations": [{"path": "groupBy", "code": "bad_identifier"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "booking"}, "dropped": ["groupBy"]}
+    },
+    {
+      "name": "columns: an empty list is not the default columns (null is)",
+      "input": {"v": 1, "entity": "user", "columns": []},
+      "violations": [{"path": "columns", "code": "bad_arity"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["columns"]}
+    },
+    {
+      "name": "columns: a dotted name and a repeated one; the whole list is dropped",
+      "input": {"v": 1, "entity": "user", "columns": ["lastname", "owner.name", "lastname"]},
+      "violations": [{"path": "columns[1]", "code": "bad_identifier"}, {"path": "columns[2]", "code": "duplicate"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["columns"]}
+    },
+    {
+      "name": "too many columns: 51",
+      "input": {"v": 1, "entity": "user", "columns": ["c00", "c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50"]},
+      "violations": [{"path": "columns", "code": "too_many"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["columns"]}
+    },
+    {
+      "name": "every violation is reported at once; in tolerant mode the valid parts survive",
+      "input": {"v": 1, "entity": "user", "search": "ok", "filters": [{"field": "enabled", "op": "in", "values": ["false"]}, {"field": "enabled", "op": "is", "values": ["false"]}, {"field": "createdAt", "op": "last", "values": ["30d"]}, {"field": "owner.name", "op": "contains", "values": ["x"]}], "sort": [{"field": "createdAt", "dir": "desc"}, {"field": "lastname", "dir": "up"}]},
+      "violations": [{"path": "filters[1].op", "code": "unknown_op"}, {"path": "filters[3].field", "code": "bad_identifier"}, {"path": "sort[1].dir", "code": "bad_dir"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "search": "ok", "filters": [{"field": "createdAt", "op": "last", "values": ["30d"]}, {"field": "enabled", "op": "in", "values": ["false"]}], "sort": [{"field": "createdAt", "dir": "desc"}]}, "dropped": ["filters[1]", "filters[3]", "sort[1]"]}
+    },
+    {
+      "name": "where: three levels of groups are one too many; the whole tree is dropped, the flat filters are kept",
+      "input": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["true"]}], "where": {"and": [{"field": "city", "op": "eq", "values": ["Lille"]}, {"or": [{"field": "city", "op": "eq", "values": ["Lens"]}, {"and": [{"field": "confirmed", "op": "eq", "values": ["true"]}]}]}]}},
+      "violations": [{"path": "where.and[1].or[1]", "code": "too_deep"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user", "filters": [{"field": "enabled", "op": "in", "values": ["true"]}]}, "dropped": ["where"]}
+    },
+    {
+      "name": "where: a bad clause anywhere drops the whole tree (one clause less in an OR would show fewer rows)",
+      "input": {"v": 1, "entity": "user", "where": {"or": [{"field": "city", "op": "eq", "values": ["Lille"]}, {"field": "city", "op": "is", "values": ["Lens"]}, {"field": "owner.name", "op": "contains", "values": ["x"]}]}},
+      "violations": [{"path": "where.or[1].op", "code": "unknown_op"}, {"path": "where.or[2].field", "code": "bad_identifier"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["where"]}
+    },
+    {
+      "name": "where: a group names exactly one of and/or and holds 1 to 30 nodes",
+      "input": {"v": 1, "entity": "user", "where": {"and": [{"or": []}, {"and": [{"field": "city", "op": "eq", "values": ["Lille"]}], "or": [{"field": "city", "op": "eq", "values": ["Lens"]}]}, {"or": {"field": "city", "op": "eq", "values": ["Lens"]}}]}},
+      "violations": [{"path": "where.and[0].or", "code": "bad_arity"}, {"path": "where.and[1]", "code": "duplicate"}, {"path": "where.and[2].or", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["where"]}
+    },
+    {
+      "name": "where: the root is a group too; any, all or xor are not group names there",
+      "input": {"v": 1, "entity": "user", "where": {"xor": [{"field": "city", "op": "eq", "values": ["Lens"]}]}},
+      "violations": [{"path": "where.xor", "code": "unknown_key"}, {"path": "where", "code": "missing"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["where"]}
+    },
+    {
+      "name": "where: not an object",
+      "input": {"v": 1, "entity": "user", "where": [{"field": "city", "op": "eq", "values": ["Lille"]}]},
+      "violations": [{"path": "where", "code": "bad_type"}],
+      "tolerant": {"canonical": {"v": 1, "entity": "user"}, "dropped": ["where"]}
+    }
+  ]
+}

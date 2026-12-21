@@ -1,0 +1,62 @@
+#import "../../../../../../graphql/fragments/contractTemplates.graphql"
+
+query networkDocumentsSettings($id: ID!) {
+  network(id: $id) {
+    id
+    slug
+    name
+    hasContractTemplatesFeature
+  }
+}
+
+query networkContractTemplates($network: String!) {
+  contractTemplates(network: $network, first: 100) {
+    edges {
+      node {
+        ...ContractTemplate__Summary
+      }
+    }
+  }
+}
+
+mutation createContractTemplate($input: createContractTemplateInput!) {
+  createContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Summary
+    }
+  }
+}
+
+mutation duplicateContractTemplate($input: duplicateContractTemplateInput!) {
+  duplicateContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Summary
+    }
+  }
+}
+
+mutation deleteContractTemplate($input: deleteContractTemplateInput!) {
+  deleteContractTemplate(input: $input) {
+    contractTemplate {
+      id
+    }
+  }
+}
+
+mutation setContractTemplateAsNetworkDefault(
+  $input: setAsNetworkDefaultContractTemplateInput!
+) {
+  setAsNetworkDefaultContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Summary
+    }
+  }
+}
+
+mutation unpublishContractTemplate($input: unpublishContractTemplateInput!) {
+  unpublishContractTemplate(input: $input) {
+    contractTemplate {
+      ...ContractTemplate__Summary
+    }
+  }
+}

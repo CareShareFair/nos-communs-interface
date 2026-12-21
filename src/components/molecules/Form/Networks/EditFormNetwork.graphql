@@ -1,0 +1,72 @@
+query editFormNetwork($id: ID!) {
+  network(id: $id) {
+    id
+    name
+    slug
+    description
+    deletedAt
+    primaryColor
+    shareMaterialsWithAllNetworkCommunitiesByDefault
+    hasSsoFeature
+    hasProConnectSsoFeature
+    identityProvider {
+      id
+      displayName
+      enabled
+      oidcDiscoveryUrl
+      clientId
+      emailDomains
+      keycloakAlias
+    }
+    proConnectProvider {
+      id
+      enabled
+      emailDomains
+    }
+    squareIcon {
+      id
+      contentUrl
+    }
+    circles(disableIndexableFilter: true) {
+      edges {
+        node {
+          id
+          slug
+          name
+        }
+      }
+    }
+    networkMemberships(first: 1, status_list: ["ok"]) {
+      totalCount
+    }
+    subscription {
+      price
+      seats
+      status
+      startDate
+      endDate
+      plan {
+        id
+        name
+        slug
+      }
+    }
+  }
+}
+
+mutation updateNetwork($input: updateNetworkInput!) {
+  updateNetwork(input: $input) {
+    network {
+      id
+      name
+      slug
+      description
+      primaryColor
+      shareMaterialsWithAllNetworkCommunitiesByDefault
+      squareIcon {
+        id
+        contentUrl
+      }
+    }
+  }
+}

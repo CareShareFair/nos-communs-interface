@@ -1,0 +1,73 @@
+#import "../../../graphql/fragments/MaterialPricing.graphql"
+#import "../../../molecules/Form/Pooling/Material/InstancesMaterialForm/variants/MaterialVariants.graphql"
+
+mutation updateMaterial($input: updateMaterialInput!) {
+  updateMaterial(input: $input) {
+    material {
+      id
+      slug
+      price
+      requireValidInsurance
+      showcase
+      listingType
+      indicativePriceInCents
+      handedOverAt
+      bookingDocumentKindOverride
+      securityDepositInCents
+      userPricingPeriods
+      instanceManagementEnabled
+      stockOnlyMode
+      category {
+        id
+      }
+      categories(first: 100) {
+        edges {
+          node {
+            id
+          }
+        }
+      }
+      # The form is reset from the saved variants and units (ids of the axes,
+      # values and units created by this save), not from its own drafts.
+      ...MaterialVariants__Material
+      ...InstancesMaterialForm__Material
+      # Images keep their variant tags in the cache after a value is removed.
+      images {
+        edges {
+          node {
+            id
+            variantValues {
+              edges {
+                node {
+                  id
+                }
+              }
+            }
+          }
+        }
+      }
+      # Refreshes the store after save: must return the full collection, not the
+      # default 30-item page, or shares beyond it disappear from the next save.
+      pricings(first: 1000) {
+        edges {
+          node {
+            ...MaterialPricing
+          }
+        }
+      }
+      returnRequirements {
+        edges {
+          node {
+            id
+            label
+            description
+            position
+            checklistType
+            itemType
+            required
+          }
+        }
+      }
+    }
+  }
+}

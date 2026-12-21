@@ -1,0 +1,35 @@
+query UnauthenticatedSearchView(
+  $searchTerms: String!
+  $afterCursor: String
+  $beforeCursor: String
+  $nbToFetch: Int
+) {
+  anonymousSearchMaterials(
+    first: $nbToFetch
+    after: $afterCursor
+    searchTerms: $searchTerms
+    before: $beforeCursor
+    order: [{ updatedAt: "DESC" }, { name: "ASC" }]
+  ) {
+    edges {
+      node {
+        id
+        slug
+        name
+        # Nos Communs (chantier 6) : don ou vente.
+        listingType
+        indicativePriceInCents
+        images {
+          edges {
+            node {
+              id
+              contentUrl
+              legend
+              originalUrl
+            }
+          }
+        }
+      }
+    }
+  }
+}

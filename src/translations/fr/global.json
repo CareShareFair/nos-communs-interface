@@ -1,0 +1,107 @@
+{
+  "phone": {
+    "countryCode": "Indicatif pays",
+    "number": "Numéro de téléphone"
+  },
+  "add": "Ajouter",
+  "archive": "Archiver",
+  "unarchive": "Désarchiver",
+  "back": "Retour",
+  "calendar": {
+    "firstDay": 1,
+    "list": "Liste",
+    "month": "Mois"
+  },
+  "caution": "Attention",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "clipboard": {
+    "copied": "Copié",
+    "copy": "Copier"
+  },
+  "collapse": "Replier",
+  "continue": "Continuer",
+  "create": "Créer",
+  "credit": {
+    "author": "Crédit photo [{{author}}]({{link}})",
+    "origin": "sur [{{origin}}]({{link}})"
+  },
+  "dateWithTimeFormat": "'le' P 'à' h'h'mm",
+  "delete": "Supprimer",
+  "deselectAll": "Tout désélectionner",
+  "distance": "{{count}}{{unit}}",
+  "edit": "Modifier",
+  "error": "Une erreur s'est produite",
+  "errors": {
+    "404": "Page non trouvée"
+  },
+  "filters": "Filtres",
+  "finish": "Terminer",
+  "form": {
+    "dropzoneImage": {
+      "description": "Touchez ici (ou glissez-les) pour choisir ou prendre une photo",
+      "label": "Ajoutez vos photos"
+    },
+    "uploadImage": "Charger une image"
+  },
+  "goToSomething": "Accéder à \"{{something}}\"",
+  "keyboard": {
+    "ctrl": "Ctrl",
+    "shift": "Maj",
+    "space": "Espace",
+    "enter": "Entrée",
+    "escape": "Échap"
+  },
+  "language": "Langue",
+  "loading": "Chargement",
+  "loadMore": "En charger plus",
+  "new": "Nouveau",
+  "next": "Suivant",
+  "next_step": "Étape suivante",
+  "noResult": "Aucun résultat",
+  "noItemsFound": "Aucun élément trouvé",
+  "ok": "Ok",
+  "please": {
+    "login": "Pour continuer, il faut se connecter ou créer un compte"
+  },
+  "preview": "Apercu",
+  "progress": "Progression: {{completed}} / {{total}}",
+  "previous": "Précédent",
+  "previous_step": "Étape précédente",
+  "itemsPerPage": "Éléments par page",
+  "multiSelect": {
+    "collapsedMore": "+ {{count}} autres",
+    "collapseTags": "Réduire la liste"
+  },
+  "save": "Enregistrer",
+  "see": "Voir",
+  "show_less": "Voir moins",
+  "show_more_count": "+ {{count}} autres",
+  "select": "Sélectionner",
+  "selectAll": "Tout sélectionner",
+  "selected_one": "{{count}} sélectionné",
+  "selected_other": "{{count}} sélectionnés",
+  "send": "Envoyer",
+  "soon": "Bientôt",
+  "start": "Commencer",
+  "startFreeTrial": "Commencer l'essai gratuit",
+  "stepXonY": "Étape {{x}} sur {{y}}",
+  "table": {
+    "selectAllRows": "Sélectionner toutes les lignes",
+    "selectRow": "Sélectionner la ligne",
+    "sort": {
+      "ascending": "Trier par ordre croissant",
+      "clear": "Retirer le tri",
+      "descending": "Trier par ordre décroissant"
+    }
+  },
+  "typeToSearch": "Taper pour rechercher",
+  "viewMode": {
+    "cards": "Vignettes",
+    "table": "Tableau",
+    "map": "Carte",
+    "graph": "Graphe"
+  },
+  "confirm": "Confirmer",
+  "reset": "Réinitialiser"
+}

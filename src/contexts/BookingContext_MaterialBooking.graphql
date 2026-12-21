@@ -1,0 +1,126 @@
+fragment BookingContext__MaterialBooking on MaterialBooking {
+  id
+  price
+  priceInEuros
+  slug
+  status
+  startDate
+  endDate
+  requestedQuantity
+  variantLines {
+    edges {
+      node {
+        id
+        quantity
+        label
+        selection
+      }
+    }
+  }
+  user {
+    id
+    slug
+    firstname
+    lastname
+    fullname
+    gender
+    avatar {
+      id
+      contentUrl
+    }
+  }
+  circle {
+    id
+    name
+    slug
+    logo {
+      id
+      contentUrl
+    }
+    insuranceCertificateDocument {
+      id
+      validatedAt
+      expiresAt
+    }
+  }
+  material {
+    id
+    name
+    slug
+    images {
+      edges {
+        node {
+          id
+          contentUrl
+          legend
+          originalUrl
+        }
+      }
+    }
+    mainOwnership {
+      ownerIRI
+    }
+  }
+  periods {
+    id
+    startDate
+    endDate
+    price
+    priceInEuros
+    periodType
+    quantity
+    unitPriceInCents
+    unitPriceInEuros
+    totalPriceInEuros
+    effectiveInstanceCount
+  }
+  bookingOptions(first: 50) {
+    edges {
+      node {
+        id
+        quantity
+        lineTotalCents
+        pricingTypeSnapshot
+        flatFeeCentsSnapshot
+        percentOfBookingBpsSnapshot
+        materialOption {
+          id
+          __typename
+          ... on MaterialOptionBasic {
+            title
+          }
+          ... on MaterialOptionConsumable {
+            title
+          }
+          ... on MaterialOptionAccessory {
+            title
+            linkedMaterial {
+              name
+            }
+          }
+        }
+        accessoryBooking {
+          requestedQuantity
+          material {
+            instanceManagementEnabled
+          }
+          periods {
+            id
+            startDate
+            endDate
+            price
+            priceInEuros
+            periodType
+            quantity
+            unitPriceInCents
+            unitPriceInEuros
+            totalPriceInEuros
+            effectiveInstanceCount
+          }
+        }
+      }
+    }
+  }
+  constraints
+  availablePeriods
+}

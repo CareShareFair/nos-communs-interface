@@ -1,0 +1,14 @@
+mutation UpdateUserLocation($input: updateUserInput!) {
+  updateUser(input: $input) {
+    user {
+      id
+      location
+      longitude
+      latitude
+      streetAddress
+      city
+      postalCode
+      country
+    }
+  }
+}

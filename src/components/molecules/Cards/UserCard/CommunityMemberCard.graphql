@@ -1,0 +1,11 @@
+fragment CommunityMemberCard on CircleMembership {
+  id
+  permission
+  permissionTransitionAvailables
+  status
+  statusTransitionAvailables
+  user {
+    ...UserCard__User
+  }
+  ...ChangeMembershipStatusMembership
+}

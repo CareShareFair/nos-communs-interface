@@ -1,0 +1,204 @@
+fragment ShowMaterial__MaterialBooking on MaterialBooking {
+  ...BookingContext__MaterialBooking
+  instances(first: 100) {
+    edges {
+      node {
+        id
+        serialNumber
+      }
+    }
+  }
+}
+
+fragment ShowMaterial__Images on MaterialImageCursorConnection {
+  edges {
+    node {
+      id
+      variantValues {
+        edges {
+          node {
+            id
+          }
+        }
+      }
+      imageName
+      size
+      contentUrl
+      legend
+      alt
+      originalUrl
+    }
+    cursor
+  }
+  pageInfo {
+    startCursor
+    endCursor
+    hasNextPage
+    hasPreviousPage
+  }
+  totalCount
+}
+
+query showMaterial($id: ID!, $statuses: [String]) {
+  material(id: $id) {
+    __typename
+    id
+    name
+    slug
+    description
+    model
+    brand
+    reference
+    createdAt
+    updatedAt
+    userActionAvailables
+    hiddenAccessoryCount
+    borrowableCircleContexts
+    requireValidInsurance
+    # Nos Communs (chantier 5 du lot 1) : la version publique d'un objet « en vitrine ».
+    showcase
+    showcaseView
+    showcaseOwnerName
+    # Nos Communs (chantier 6 du lot 1) : don ou vente.
+    listingType
+    indicativePriceInCents
+    handedOverAt
+    mainOwner {
+      ...UserCard__User
+      ...ConfirmModal__User
+      ...ContactUserModal__User
+      id
+    }
+    status
+    mainOwnership {
+      ownerIRI
+    }
+    mainOwnershipCircle {
+      recurringBookingFeature
+    }
+    ownerships {
+      ownerIRI
+    }
+    ...BookButton_Material
+    ...MaterialCard__Material
+    category {
+      id
+      name
+    }
+    reference
+    customFields
+    images {
+      ...ShowMaterial__Images
+    }
+    bookableVariantValueIds
+    variantAxes {
+      edges {
+        node {
+          id
+          name
+          colorsEnabled
+          values(first: 50) {
+            edges {
+              node {
+                id
+                label
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+    attachments {
+      edges {
+        node {
+          id
+          document {
+            id
+            contentUrl
+            originalName
+            mime
+            size
+          }
+        }
+      }
+    }
+    bestPriceForUser
+    bookings(status_list: $statuses) {
+      edges {
+        node {
+          ...ShowMaterial__MaterialBooking
+        }
+      }
+    }
+    instanceManagementEnabled
+    stockOnlyMode
+    instances(status_list: ["active", "available"]) {
+      totalCount
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      edges {
+        cursor
+        node {
+          id
+          status
+          serialNumber
+        }
+      }
+    }
+    userPricingPeriods
+    materialOptions(first: 100) {
+      edges {
+        node {
+          ...MaterialOptionPolymorphicFields
+        }
+      }
+    }
+    pricings(first: 1000) {
+      edges {
+        node {
+          ...MaterialPricing
+        }
+      }
+    }
+  }
+}
+
+query ShowMaterial_MainOwnerUser($id: ID!) {
+  user(id: $id) {
+    ...MaterialOwnerCard_User
+  }
+}
+
+query ShowMaterial_MainOwnerCircle($id: ID!) {
+  circle(id: $id) {
+    ...MaterialOwnerCard_Circle
+    id
+    slug
+    name
+    logo {
+      id
+      contentUrl
+    }
+    insuranceCertificateDocument {
+      id
+      validatedAt
+      expiresAt
+    }
+    networks {
+      edges {
+        node {
+          id
+          slug
+          name
+          squareIcon {
+            id
+            contentUrl
+          }
+        }
+      }
+    }
+  }
+}

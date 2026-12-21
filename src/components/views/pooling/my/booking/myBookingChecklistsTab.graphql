@@ -1,0 +1,76 @@
+query myBookingChecklistsTab($id: ID!) {
+  materialBooking(id: $id) {
+    id
+    status
+    currentOccurrence {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+    }
+    occurrences {
+      id
+      position
+      startDate
+      endDate
+      status
+      pickedUpAt
+      returnedAt
+      checklistItems {
+        edges {
+          node {
+            id
+            label
+            description
+            position
+            checkedByBorrower
+            validatedByOwner
+            checklistType
+            itemType
+            required
+            textValue
+            files {
+              edges {
+                node {
+                  id
+                  contentUrl
+                  mime
+                  originalName
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    returnChecklistItems {
+      edges {
+        node {
+          id
+          label
+          description
+          position
+          checkedByBorrower
+          validatedByOwner
+          checklistType
+          itemType
+          required
+          textValue
+          files {
+            edges {
+              node {
+                id
+                contentUrl
+                mime
+                originalName
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

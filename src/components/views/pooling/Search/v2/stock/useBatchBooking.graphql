@@ -1,0 +1,61 @@
+# "Book the N at once" (US-28, COM-281): one booking request per line of the combination, sent
+# in the name of the global context (the `X-Communo-Context-Iri` header). `reportJson` is read
+# by `batchBooking.ts`.
+mutation SearchCreateBookingBatch(
+  $linesJson: String!
+  $message: String
+  $startDate: String!
+  $endDate: String!
+) {
+  createBookingBatch(
+    input: {
+      linesJson: $linesJson
+      message: $message
+      startDate: $startDate
+      endDate: $endDate
+    }
+  ) {
+    bookingBatch {
+      id
+      reportJson
+      sentCount
+      failedCount
+    }
+  }
+}
+
+# What the confirmation needs of a material of the batch (COM-281): whether it asks the borrower
+# for a valid insurance certificate (the guard the material page runs before its booking flow),
+# its variant axes and the values a bookable unit carries (a material with variants is booked as
+# a composition, chosen in the line's panel), and whether it offers options (chosen on its page:
+# the batch does not take them).
+query SearchBatchLineMaterial($id: ID!) {
+  material(id: $id) {
+    id
+    name
+    requireValidInsurance
+    instanceManagementEnabled
+    bookableVariantValueIds
+    variantAxes {
+      edges {
+        node {
+          id
+          name
+          colorsEnabled
+          values(first: 50) {
+            edges {
+              node {
+                id
+                label
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+    materialOptions(first: 1) {
+      totalCount
+    }
+  }
+}

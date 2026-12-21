@@ -1,0 +1,11 @@
+query UserImage($id: ID!) {
+  user(id: $id) {
+    id
+    avatar {
+      id
+      contentUrl
+    }
+    firstname
+    lastname
+  }
+}

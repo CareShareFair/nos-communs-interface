@@ -1,0 +1,29 @@
+query materialLabels($id: ID!) {
+  material(id: $id) {
+    id
+    slug
+    name
+    instanceManagementEnabled
+    stockOnlyMode
+    instances {
+      edges {
+        node {
+          id
+          serialNumber
+          variantValues {
+            edges {
+              node {
+                id
+                label
+                axis {
+                  id
+                  position
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

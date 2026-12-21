@@ -1,0 +1,26 @@
+mutation askToJoinCircleButton($input: askToJoinCircleMembershipInput!) {
+  askToJoinCircleMembership(input: $input) {
+    circleMembership {
+      id
+      user {
+        id
+      }
+      permission
+      circle {
+        name
+        activeUserActions
+        description
+        slug
+        city
+        logo {
+          id
+          contentUrl
+        }
+        cover {
+          id
+          contentUrl
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+mutation UpdateMaintenanceMaterialInstance(
+  $input: updateMaterialInstanceInput!
+) {
+  updateMaterialInstance(input: $input) {
+    materialInstance {
+      id
+      status
+      preciseLocation
+      purchasePriceInCents
+      acquiredAt
+      maintenance {
+        id
+        condition
+        notes
+        lastTechnicalCheck
+        nextScheduledCheck
+        lastCleaningAt
+        cleaningFrequencyDays
+        nextCleaningDueAt
+      }
+    }
+  }
+}

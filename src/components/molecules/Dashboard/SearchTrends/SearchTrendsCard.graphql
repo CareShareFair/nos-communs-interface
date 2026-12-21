@@ -1,0 +1,10 @@
+fragment SearchTrendsCard__SavedSearchTrends on SavedSearchTrends {
+  id
+  trendsJson
+  categoriesJson
+  totalSearches
+  distinctMembers
+  othersSearches
+  minMembers
+  roundedTo
+}

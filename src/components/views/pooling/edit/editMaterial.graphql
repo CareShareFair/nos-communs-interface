@@ -1,0 +1,21 @@
+#import "../../../molecules/Form/Pooling/Material/InstancesMaterialForm/variants/MaterialVariants.graphql"
+#import "../../../molecules/Form/Pooling/Material/CustomFieldsMaterialForm/CustomFieldsMaterialForm.graphql"
+#import "../../../molecules/Form/Pooling/Material/PeriodConfig/MaterialPeriodConfigForm.graphql"
+#import "../../../molecules/Form/Pooling/Material/WorkflowsMaterialForm/WorkflowsMaterialForm.graphql"
+
+fragment MaterialForm__Material on Material {
+  ...InformationMaterialForm__Material
+  ...CustomFieldsMaterialForm__Material
+  ...MaterialVariants__Material
+  ...InstancesMaterialForm__Material
+  ...ImagesMaterialForm__Material
+  ...MaterialConditionForm__Material
+  ...MaterialPeriodConfigForm__Material
+  ...WorkflowsMaterialForm__Material
+}
+
+query editMaterial($id: ID!) {
+  material(id: $id) {
+    ...MaterialForm__Material
+  }
+}

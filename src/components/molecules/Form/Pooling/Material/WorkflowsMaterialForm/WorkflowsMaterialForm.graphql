@@ -1,0 +1,16 @@
+fragment WorkflowsMaterialForm__Material on Material {
+  id
+  returnRequirements {
+    edges {
+      node {
+        id
+        label
+        description
+        position
+        checklistType
+        itemType
+        required
+      }
+    }
+  }
+}

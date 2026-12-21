@@ -1,0 +1,218 @@
+query CommunityShowView_Community(
+  $id: ID!
+  $statuses: [String]
+  $currentUserStatuses: [String]
+  $currentUserSlug: String
+  $withCurrentUserMemberships: Boolean!
+) {
+  circle(id: $id) {
+    ...CommunityShowView_Community
+    id
+    name
+    activeUserActions
+    description
+    website
+    slug
+    indexable
+    address
+    postalCode
+    city
+    explicitLocationLabel
+    latitude
+    country
+    address
+    longitude
+    logo {
+      id
+      contentUrl
+    }
+    cover {
+      id
+      contentUrl
+    }
+    parents {
+      edges {
+        node {
+          ...CommunityShowView_CommunityWithParents
+        }
+      }
+    }
+    children {
+      totalCount
+      edges {
+        node {
+          ...CommunityShowView_Community
+        }
+      }
+    }
+    ...InvitationFormDialog_Circle
+    networks(first: 100) {
+      edges {
+        node {
+          id
+          slug
+          subscription {
+            id
+            status
+            active
+            plan {
+              id
+              name
+              slug
+            }
+            startDate
+            createdAt
+            updatedAt
+          }
+          networkMemberships(first: 100, status_list: ["ok"]) {
+            edges {
+              node {
+                permission
+                user {
+                  id
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    circleOwnerships(first: 1000) {
+      edges {
+        node {
+          material {
+            id
+            slug
+            name
+          }
+          materialMainOwned {
+            id
+            slug
+            name
+          }
+        }
+      }
+      totalCount
+    }
+    memberships(
+      status_list: $statuses
+      order: { permission: "ASC", user_firstname: "ASC", user_lastname: "ASC" }
+    ) {
+      pageInfo {
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+      edges {
+        node {
+          id
+          permission
+          status
+          statusTransitionAvailables
+          user {
+            id
+            firstname
+            email
+            phoneNumber
+            fullname
+            avatar {
+              id
+              contentUrl
+            }
+            slug
+            averageRatingScore
+            ratings {
+              totalCount
+            }
+            roles
+            userOwnerships {
+              edges {
+                node {
+                  material {
+                    id
+                    slug
+                    name
+                  }
+                  materialMainOwned {
+                    id
+                    slug
+                    name
+                  }
+                }
+              }
+              totalCount
+            }
+          }
+        }
+      }
+    }
+    currentUserMemberships: memberships(
+      status_list: $currentUserStatuses
+      user_slug: $currentUserSlug
+      first: 1
+    ) @include(if: $withCurrentUserMemberships) {
+      edges {
+        node {
+          id
+          status
+          statusTransitionAvailables
+          user {
+            id
+          }
+        }
+      }
+    }
+  }
+}
+
+mutation CommunitiesShowView_CancelMembership($id: ID!) {
+  changeStatusCircleMembership(input: { id: $id, transition: "cancel" }) {
+    circleMembership {
+      id
+      status
+    }
+  }
+}
+
+mutation CommunitiesShowView_JoinManagedCommunity(
+  $input: joinManagedCommunityCircleMembershipInput!
+) {
+  joinManagedCommunityCircleMembership(input: $input) {
+    circleMembership {
+      id
+      status
+      circle {
+        id
+        slug
+        activeUserActions
+      }
+    }
+  }
+}
+
+fragment CommunityShowView_CommunityWithParents on Circle {
+  ...CommunityShowView_Community
+  parents {
+    edges {
+      node {
+        ...CommunityShowView_Community
+      }
+    }
+  }
+}
+
+fragment CommunityShowView_Community on Circle {
+  id
+  slug
+  name
+  isDemo
+  logo {
+    contentUrl
+  }
+  explicitLocationLabel
+  insuranceCertificateDocument {
+    validatedAt
+    expiresAt
+  }
+}

@@ -1,0 +1,23 @@
+fragment MaterialVariants__Material on Material {
+  id
+  variantAxes {
+    edges {
+      node {
+        id
+        name
+        position
+        colorsEnabled
+        values(first: 50) {
+          edges {
+            node {
+              id
+              label
+              position
+              color
+            }
+          }
+        }
+      }
+    }
+  }
+}

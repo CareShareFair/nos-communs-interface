@@ -1,0 +1,22 @@
+query myBookingDiscussion($id: ID!, $last: Int, $before: String) {
+  materialBooking(id: $id) {
+    id
+    discussion {
+      id
+      messages(last: $last, before: $before) {
+        totalCount
+        edges {
+          node {
+            ...ChatBubble__Message
+          }
+        }
+        pageInfo {
+          startCursor
+          endCursor
+          hasNextPage
+          hasPreviousPage
+        }
+      }
+    }
+  }
+}

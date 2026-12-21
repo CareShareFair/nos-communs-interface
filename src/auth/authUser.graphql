@@ -1,0 +1,121 @@
+fragment AuthUser__User on User {
+  _Id
+  id
+  slug
+  firstname
+  lastname
+  fullname
+  email
+  phoneNumber
+  settings {
+    id
+    language
+    currencySymbol
+    themeMode
+    useAbbreviatedName
+    preferedCommunicationMode
+    weekStartDay
+  }
+  avatar {
+    id
+    contentUrl
+  }
+  birthDate
+  bio
+  streetAddress
+  city
+  country
+  roles
+  gender
+  fakeUser
+  treeCircles
+  authorizedContextsTree
+  # treeCircles is exhaustive while this connection defaults to a 30-item page:
+  # nodes whose circle is missing here are silently dropped when building the tree.
+  circleMemberships(first: 1000, status_list: ["accepted", "ok"]) {
+    edges {
+      node {
+        id
+        permission
+        status
+        circle {
+          ...AuthUser__UserCircle
+        }
+      }
+    }
+    totalCount
+  }
+  networkMemberships {
+    edges {
+      node {
+        id
+        permission
+        status
+        network {
+          id
+          _Id
+          slug
+          name
+        }
+      }
+    }
+    totalCount
+  }
+  averageRatingScore
+  ratings {
+    totalCount
+  }
+  latitude
+  longitude
+  confirmed
+  createdAt
+  onboardingCompletedAt
+  termsAcceptanceRequired
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+  }
+  lastContextIri
+  lastContextName
+}
+query authUser {
+  currentUser {
+    ...AuthUser__User
+  }
+}
+
+fragment AuthUser__UserCircle on Circle {
+  slug
+  id
+  _Id
+  name
+  description
+  logo {
+    id
+    imageName
+    size
+    contentUrl
+  }
+  city
+  insuranceCertificateDocument {
+    id
+    validatedAt
+    expiresAt
+  }
+  networks {
+    edges {
+      node {
+        subscription {
+          id
+          plan {
+            id
+            slug
+            name
+          }
+          active
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+#import "../../../../../../graphql/fragments/MaterialPricing.graphql"
+
+fragment MaterialPeriodConfigForm__Material on Material {
+  id
+  price
+  userPricingPeriods
+  pricings(first: 1000) {
+    edges {
+      node {
+        ...MaterialPricing
+      }
+    }
+  }
+}

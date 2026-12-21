@@ -1,0 +1,6 @@
+/** I'm not satisfied with this solution, but I don't know how to do it better
+ * the problem is that the modal/dialog looks under the popover
+ */
+:root {
+  --chakra-z-index-modal: 1600;
+}

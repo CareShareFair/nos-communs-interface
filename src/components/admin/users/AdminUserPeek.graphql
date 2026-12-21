@@ -1,0 +1,37 @@
+# The side preview of a user in the users list: what a row does not carry (roles, terms, the
+# memberships with their status), and the row itself for a preview opened from a link whose user
+# is not on the page. For an admin the item query reads like a row: full name, counters, names.
+query AdminUserPeek($id: ID!) {
+  user(id: $id) {
+    ...AdminUsersList_User
+    roles
+    termsAcceptedAt
+    circleMemberships(first: 100) {
+      totalCount
+      edges {
+        node {
+          id
+          status
+          circle {
+            id
+            slug
+            name
+          }
+        }
+      }
+    }
+    networkMemberships(first: 50) {
+      edges {
+        node {
+          id
+          status
+          network {
+            id
+            slug
+            name
+          }
+        }
+      }
+    }
+  }
+}
